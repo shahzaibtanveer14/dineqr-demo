@@ -267,6 +267,25 @@ body.pro header{display:none}
    Disabled under prefers-reduced-motion — the JS helper returns
    early there, so no dot is ever created. */
 .fly-dot{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#FFD400;border:2px solid #C9A227;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none;z-index:9999}
+
+/* 4. Scroll Reveal — sections/cards fade in + slide up as they enter
+   the viewport. IntersectionObserver + stable keys (studio.js) so
+   each element reveals exactly once; a 4s safety timer reveals
+   everything if the observer never fires. The hidden base state lives
+   inside the no-preference query only, so reduced-motion and a failed
+   observer can never leave content invisible. The reveal transition
+   lives on .anim-rv; once revealed the class is dropped (after the
+   .5s transition) so the #2 Card Hover transition keeps its own .25s.
+   The two more-specific rules below keep the reveal transition on
+   cards, where the #2 hover rule would otherwise win it. */
+@media (prefers-reduced-motion: no-preference){
+  .anim-rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+  .anim-rv.rv-in{opacity:1;transform:translateY(0)}
+  body.pro .menu-item.anim-rv,.pro-sig-card.anim-rv{transition:opacity .5s ease,transform .5s ease,box-shadow .25s ease}
+}
+@media (prefers-reduced-motion: reduce){
+  .anim-rv{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
@@ -12467,10 +12486,119 @@ function flyToCartFromRect(r){
   setTimeout(remove, 900);
 }
 
+/* ---- Animation #4: Scroll Reveal ----
+   Sections/cards fade in + slide up as they enter the viewport.
+   IntersectionObserver with stable keys (each element reveals exactly
+   once — re-renders skip already-revealed keys). A 4s safety timer
+   reveals everything if the observer never fires, so nothing can stay
+   hidden; a per-element watchdog reveals anything that has sat in
+   view unrevealed for 1.5s (covers elements marked after the safety
+   timer already fired, e.g. the order tracker). Elements already in
+   view reveal immediately (the observer fires on observe). Disabled
+   under prefers-reduced-motion — everything is visible instantly. */
+var rvSeen = {};
+var rvObserver = null;
+var rvSafety = null;
+function rvReduced(){
+  return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+function rvReveal(el){
+  if (!el) return;
+  el.classList.add("rv-in");
+  /* Once the .5s reveal finishes, drop .anim-rv so the #2 Card Hover
+     transition (.25s) owns the card again — values are identical, so
+     there is no visual jump. */
+  setTimeout(function(){ el.classList.remove("anim-rv"); }, 600);
+}
+function rvRevealAll(){
+  var els = document.querySelectorAll(".anim-rv");
+  for (var i = 0; i < els.length; i++) rvReveal(els[i]);
+}
+function rvInitObserver(){
+  if (rvObserver) return;
+  if (!("IntersectionObserver" in window)) { rvRevealAll(); return; }
+  rvObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      var key = el.getAttribute("data-rv");
+      if (key) rvSeen[key] = 1;
+      rvObserver.unobserve(el);
+      rvReveal(el);
+    });
+  }, {rootMargin: "0px 0px 0px 0px", threshold: 0.05});
+  /* Safety timer: if the observer never fires (old browser, slow JS),
+     reveal everything after 4s — nothing stays hidden. */
+  if (!rvSafety) rvSafety = setTimeout(rvRevealAll, 4000);
+}
+function rvMark(key, el){
+  if (!el || rvSeen[key]) return;
+  if (rvReduced()) { rvSeen[key] = 1; return; }
+  if (el.getAttribute("data-rv")) return; /* already tagged + observed */
+  el.setAttribute("data-rv", key);
+  el.classList.add("anim-rv");
+  rvInitObserver();
+  if (rvObserver) rvObserver.observe(el);
+  /* Watchdog: if this element sits in view unrevealed (observer
+     stalled, or marked after the safety timer fired), reveal it. */
+  setTimeout(function(){
+    if (rvSeen[key] || !el.isConnected) return;
+    var r = el.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < window.innerHeight) { rvSeen[key] = 1; rvReveal(el); }
+  }, 1500);
+}
+function rvObserveStatic(){
+  /* Section-level targets (static elements, not re-rendered). */
+  rvMark("sec-note", document.getElementById("custNote"));
+  var tc = document.getElementById("custTableTitle");
+  rvMark("sec-table", tc && tc.closest ? tc.closest(".card") : null);
+  rvMark("sec-ordertype", document.getElementById("orderTypeSec"));
+  rvMark("sec-bill", document.getElementById("billSec"));
+  rvMark("sec-review", document.getElementById("reviewSec"));
+  rvMark("sec-footer", document.getElementById("proFooter"));
+  var ms = document.getElementById("menuSec");
+  if (ms) {
+    rvMark("sec-menu-h2", ms.querySelector("h2"));
+    rvMark("sec-menu-chips", document.getElementById("catChips"));
+  }
+  var bc = document.getElementById("branchesCard");
+  if (bc && !bc.classList.contains("hidden")) rvMark("sec-branches", bc);
+}
+function rvObserveDynamic(){
+  /* Re-rendered targets: signature cards + menu cards/headers. Called
+     after every renderMenu / renderProSig — rvMark skips anything
+     already tagged or revealed. */
+  var sig = document.getElementById("proSig");
+  if (sig && !sig.classList.contains("hidden")) {
+    rvMark("sig-title", sig.querySelector(".pro-sig-title"));
+    rvMark("sig-sub", sig.querySelector(".pro-sig-sub"));
+    var cards = sig.querySelectorAll(".pro-sig-card");
+    for (var i = 0; i < cards.length; i++) {
+      var nm = cards[i].querySelector(".pro-sig-name");
+      rvMark("sig-" + (nm ? nm.textContent.trim() : i), cards[i]);
+    }
+    rvMark("sig-more", sig.querySelector(".pro-view-full"));
+  }
+  var ml = document.getElementById("menuList");
+  if (ml) {
+    var cat = "";
+    var kids = ml.children;
+    for (var j = 0; j < kids.length; j++) {
+      var el = kids[j];
+      if (el.tagName === "H3") { cat = el.textContent.trim(); rvMark("h3-" + cat, el); }
+      else if (el.classList && el.classList.contains("menu-item")) {
+        var mn = el.querySelector(".mi-name");
+        rvMark("m-" + cat + "-" + (mn ? mn.textContent.trim() : j), el);
+      }
+    }
+  }
+}
+
 /* ---- Animations (Good Fillers): #1 Hero Entrance (CSS, triggered in
    renderProChrome), #2 Card Hover (CSS), #3 Add To Cart Fly
-   (flyToCartFromRect above, called from chQty / proSigAdd). #4 Scroll
-   Reveal and #5 Order Success Tick are NOT built yet — one by one. ---- */
+   (flyToCartFromRect above, called from chQty / proSigAdd), #4 Scroll
+   Reveal (rvMark / rvObserveDynamic / rvObserveStatic above).
+   #5 Order Success Tick is NOT built yet — one by one. ---- */
 cartTotals = function(){
   var items = 0, sub = 0;
   Object.keys(cart).forEach(function(k){
@@ -12687,7 +12815,7 @@ renderCats = function(){
   }).join("");
 };
 renderMenu = function(){
-  if (!isPro()) { _baseRenderMenu(); return; }
+  if (!isPro()) { _baseRenderMenu(); rvObserveDynamic(); return; }
   var f = null;
   PRO_FILTERS.forEach(function(x){ if (x.label === proFilter) f = x; });
   var items = MENU.filter(function(m){
@@ -12706,6 +12834,7 @@ renderMenu = function(){
   document.getElementById("menuList").innerHTML = html;
   renderCartBar();
   updateProNavCount();
+  rvObserveDynamic();
 };
 
 /* ---- Overrides of v1.8 functions for Studio behaviour ---- */
@@ -12899,6 +13028,7 @@ function renderProSig(){
     + '<p class="pro-sig-sub">Our most-loved pizzas — pick a size, choose your crust. Tap a card to add the Small to your order.</p>'
     + '<div class="pro-sig-grid">' + cards + '</div>'
     + '<button class="btn pro-view-full" onclick="scrollToId(\'menuSec\')">View Full Menu</button>';
+  rvObserveDynamic();
 }
 function fmtWa(w){
   w = String(w || "").replace(/\D/g, "");
@@ -13023,6 +13153,7 @@ function applyRestaurant(r){
   }
   renderBranches();
   renderProChrome();
+  rvObserveStatic();
   renderOrderType(); renderCats(); renderMenu(); renderBill(); renderStars(); renderKitchen(); renderOwner();
 }
 
@@ -13035,6 +13166,8 @@ var _studioPlaceOrder = placeOrder;
 placeOrder = function(){
   _studioPlaceOrder();
   updateWaBtn();
+  /* Animation #4: the order tracker fades in as it scrolls into view. */
+  rvMark("sec-track", document.getElementById("orderTrack"));
 };
 function sendOrderWhatsApp(){
   var o = null;
