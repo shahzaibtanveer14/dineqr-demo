@@ -247,6 +247,19 @@ body.pro header{display:none}
 @media (prefers-reduced-motion: reduce){
   body.pro #proHero .ah{opacity:1;transform:none;animation:none}
 }
+
+/* 2. Card Hover — signature + menu cards lift on hover/tap.
+   Transform-only, so the layout never shifts. Disabled under
+   prefers-reduced-motion. (Taste Hub rows are list rows with a bottom
+   border, not cards, so they get no lift — a lift would detach the
+   separator line.) */
+@media (prefers-reduced-motion: no-preference){
+  body.pro .menu-item,.pro-sig-card{transition:transform .25s ease,box-shadow .25s ease}
+  body.pro .menu-item:hover,.pro-sig-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(27,42,122,.18)}
+}
+@media (prefers-reduced-motion: reduce){
+  body.pro .menu-item,.pro-sig-card{transition:none;transform:none}
+}
 </style>
 </head>
 <body>
