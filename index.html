@@ -128,6 +128,46 @@ input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line2);bord
 .theme-opt{border:2px solid var(--line2);border-radius:10px;padding:10px;cursor:pointer;background:var(--card);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--text)}
 .theme-opt .theme-dot{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.2)}
 .theme-opt.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--accGlow)}
+
+/* ---------- Feane style — Good Fillers customer page only ----------
+   Gated on body.feane (set in applyRestaurant for the #r=goodfillers
+   customer page). Taste Hub and the Studio builder are untouched. */
+body.feane main{max-width:1140px}
+body.feane header{border-bottom-color:var(--line);padding:12px 20px}
+body.feane .card{border-color:var(--line)}
+body.feane #view-customer .card{max-width:640px;margin-left:auto;margin-right:auto}
+body.feane #view-customer #menuSec{max-width:none;background:transparent;border:0;padding:0}
+body.feane #menuSec h2{text-align:center;font-size:26px;margin-bottom:4px}
+body.feane #catChips{text-align:center;margin:10px 0 16px}
+body.feane #catChips .chip{margin:0 4px 8px;padding:8px 16px}
+body.feane #menuList{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+body.feane #menuList h3{grid-column:1/-1;font-size:19px;margin:10px 0 0}
+body.feane .menu-item{flex-direction:column;gap:0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+body.feane .menu-item .mi-img{width:100%;height:170px;border-radius:0}
+body.feane .menu-item .mi-body{padding:14px 14px 0}
+body.feane .menu-item .mi-name{font-size:16px}
+body.feane .menu-item .mi-price{font-size:17px;margin-top:6px}
+body.feane .menu-item .qty{padding:4px 14px 14px;justify-content:flex-end}
+@media(max-width:1100px){body.feane #menuList{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){body.feane #menuList{grid-template-columns:1fr}body.feane .menu-item .mi-img{height:190px}}
+/* Feane hero: big heading + short line + Order Now + round food photo. */
+.feane-hero{display:flex;align-items:center;gap:28px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:32px 36px;margin-bottom:16px}
+.feane-hero-text{flex:1}
+.feane-hero h1{font-size:46px;line-height:1.05;color:var(--strong)}
+.feane-hero h1 span{color:var(--acc)}
+.feane-hero p{color:var(--muted);margin:12px 0 18px;font-size:15.5px}
+.feane-order-btn{padding:13px 26px;font-size:15px}
+.feane-hero-img img{width:290px;height:290px;object-fit:cover;border-radius:50%;border:5px solid var(--acc);box-shadow:0 10px 30px rgba(0,0,0,.5);background:var(--card2)}
+@media(max-width:700px){.feane-hero{flex-direction:column;text-align:center;padding:24px 18px}.feane-hero h1{font-size:32px}.feane-hero-img img{width:220px;height:220px}}
+/* Feane footer: branches + contact strip, then a simple footer bar. */
+.feane-footer{margin-top:20px}
+.feane-foot-title{text-align:center;font-size:22px;margin-bottom:12px}
+.feane-branch-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.feane-branch-grid{grid-template-columns:1fr}}
+.feane-branch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.feane-branch span{color:var(--muted);font-size:13.5px}
+.feane-foot-note{text-align:center;color:var(--muted);margin-top:14px}
+.feane-foot-bar{text-align:center;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
 </style>
 </head>
 <body>
@@ -11853,7 +11893,8 @@ setTimeout(function(){ try{ checkForUpdates(false); }catch(e){} }, 3000);
    onAcc = text colour on accent backgrounds (buttons, chips, toasts);
    accText = accent colour used as TEXT on light backgrounds (prices,
    headings, active nav). For dark themes both track the accent; for the
-   light Good Fillers theme they are navy so yellow stays readable. */
+   light Good Fillers theme they are navy so yellow stays readable.
+   Good Fillers uses the Feane look: dark #222831 + yellow #FFBE33. */
 var THEMES = {
   gold:     {name:"Midnight Gold",  bg:"#121212", bg2:"#1A1A1A", card:"#1E1E1E", card2:"#2A2A2A", acc:"#D4AF37", acc2:"#C9A227", accSoft:"#2A2416", accGlow:"rgba(212,175,55,.35)", text:"#E8E8E8", muted:"#AAAAAA", strong:"#FFFFFF", line:"#2E2A22", line2:"#3A3325", onAcc:"#121212", accText:"#D4AF37"},
   emerald:  {name:"Emerald Royale", bg:"#0B1410", bg2:"#0F1F16", card:"#122419", card2:"#1A2E22", acc:"#34D399", acc2:"#1E9E5A", accSoft:"#0F2A1E", accGlow:"rgba(52,211,153,.35)",  text:"#E6F2EA", muted:"#9DB8A6", strong:"#FFFFFF", line:"#223528", line2:"#2E4636", onAcc:"#0B1410", accText:"#34D399"},
@@ -11861,7 +11902,7 @@ var THEMES = {
   sapphire: {name:"Sapphire Night", bg:"#0B1220", bg2:"#0F1830", card:"#131F38", card2:"#1B2A48", acc:"#6BA8E0", acc2:"#2E5F8A", accSoft:"#12233A", accGlow:"rgba(107,168,224,.35)", text:"#E6EEF7", muted:"#9DB2CC", strong:"#FFFFFF", line:"#22314E", line2:"#2C3E5E", onAcc:"#0B1220", accText:"#6BA8E0"},
   copper:   {name:"Copper Ember",   bg:"#14100C", bg2:"#1C1510", card:"#241B12", card2:"#322619", acc:"#E08A4C", acc2:"#A85F2A", accSoft:"#2A1D12", accGlow:"rgba(224,138,76,.35)",  text:"#F2EAE0", muted:"#B8A48E", strong:"#FFFFFF", line:"#33291C", line2:"#403324", onAcc:"#14100C", accText:"#E08A4C"},
   pearl:    {name:"Pearl Minimal",  bg:"#F5F3EF", bg2:"#FFFFFF", card:"#FFFFFF", card2:"#EFEDE8", acc:"#9A7B1E", acc2:"#C9A227", accSoft:"#F3EAD0", accGlow:"rgba(154,123,30,.25)",  text:"#1F1B16", muted:"#6E675C", strong:"#000000", line:"#E0DCD2", line2:"#D5D0C4", onAcc:"#F5F3EF", accText:"#9A7B1E"},
-  goodfillers: {name:"Good Fillers", bg:"#FFFFFF", bg2:"#F4F5FB", card:"#FFFFFF", card2:"#EEF0FA", acc:"#FFD400", acc2:"#1B2A7A", accSoft:"#FFF6BF", accGlow:"rgba(27,42,122,.18)", text:"#1A1A1A", muted:"#5A5F73", strong:"#141C5C", line:"#E3E6F2", line2:"#C9CFE8", onAcc:"#141C5C", accText:"#1B2A7A"}
+  goodfillers: {name:"Good Fillers", bg:"#222831", bg2:"#2A303C", card:"#2E3440", card2:"#3A4150", acc:"#FFBE33", acc2:"#E8A800", accSoft:"#3A2E10", accGlow:"rgba(255,190,51,.35)", text:"#EEEEEE", muted:"#AAAAAA", strong:"#FFFFFF", line:"#3A4150", line2:"#4A5262", onAcc:"#222831", accText:"#FFBE33"}
 };
 var THEME_ORDER = ["gold", "emerald", "burgundy", "sapphire", "copper", "pearl", "goodfillers"];
 function themeName(k){ return (THEMES[k] || THEMES.gold).name; }
@@ -12411,6 +12452,63 @@ renderOrderType = function(){
   }
 };
 
+/* ---- Feane filter groups (Good Fillers customer page only) ----
+   The 22 fine menu categories collapse into Feane-style filter chips.
+   "All" shows every category grouped; a group shows its categories. */
+var FEANE_FILTERS = [
+  {label:"All", cats:null},
+  {label:"Pizza", cats:["Pizza — Classic Flavors", "Pizza — Signature Flavors", "Pizza — Premium Flavors"]},
+  {label:"Burgers", cats:["Burger", "Grill Burger"]},
+  {label:"Sandwich & Wrap", cats:["Sandwich", "Wrap"]},
+  {label:"Starters", cats:["Starters", "Cheese Sticks"]},
+  {label:"Salad & Pasta", cats:["Salad", "Pasta (Baked)"]},
+  {label:"Fryz", cats:["Fryz"]},
+  {label:"Wingers", cats:["Wingers", "Nuggets"]},
+  {label:"Combos", cats:["Cheesy Combos", "Combo Cravings"]},
+  {label:"Dips & Extras", cats:["Dips", "Extra Topping"]},
+  {label:"Dessert", cats:["Dessert"]},
+  {label:"Drinks", cats:["Drinks", "Hot Beverages"]},
+  {label:"Kids Meal", cats:["Kids Meal"]}
+];
+var feaneFilter = "All";
+function isFeane(){ return !!(document.body && document.body.classList.contains("feane")); }
+function setFeaneFilter(label){ feaneFilter = label; renderCats(); renderMenu(); }
+
+/* Feane menu: grouped filter chips + card grid (renderMenu outputs the
+   same grouped <h3> + card markup; the grid layout is pure CSS under
+   body.feane, where h3 spans the full grid width). Outside Feane mode
+   the v1.8 renderers run untouched. */
+var _baseRenderCats = renderCats;
+var _baseRenderMenu = renderMenu;
+renderCats = function(){
+  if (!isFeane()) { _baseRenderCats(); return; }
+  var el = document.getElementById("catChips");
+  if (!el) return;
+  el.innerHTML = FEANE_FILTERS.map(function(f){
+    return '<span class="chip' + (f.label === feaneFilter ? " on" : "") + '" onclick="setFeaneFilter(\'' + f.label + '\')">' + f.label + "</span>";
+  }).join("");
+};
+renderMenu = function(){
+  if (!isFeane()) { _baseRenderMenu(); return; }
+  var f = null;
+  FEANE_FILTERS.forEach(function(x){ if (x.label === feaneFilter) f = x; });
+  var items = MENU.filter(function(m){
+    return m.avail && (!f || !f.cats || f.cats.indexOf(m.cat) >= 0);
+  });
+  var html = "";
+  if (!items.length) html = '<p class="muted">No items available in this category right now.</p>';
+  var groups = [];
+  items.forEach(function(m){ if (groups.indexOf(m.cat) < 0) groups.push(m.cat); });
+  groups.forEach(function(c){
+    var group = items.filter(function(m){ return m.cat === c; });
+    if (!group.length) return;
+    html += "<h3>" + c + "</h3>";
+    group.forEach(function(m){ html += menuItemHtml(m); });
+  });
+  document.getElementById("menuList").innerHTML = html;
+  renderCartBar();
+};
+
 /* ---- Overrides of v1.8 functions for Studio behaviour ---- */
 /* Currency comes from the active restaurant (Rs / AED). */
 fmt = function(n){ return (REST && REST.currency ? REST.currency : "Rs") + " " + n.toLocaleString("en-US"); };
@@ -12437,7 +12535,7 @@ resetMenu = function(){
     REST.customized = false;
   }
   else { var saved = REST ? findRestaurant(REST.id) : null; MENU = (saved && saved.menu) ? menuWithImg(saved.menu) : MENU; }
-  cart = {}; selOpt = {}; selCrust = {}; saveMenu(); cat = "All";
+  cart = {}; selOpt = {}; selCrust = {}; saveMenu(); cat = "All"; feaneFilter = "All";
   renderCats(); renderMenu(); renderBill(); renderOwner(); renderKitchen();
   toast("Menu restored.");
 };
@@ -12470,6 +12568,60 @@ showView = function(v){
   if (v === "studio") { renderStudioList(); renderStudioLinks(); }
 };
 
+/* ---- Feane hero + footer (Good Fillers customer page only) ---- */
+function ensureFeaneHero(){
+  var view = document.getElementById("view-customer");
+  if (!view) return null;
+  var hero = document.getElementById("feaneHero");
+  if (!hero) {
+    hero = document.createElement("div");
+    hero.id = "feaneHero";
+    hero.className = "feane-hero hidden";
+    hero.innerHTML = '<div class="feane-hero-text"><h1>Fast Food<br><span>Restaurant</span></h1>'
+      + "<p>Good Fillers — Filled With Goodness. Sialkot's favourite pizza, burgers &amp; wings. Free delivery, all prices include taxes.</p>"
+      + '<button class="btn btn-gold feane-order-btn" onclick="scrollToId(\'menuSec\')">Order Now</button></div>'
+      + '<div class="feane-hero-img"><img src="' + photoUri(0) + '" alt="Good Fillers"></div>';
+    view.insertBefore(hero, view.firstChild);
+  }
+  return hero;
+}
+function ensureFeaneFooter(){
+  var view = document.getElementById("view-customer");
+  if (!view) return null;
+  var foot = document.getElementById("feaneFooter");
+  if (!foot) {
+    foot = document.createElement("div");
+    foot.id = "feaneFooter";
+    foot.className = "feane-footer hidden";
+    view.appendChild(foot);
+  }
+  return foot;
+}
+function renderFeaneChrome(){
+  var on = isFeane();
+  var hero = ensureFeaneHero();
+  if (hero) hero.classList.toggle("hidden", !on);
+  /* In Feane mode the branches live in the footer strip below the menu,
+     so the top branches card (above the order form) is hidden. */
+  var bc = document.getElementById("branchesCard");
+  if (bc && on) bc.classList.add("hidden");
+  var foot = ensureFeaneFooter();
+  if (!foot) return;
+  if (!on || !REST || !REST.branches || !REST.branches.length) { foot.classList.add("hidden"); return; }
+  var html = '<h2 class="feane-foot-title">Branches &amp; Contact</h2><div class="feane-branch-grid">';
+  REST.branches.forEach(function(b){
+    var wa = String(b.whatsapp || "").replace(/\D/g, "");
+    var firstPhone = String(b.phone || "").split("/")[0].trim().replace(/\s/g, "");
+    html += '<div class="feane-branch"><b>' + escHtml(b.name) + '</b><span>' + escHtml(b.address || "") + '</span><span>' + escHtml(b.phone || "") + '</span>'
+      + '<span class="row" style="gap:6px;margin-top:8px"><a class="btn btn-sm btn-gold" href="tel:' + escHtml(firstPhone) + '">Call</a>'
+      + (wa ? '<a class="btn btn-sm btn-light" href="https://wa.me/' + wa + '" target="_blank">WhatsApp</a>' : '') + '</span></div>';
+  });
+  html += '</div><p class="feane-foot-note">Free Delivery &bull; All Prices Include Taxes &bull; Open ' + escHtml(REST.hours || "") + '</p>'
+    + '<div class="feane-foot-bar">Good Fillers — Filled With Goodness &bull; Powered by DineQR</div>';
+  foot.innerHTML = html;
+  foot.classList.remove("hidden");
+}
+
 /* ---- Apply a restaurant to the whole app ---- */
 function renderBranches(){
   var card = document.getElementById("branchesCard");
@@ -12497,6 +12649,10 @@ function applyRestaurant(r){
   cat = "All"; cart = {};
   selOpt = {}; selCrust = {};
   applyTheme(r.theme || "gold");
+  /* Feane look: only the Good Fillers customer page (#r=goodfillers).
+     Taste Hub and the Studio builder keep their own themes/layouts. */
+  document.body.classList.toggle("feane", MODE === "customer" && r && r.id === "goodfillers");
+  feaneFilter = "All";
   document.title = r.name + " — DineQR";
   var hn = document.getElementById("hdrName"); if (hn) hn.textContent = r.name;
   var hs = document.getElementById("hdrSub");
@@ -12533,6 +12689,7 @@ function applyRestaurant(r){
     }
   }
   renderBranches();
+  renderFeaneChrome();
   renderOrderType(); renderCats(); renderMenu(); renderBill(); renderStars(); renderKitchen(); renderOwner();
 }
 
