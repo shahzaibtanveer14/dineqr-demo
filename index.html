@@ -142,14 +142,14 @@ body.pro main{max-width:1140px}
    the scrollbar-width excess of 100vw; it propagates to the viewport
    in Chrome, so the sticky nav keeps working. */
 body.pro{overflow-x:hidden}
-body.pro .pro-nav,body.pro .pro-hero,body.pro .pro-sig,body.pro .pro-how,body.pro .pro-pitch,body.pro .pro-footer{width:100vw;margin-left:calc(50% - 50vw)}
+body.pro .pro-nav,body.pro .pro-hero,body.pro .pro-sig,body.pro .pro-how,body.pro .pro-footer{width:100vw;margin-left:calc(50% - 50vw)}
 body.pro header{border-bottom-color:var(--line);padding:12px 20px}
 body.pro .card{border-color:var(--line)}
 body.pro #view-customer .card{max-width:640px;margin-left:auto;margin-right:auto}
 body.pro #view-customer #menuSec{max-width:none;background:transparent;border:0;padding:0}
 body.pro #menuSec h2{text-align:center;font-size:28px;margin-bottom:4px;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px}
 body.pro #menuSec h2::after{content:"";display:block;width:64px;height:2px;background:#C9A227;border-radius:99px;margin:12px auto 0}
-body.pro #menuSec,body.pro #proHero,body.pro #proFooter,body.pro .pro-sig,body.pro #proHow,body.pro #proPitch{scroll-margin-top:96px}
+body.pro #menuSec,body.pro #proHero,body.pro #proFooter,body.pro .pro-sig,body.pro #proHow{scroll-margin-top:96px}
 body.pro #catChips{text-align:center;margin:14px 0 22px}
 body.pro #catChips .chip{margin:0 4px 8px;padding:8px 16px}
 body.pro #menuList{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -220,9 +220,7 @@ body.pro header{display:none}
 @media(max-width:1100px){.pro-sig-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.pro-sig-grid{grid-template-columns:1fr}.pro-sig-card img{height:200px}}
 /* Pro footer: navy, 3 columns (brand / hours / contact), footer bar. */
-/* Pro sales sections (sell DineQR to restaurant owners): "How It
-   Works" (white band, 3 numbered steps) and the owner pitch (pearl
-   band, 4 benefit cards + yellow CTA to the Studio builder). */
+/* Pro "How It Works" section: white band, 3 numbered steps. */
 .pro-sec-title{text-align:center;font-size:30px;color:#1B2A7A;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px;margin:0}
 .pro-sec-title::after{content:"";display:block;width:64px;height:2px;background:#C9A227;border-radius:99px;margin:12px auto 0}
 .pro-sec-sub{text-align:center;color:var(--muted);margin:10px 0 24px;font-size:14.5px}
@@ -233,15 +231,7 @@ body.pro header{display:none}
 .pro-how-num{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#FFD400;color:#1B2A7A;font-size:22px;font-weight:800;margin-bottom:12px}
 .pro-how-step h3{font-size:18px;color:#1B2A7A;margin:0 0 6px}
 .pro-how-step p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
-.pro-pitch{margin:0;padding:48px max(20px,calc((100vw - 1140px)/2)) 52px;background:#FAF9F6;text-align:center}
-.pro-pitch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:left;margin-bottom:28px}
-.pro-pitch-card{background:#FFFFFF;border:1px solid var(--line);border-top:3px solid #C9A227;border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(27,42,122,.08)}
-.pro-pitch-card h3{font-size:17px;color:#1B2A7A;margin:0 0 8px}
-.pro-pitch-card p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0}
-.pro-pitch-cta{background:#FFD400;color:#1B2A7A;padding:14px 30px;font-size:16px;font-weight:800}
-.pro-pitch-cta:hover{background:#F0C800}
-@media(max-width:1100px){.pro-pitch-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.pro-how-grid{grid-template-columns:1fr}.pro-how-step:not(:last-child)::after{display:none}.pro-pitch-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.pro-how-grid{grid-template-columns:1fr}.pro-how-step:not(:last-child)::after{display:none}}
 .pro-footer{margin:32px 0 0;background:#1B2A7A;color:#FFFFFF;border-radius:0;padding:40px max(20px,calc((100vw - 1140px)/2)) 24px;box-shadow:none}
 .pro-foot-inner{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:28px}
 .pro-foot-col{display:flex;flex-direction:column;gap:6px}
@@ -12818,12 +12808,11 @@ function renderProSig(){
     + '<div class="pro-sig-grid">' + cards + '</div>'
     + '<button class="btn pro-view-full" onclick="scrollToId(\'menuSec\')">View Full Menu</button>';
 }
-/* ---- Pro sales sections (Good Fillers customer page only) ----
-   These sell the DineQR system itself to restaurant owners: "How It
-   Works" (the ordering flow) and the owner pitch (why to buy it).
-   Inserted between the bill area and the navy footer. No invented
-   data: no sales phone/WhatsApp number, no price, no package, no
-   email — the CTA goes to the Studio builder, not to any contact. */
+/* ---- Pro "How It Works" section (Good Fillers customer page only) ----
+   Shows the ordering flow to customers: scan QR, menu opens, order
+   arrives on WhatsApp. Inserted between the bill area and the navy
+   footer. (The owner pitch section was removed at his word
+   2026-12-02 — "han hata do".) */
 function ensureProSales(){
   var view = document.getElementById("view-customer");
   if (!view) return null;
@@ -12842,27 +12831,8 @@ function ensureProSales(){
       + '</div>';
     if (foot) view.insertBefore(how, foot); else view.appendChild(how);
   }
-  var pitch = document.getElementById("proPitch");
-  if (!pitch) {
-    pitch = document.createElement("div");
-    pitch.id = "proPitch";
-    pitch.className = "pro-pitch hidden";
-    pitch.innerHTML = '<h2 class="pro-sec-title">Get This QR Menu For Your Restaurant</h2>'
-      + '<p class="pro-sec-sub">Turn every table into an order — no app, no commission, no fuss.</p>'
-      + '<div class="pro-pitch-grid">'
-      + '<div class="pro-pitch-card"><h3>No Commission</h3><p>No per-order commission. Orders come direct to you.</p></div>'
-      + '<div class="pro-pitch-card"><h3>WhatsApp Orders</h3><p>Orders arrive on WhatsApp. Customers need no app.</p></div>'
-      + '<div class="pro-pitch-card"><h3>Your Branding</h3><p>Your logo, your theme, your prices — it looks like you.</p></div>'
-      + '<div class="pro-pitch-card"><h3>5-Minute Setup</h3><p>Print the QR, put it on the table, start taking orders.</p></div>'
-      + '</div>'
-      + '<button class="btn pro-pitch-cta" onclick="proGoBuilder()">Create Your Restaurant\'s Menu</button>';
-    if (foot) view.insertBefore(pitch, foot); else view.appendChild(pitch);
-  }
-  return {how: how, pitch: pitch};
+  return {how: how};
 }
-/* The sales CTA goes to the Studio builder: the base URL with no
-   hash boots into Studio mode (boot routing runs once at load). */
-function proGoBuilder(){ location.href = location.href.split("#")[0]; }
 function fmtWa(w){
   w = String(w || "").replace(/\D/g, "");
   if (w.indexOf("92") === 0 && w.length === 12) return "+92 " + w.slice(2, 5) + " " + w.slice(5, 8) + " " + w.slice(8);
@@ -12883,7 +12853,7 @@ function renderProChrome(){
   var foot = ensureProFooter();
   if (!foot) return;
   var _sales = ensureProSales();
-  if (_sales) { _sales.how.classList.toggle("hidden", !on); _sales.pitch.classList.toggle("hidden", !on); }
+  if (_sales) { _sales.how.classList.toggle("hidden", !on); }
   if (!on || !REST || !REST.branches || !REST.branches.length) { foot.classList.add("hidden"); return; }
   var html = '<div class="pro-foot-inner">'
     + '<div class="pro-foot-col"><img class="pro-foot-logo" src="' + GF_LOGO_URI + '" alt="Good Fillers">'
