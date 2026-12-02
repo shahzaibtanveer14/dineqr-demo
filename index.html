@@ -142,14 +142,14 @@ body.pro main{max-width:1140px}
    the scrollbar-width excess of 100vw; it propagates to the viewport
    in Chrome, so the sticky nav keeps working. */
 body.pro{overflow-x:hidden}
-body.pro .pro-nav,body.pro .pro-hero,body.pro .pro-sig,body.pro .pro-footer{width:100vw;margin-left:calc(50% - 50vw)}
+body.pro .pro-nav,body.pro .pro-hero,body.pro .pro-sig,body.pro .pro-how,body.pro .pro-pitch,body.pro .pro-footer{width:100vw;margin-left:calc(50% - 50vw)}
 body.pro header{border-bottom-color:var(--line);padding:12px 20px}
 body.pro .card{border-color:var(--line)}
 body.pro #view-customer .card{max-width:640px;margin-left:auto;margin-right:auto}
 body.pro #view-customer #menuSec{max-width:none;background:transparent;border:0;padding:0}
 body.pro #menuSec h2{text-align:center;font-size:28px;margin-bottom:4px;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px}
 body.pro #menuSec h2::after{content:"";display:block;width:64px;height:2px;background:#C9A227;border-radius:99px;margin:12px auto 0}
-body.pro #menuSec,body.pro #proHero,body.pro #proFooter,body.pro .pro-sig{scroll-margin-top:96px}
+body.pro #menuSec,body.pro #proHero,body.pro #proFooter,body.pro .pro-sig,body.pro #proHow,body.pro #proPitch{scroll-margin-top:96px}
 body.pro #catChips{text-align:center;margin:14px 0 22px}
 body.pro #catChips .chip{margin:0 4px 8px;padding:8px 16px}
 body.pro #menuList{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -182,29 +182,27 @@ body.pro .cartbar{box-shadow:0 6px 20px rgba(27,42,122,.16)}
 /* Pro hero: white card, navy heading, yellow accent underline, navy
    Order Now button with yellow text, food photo in a clean frame.
    Premium Light: roomier padding + a thin gold top border. */
-.pro-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;background:#FAF9F6;border:0;border-radius:0;box-shadow:none;padding:56px 0 56px max(24px,calc((100vw - 1140px)/2));margin-bottom:0}
-.pro-hero-text{min-width:0}
+.pro-hero{display:block;text-align:center;background:#FAF9F6;border:0;border-radius:0;box-shadow:none;padding:56px 20px 60px;margin-bottom:0}
+.pro-hero-text{min-width:0;max-width:760px;margin:0 auto}
 .pro-hero h1{font-size:44px;line-height:1.05;color:#1B2A7A}
-.pro-hero-rule{width:72px;height:5px;background:#FFD400;border-radius:99px;margin:14px 0 0}
+.pro-hero-rule{width:72px;height:5px;background:#FFD400;border-radius:99px;margin:14px auto 0}
 .pro-hero p{color:var(--muted);margin:12px 0 18px;font-size:15.5px}
 .pro-order-btn{background:#1B2A7A;color:#FFD400;padding:13px 26px;font-size:15px}
-.pro-hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.pro-hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .pro-explore-btn{background:#FFD400;color:#1B2A7A;padding:13px 24px;font-size:15px;font-weight:800}
 .pro-explore-btn:hover{background:#F0C800}
 .pro-book-btn{background:transparent;color:#1B2A7A;border:2px solid #1B2A7A;padding:11px 22px;font-size:15px;font-weight:800}
 .pro-book-btn:hover{background:#1B2A7A;color:#FFFFFF}
-.pro-trust{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13.5px;font-weight:700;margin-top:18px}
+.pro-trust{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:13.5px;font-weight:700;margin-top:18px}
 .pro-trust i{color:#C9A227;font-style:normal}
-.pro-hero-img{width:100%;min-width:0}
-.pro-hero-img img{width:100%;height:440px;object-fit:cover;border-radius:0;border:0;box-shadow:none;display:block;background:var(--card2)}
 /* Real Good Fillers logo (clean HD 600x600, sent by the user): nav + hero, pro mode only.
    Never stretched — width set, height auto. The logo's own pure-white
    background blends with the white nav. In pro mode the slim app header
    is hidden entirely — the logo lives in the top nav and the hero,
    exactly like the reference mockup. */
 body.pro header{display:none}
-.pro-hero-logo{width:360px;max-width:85%;height:auto;display:block}
-@media(max-width:700px){.pro-hero{grid-template-columns:1fr;text-align:center;padding:36px 20px}.pro-hero h1{font-size:32px}.pro-hero-rule{margin-left:auto;margin-right:auto}.pro-hero-btns{justify-content:center}.pro-trust{justify-content:center}.pro-hero-img{width:100%}.pro-hero-img img{width:100%;height:220px}.pro-hero-logo{width:240px}}
+.pro-hero-logo{width:360px;max-width:85%;height:auto;display:block;margin:0 auto}
+@media(max-width:700px){.pro-hero{text-align:center;padding:36px 20px}.pro-hero h1{font-size:32px}.pro-hero-rule{margin-left:auto;margin-right:auto}.pro-hero-btns{justify-content:center}.pro-trust{justify-content:center}.pro-hero-logo{width:240px}}
 /* Our Signature Menu: 6 real pizzas, 3-column card grid, yellow price tags. */
 .pro-sig{margin:0;padding:48px max(20px,calc((100vw - 1140px)/2)) 44px;background:transparent}
 .pro-sig-title{text-align:center;font-size:30px;color:#1B2A7A;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px;margin:0}
@@ -222,6 +220,28 @@ body.pro header{display:none}
 @media(max-width:1100px){.pro-sig-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.pro-sig-grid{grid-template-columns:1fr}.pro-sig-card img{height:200px}}
 /* Pro footer: navy, 3 columns (brand / hours / contact), footer bar. */
+/* Pro sales sections (sell DineQR to restaurant owners): "How It
+   Works" (white band, 3 numbered steps) and the owner pitch (pearl
+   band, 4 benefit cards + yellow CTA to the Studio builder). */
+.pro-sec-title{text-align:center;font-size:30px;color:#1B2A7A;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px;margin:0}
+.pro-sec-title::after{content:"";display:block;width:64px;height:2px;background:#C9A227;border-radius:99px;margin:12px auto 0}
+.pro-sec-sub{text-align:center;color:var(--muted);margin:10px 0 24px;font-size:14.5px}
+.pro-how{margin:0;padding:48px max(20px,calc((100vw - 1140px)/2)) 44px;background:#FFFFFF}
+.pro-how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pro-how-step{position:relative;text-align:center;padding:8px 12px}
+.pro-how-step:not(:last-child)::after{content:"\2192";position:absolute;right:-16px;top:34px;font-size:26px;color:#C9A227;font-weight:800}
+.pro-how-num{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#FFD400;color:#1B2A7A;font-size:22px;font-weight:800;margin-bottom:12px}
+.pro-how-step h3{font-size:18px;color:#1B2A7A;margin:0 0 6px}
+.pro-how-step p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.pro-pitch{margin:0;padding:48px max(20px,calc((100vw - 1140px)/2)) 52px;background:#FAF9F6;text-align:center}
+.pro-pitch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:left;margin-bottom:28px}
+.pro-pitch-card{background:#FFFFFF;border:1px solid var(--line);border-top:3px solid #C9A227;border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(27,42,122,.08)}
+.pro-pitch-card h3{font-size:17px;color:#1B2A7A;margin:0 0 8px}
+.pro-pitch-card p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0}
+.pro-pitch-cta{background:#FFD400;color:#1B2A7A;padding:14px 30px;font-size:16px;font-weight:800}
+.pro-pitch-cta:hover{background:#F0C800}
+@media(max-width:1100px){.pro-pitch-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.pro-how-grid{grid-template-columns:1fr}.pro-how-step:not(:last-child)::after{display:none}.pro-pitch-grid{grid-template-columns:1fr}}
 .pro-footer{margin:32px 0 0;background:#1B2A7A;color:#FFFFFF;border-radius:0;padding:40px max(20px,calc((100vw - 1140px)/2)) 24px;box-shadow:none}
 .pro-foot-inner{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:28px}
 .pro-foot-col{display:flex;flex-direction:column;gap:6px}
@@ -12682,8 +12702,7 @@ function ensureProHero(){
       + "<p>Sialkot's favourite pizza, burgers &amp; wings. Free delivery, all prices include taxes.</p>"
       + '<div class="pro-hero-btns"><button class="btn pro-explore-btn" onclick="scrollToId(\'menuSec\')">Explore Our Menu</button>'
       + '<button class="btn pro-book-btn" onclick="scrollToId(\'proFooter\')">Book a Table</button></div>'
-      + '<div class="pro-trust"><span>Fresh Ingredients</span><i>&bull;</i><span>Fast Delivery</span><i>&bull;</i><span>Made to Order</span></div></div>'
-      + '<div class="pro-hero-img"><img src="' + photoUri(10) + '" alt="Signature Pizza"></div>';
+      + '<div class="pro-trust"><span>Fresh Ingredients</span><i>&bull;</i><span>Fast Delivery</span><i>&bull;</i><span>Made to Order</span></div></div>';
     /* After the top nav when it exists (nav is the first child), else first. */
     var nav0 = document.getElementById("proNav");
     if (nav0 && nav0.nextSibling) view.insertBefore(hero, nav0.nextSibling);
@@ -12799,6 +12818,51 @@ function renderProSig(){
     + '<div class="pro-sig-grid">' + cards + '</div>'
     + '<button class="btn pro-view-full" onclick="scrollToId(\'menuSec\')">View Full Menu</button>';
 }
+/* ---- Pro sales sections (Good Fillers customer page only) ----
+   These sell the DineQR system itself to restaurant owners: "How It
+   Works" (the ordering flow) and the owner pitch (why to buy it).
+   Inserted between the bill area and the navy footer. No invented
+   data: no sales phone/WhatsApp number, no price, no package, no
+   email — the CTA goes to the Studio builder, not to any contact. */
+function ensureProSales(){
+  var view = document.getElementById("view-customer");
+  if (!view) return null;
+  var foot = document.getElementById("proFooter");
+  var how = document.getElementById("proHow");
+  if (!how) {
+    how = document.createElement("div");
+    how.id = "proHow";
+    how.className = "pro-how hidden";
+    how.innerHTML = '<h2 class="pro-sec-title">How It Works</h2>'
+      + '<p class="pro-sec-sub">Three simple steps — no app needed.</p>'
+      + '<div class="pro-how-grid">'
+      + '<div class="pro-how-step"><span class="pro-how-num">1</span><h3>Scan QR Code</h3><p>Your customer scans the QR code on the table.</p></div>'
+      + '<div class="pro-how-step"><span class="pro-how-num">2</span><h3>Menu Opens</h3><p>The full menu book opens on their phone, instantly.</p></div>'
+      + '<div class="pro-how-step"><span class="pro-how-num">3</span><h3>Order On WhatsApp</h3><p>The order arrives straight on your WhatsApp.</p></div>'
+      + '</div>';
+    if (foot) view.insertBefore(how, foot); else view.appendChild(how);
+  }
+  var pitch = document.getElementById("proPitch");
+  if (!pitch) {
+    pitch = document.createElement("div");
+    pitch.id = "proPitch";
+    pitch.className = "pro-pitch hidden";
+    pitch.innerHTML = '<h2 class="pro-sec-title">Get This QR Menu For Your Restaurant</h2>'
+      + '<p class="pro-sec-sub">Turn every table into an order — no app, no commission, no fuss.</p>'
+      + '<div class="pro-pitch-grid">'
+      + '<div class="pro-pitch-card"><h3>No Commission</h3><p>No per-order commission. Orders come direct to you.</p></div>'
+      + '<div class="pro-pitch-card"><h3>WhatsApp Orders</h3><p>Orders arrive on WhatsApp. Customers need no app.</p></div>'
+      + '<div class="pro-pitch-card"><h3>Your Branding</h3><p>Your logo, your theme, your prices — it looks like you.</p></div>'
+      + '<div class="pro-pitch-card"><h3>5-Minute Setup</h3><p>Print the QR, put it on the table, start taking orders.</p></div>'
+      + '</div>'
+      + '<button class="btn pro-pitch-cta" onclick="proGoBuilder()">Create Your Restaurant\'s Menu</button>';
+    if (foot) view.insertBefore(pitch, foot); else view.appendChild(pitch);
+  }
+  return {how: how, pitch: pitch};
+}
+/* The sales CTA goes to the Studio builder: the base URL with no
+   hash boots into Studio mode (boot routing runs once at load). */
+function proGoBuilder(){ location.href = location.href.split("#")[0]; }
 function fmtWa(w){
   w = String(w || "").replace(/\D/g, "");
   if (w.indexOf("92") === 0 && w.length === 12) return "+92 " + w.slice(2, 5) + " " + w.slice(5, 8) + " " + w.slice(8);
@@ -12818,6 +12882,8 @@ function renderProChrome(){
   if (bc && on) bc.classList.add("hidden");
   var foot = ensureProFooter();
   if (!foot) return;
+  var _sales = ensureProSales();
+  if (_sales) { _sales.how.classList.toggle("hidden", !on); _sales.pitch.classList.toggle("hidden", !on); }
   if (!on || !REST || !REST.branches || !REST.branches.length) { foot.classList.add("hidden"); return; }
   var html = '<div class="pro-foot-inner">'
     + '<div class="pro-foot-col"><img class="pro-foot-logo" src="' + GF_LOGO_URI + '" alt="Good Fillers">'
