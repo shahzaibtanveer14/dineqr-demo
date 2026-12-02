@@ -12332,13 +12332,22 @@ function itemLabel(m, opt, crust){
   if (m.crust && crust != null) s += " — " + (crust === 0 ? "Thin Crust" : "Deep Pan");
   return s;
 }
+function itemQtyTotal(id){
+  /* Total qty of one item across ALL its variants (sizes/crusts). The row
+     stepper shows this total, so the number always matches the cart. */
+  var n = 0;
+  Object.keys(cart).forEach(function(k){
+    if (parseCartKey(k).id === id) n += cart[k];
+  });
+  return n;
+}
 function setOpt(id, i){ selOpt[id] = i; renderMenu(); }
 function setCrust(id, i){ selCrust[id] = i; renderMenu(); }
 menuItemHtml = function(m){
   var hasOpts = !!(m.options && m.options.length);
   var opt = hasOpts ? (selOpt[m.id] || 0) : -1;
   var crust = m.crust ? (selCrust[m.id] || 0) : -1;
-  var q = cart[cartKey(m.id, opt, crust)] || 0;
+  var q = itemQtyTotal(m.id);
   var html = '<div class="menu-item">';
   if (m.img) html += '<img class="mi-img" src="' + m.img + '" alt="' + m.name + '" onerror="this.style.display=\'none\'">';
   html += '<div class="mi-body"><div class="mi-name">' + m.name
@@ -12366,6 +12375,16 @@ chQty = function(id, d){
   var opt = (m.options && m.options.length) ? (selOpt[id] || 0) : -1;
   var crust = m.crust ? (selCrust[id] || 0) : -1;
   var k = cartKey(id, opt, crust);
+  if (d < 0 && !(cart[k] > 0)) {
+    /* BUG FIX (cart minus): the stepper used to target only the currently
+       selected variant. If the cart held another variant (e.g. Small added
+       via a signature card, then Large tapped to check its price), minus
+       hit an empty key and did nothing while the item stayed in the bill.
+       Fall back to the most recently added variant of this item, so minus
+       always decreases the item by 1. */
+    var keys = Object.keys(cart).filter(function(kk){ return parseCartKey(kk).id === id; });
+    if (keys.length) k = keys[keys.length - 1];
+  }
   cart[k] = Math.max(0, (cart[k] || 0) + d);
   if (cart[k] === 0) delete cart[k];
   renderMenu(); renderBill();
