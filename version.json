@@ -1,6 +1,10 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
-  "apkUrl": "https://github.com/shahzaibtanveer14/dineqr-demo/releases/download/v1.4/DineQR-Demo-v1.4.apk",
-  "notes": "QR Scan + Table QR codes"
+  "versionCode": 6,
+  "versionName": "1.5",
+  "apkUrl": "https://github.com/shahzaibtanveer14/dineqr-demo/releases/download/v1.5/DineQR-Demo-v1.5.apk",
+  "notes": "Online Payment (Demo) - JazzCash, Easypaisa, Card"
 }
+
+
+
+
