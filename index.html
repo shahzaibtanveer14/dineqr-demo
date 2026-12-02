@@ -9,9 +9,9 @@
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
 header{position:sticky;top:0;z-index:20;background:var(--bg2);border-bottom:1px solid var(--acc2);padding:10px 14px;display:flex;align-items:center;gap:10px}
 header img{width:40px;height:40px;border-radius:10px}
-header .t1{font-size:17px;font-weight:800;letter-spacing:.2px;color:var(--acc)}
+header .t1{font-size:17px;font-weight:800;letter-spacing:.2px;color:var(--accText)}
 header .t2{font-size:11.5px;color:var(--muted)}
-.demo-pill{margin-left:auto;background:var(--accSoft);color:var(--acc);border:1px solid var(--acc2);font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.demo-pill{margin-left:auto;background:var(--accSoft);color:var(--accText);border:1px solid var(--acc2);font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
 main{padding:12px 12px 84px;max-width:640px;margin:0 auto}
 .view{display:none}.view.on{display:block}
 .card{background:var(--card);border:1px solid var(--acc2);border-radius:14px;padding:14px;margin-bottom:12px}
@@ -21,9 +21,9 @@ h3{font-size:14px;margin:12px 0 6px;color:var(--strong)}
 .row{display:flex;align-items:center;gap:8px}
 .spread{justify-content:space-between}
 .btn{display:inline-block;border:0;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:700;cursor:pointer;text-align:center}
-.btn-gold{background:var(--acc);color:var(--bg)}
+.btn-gold{background:var(--acc);color:var(--onAcc)}
 .btn-light{background:var(--card2);color:var(--text);border:1px solid var(--line2)}
-.btn-ghost{background:transparent;color:var(--acc);border:1px solid var(--acc2)}
+.btn-ghost{background:transparent;color:var(--accText);border:1px solid var(--acc2)}
 .btn-block{width:100%;margin-top:8px}
 .btn-sm{padding:7px 10px;font-size:13px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -31,22 +31,22 @@ h3{font-size:14px;margin:12px 0 6px;color:var(--strong)}
 .action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .action-grid .btn{padding:13px 8px}
 .chip{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid var(--acc2);background:var(--card);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;margin:0 6px 6px 0}
-.chip.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.chip.on{background:var(--acc);color:var(--onAcc);border-color:var(--acc)}
 .menu-item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .menu-item .mi-img{width:76px;height:76px;object-fit:cover;border-radius:10px;flex:none;background:var(--card2)}
 .menu-item:last-child{border-bottom:0}
 .menu-item .mi-body{flex:1}
 .menu-item .mi-name{font-weight:700;font-size:15px;color:var(--strong)}
 .menu-item .mi-desc{font-size:12.5px;color:var(--muted);margin:2px 0 4px}
-.menu-item .mi-price{font-weight:800;color:var(--acc)}
+.menu-item .mi-price{font-weight:800;color:var(--accText)}
 .qty{display:flex;align-items:center;gap:8px}
-.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--acc2);background:var(--card);color:var(--acc);font-size:17px;font-weight:800;cursor:pointer}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--acc2);background:var(--card);color:var(--accText);font-size:17px;font-weight:800;cursor:pointer}
 .qty span{min-width:18px;text-align:center;font-weight:700;color:var(--strong)}
 .cartbar{position:fixed;left:12px;right:12px;bottom:74px;max-width:616px;margin:0 auto;background:var(--card);color:var(--strong);border:1px solid var(--acc2);border-radius:12px;padding:12px 14px;display:none;align-items:center;justify-content:space-between;z-index:25;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .cartbar.show{display:flex}
-.cartbar button{background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer}
+.cartbar button{background:var(--acc);color:var(--onAcc);border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer}
 .pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
-.pill-wait{background:var(--accSoft);color:var(--acc)}
+.pill-wait{background:var(--accSoft);color:var(--accText)}
 .pill-late{background:#3A1616;color:#FF6B61}
 .pill-manual{background:var(--card2);color:var(--muted)}
 .pill-ok{background:#0F2A1E;color:#4ADE80}
@@ -54,28 +54,28 @@ h3{font-size:14px;margin:12px 0 6px;color:var(--strong)}
 .steps{display:flex;gap:0;margin:12px 0 4px}
 .step{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:#777777;position:relative;padding-top:20px}
 .step::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:#3A3A3A}
-.step.done{color:var(--acc)}.step.done::before{background:var(--acc)}
-.step.now{color:var(--acc)}.step.now::before{background:var(--acc);box-shadow:0 0 0 4px var(--accGlow)}
+.step.done{color:var(--accText)}.step.done::before{background:var(--acc)}
+.step.now{color:var(--accText)}.step.now::before{background:var(--acc);box-shadow:0 0 0 4px var(--accGlow)}
 .metric{background:var(--card);border:1px solid var(--acc2);border-radius:12px;padding:12px}
-.metric .mv{font-size:20px;font-weight:800;color:var(--acc)}
+.metric .mv{font-size:20px;font-weight:800;color:var(--accText)}
 .metric .ml{font-size:12px;color:var(--muted)}
 .table-cell{background:var(--card2);border-radius:10px;padding:10px;text-align:center;font-weight:700;font-size:13px;color:var(--text)}
 .table-cell.free{background:#0F2A1E;color:#4ADE80}
-.table-cell.busy{background:var(--accSoft);color:var(--acc)}
+.table-cell.busy{background:var(--accSoft);color:var(--accText)}
 .order-card{border:1px solid var(--acc2);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--card)}
 .kv{display:flex;justify-content:space-between;padding:5px 0;font-size:14px}
 .kv.total{font-weight:800;font-size:16px;border-top:1px solid var(--line);margin-top:6px;padding-top:10px;color:var(--strong)}
 .stars{font-size:30px;letter-spacing:6px;color:#555555;cursor:pointer}
-.stars .on{color:var(--acc)}
-.toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:var(--acc);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:600;display:none;z-index:40;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.stars .on{color:var(--accText)}
+.toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:var(--acc);color:var(--onAcc);padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:600;display:none;z-index:40;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toggle{width:44px;height:24px;border-radius:999px;background:#3A3A3A;position:relative;cursor:pointer;flex:none}
 .toggle::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
 .toggle.on{background:var(--acc)}.toggle.on::after{left:22px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg2);border-top:1px solid var(--line);display:flex;z-index:30}
 nav button{flex:1;border:0;background:var(--bg2);padding:11px 4px 12px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
-nav button.on{color:var(--acc)}
+nav button.on{color:var(--accText)}
 nav button .ic{display:block;font-size:17px;line-height:1.1}
-.note{background:#241F10;border:1px solid var(--acc2);color:#E8C766;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.note{background:var(--accSoft);border:1px solid var(--acc2);color:var(--accText);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
 .wa-card{border-left:4px solid #25d366;background:#12211A}
 .wa-card.warn{border-left-color:#f5a623;background:#241F10}
 .hidden{display:none!important}
@@ -115,7 +115,12 @@ input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line2);bord
 }
 
 /* DineQR Studio additions — theme variables + builder rows. */
-:root{--bg:#121212;--bg2:#1A1A1A;--card:#1E1E1E;--card2:#2A2A2A;--acc:#D4AF37;--acc2:#C9A227;--accSoft:#2A2416;--accGlow:rgba(212,175,55,.35);--text:#E8E8E8;--muted:#AAAAAA;--strong:#FFFFFF;--line:#2E2A22;--line2:#3A3325}
+:root{--bg:#121212;--bg2:#1A1A1A;--card:#1E1E1E;--card2:#2A2A2A;--acc:#D4AF37;--acc2:#C9A227;--accSoft:#2A2416;--accGlow:rgba(212,175,55,.35);--text:#E8E8E8;--muted:#AAAAAA;--strong:#FFFFFF;--line:#2E2A22;--line2:#3A3325;--onAcc:#121212;--accText:#D4AF37}
+.opt-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.opt-row .chip{margin:0}
+.st-nophoto{width:52px;height:52px;flex:none;border-radius:8px;background:var(--card2);color:var(--muted);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center}
+.branch-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.branch-row:last-child{border-bottom:0}
 .st-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .st-row img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none;background:var(--card2)}
 .st-row:last-child{border-bottom:0}
@@ -128,14 +133,14 @@ input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line2);bord
 <body>
 <header>
   <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAANmUlEQVR4nO3dS3IbyRVAUVDRu7Hm8jKslcrLcM/l9cgDmW1I5gcEqioz654zVzSQIONdPICdTxem8v3blx+jHwPAHj5//fNp9GPgf7wYBzPgAV4mEI7lsHdk2AM8RhTsx8FuyMAH2Jcg2I6DfICBDzCWILifg/sgQx9gTmLgYxzWDQx9gLWIgfc5oDcY/ABrEwKvczC/MfQBzkkM/Mph/JfBD9AgBH7KH4LBD9BUD4Hskzf4AbhcuiGQe9IGPwAvqYVA5ska/ADcohICp3+SBj8A9zh7CJz2yRn8AGzhrCHwafQD2IPhD8BWzjpTTlU1Z32RAJjDmbYBp3giBj8ARzpDCCz/EYDhD8DRzjB7lg6AM7wAAKxp9Rm05Apj9UMH4FxW/EhguQ2A4Q/AbFacTUsFwIoHDEDDajNqiZXFaocKQNsKHwlMvwEw/AFYzQqza+oAWOEAAeAls8+waQNg9oMDgPfMPMumDICZDwwAPmLWmTZdAMx6UABwrxln2zTfUpzxcABga7P8hcAUGwDDH4CKWWbe8ACY5SAA4CgzzL6hATDDAQDACKNn4LAAGP3EAWC0kbNw+EcAAMDxhgSAd/8A8NOomXh4ABj+APCrEbPx0AAw/AHgZUfPyMMCwPAHgLcdOSsPCQDDHwBuc9TM3D0ADH8A+JgjZqc/AwSAoF0DwLt/ALjP3jN0twAw/AHgMXvO0l0CwPAHgG3sNVN9BwAAgjYPAO/+AWBbe8zWTQPA8AeAfWw9YzcLAMMfAPa15az1HQAACNokALz7B4BjbDVzbQAAIOjhAPDuHwCOtcXsfSgADH8AGOPRGewjAAAIujsAvPsHgLEemcU2AAAQdFcAePcPAHO4dybbAABA0IcDwLt/AJjLPbPZBgAAgj4UAN79A8CcPjqjbQAAIOjmAPDuHwDm9pFZbQMAAEE3BYB3/wCwhltntg0AAAS9GwDe/QPAWm6Z3TYAABAkAAAg6M0AsP4HgDW9N8NtAAAg6NUA8O4fANb21iy3AQCAIAEAAEEvBoD1PwCcw2sz3QYAAIIEAAAE/V8AWP8DwLm8NNttAAAgSAAAQJAAAICgXwLA5/8AcE6/z3gbAAAIEgAAECQAACDorwDw+T8AnNv1rLcBAIAgAQAAQQIAAIIEAAAEPV0uvgB4pL/941+jHwL84t///Pvd/9bPM6955OeK/X3++ueTDQAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEGf/D8AAKDl+7cvP2wAACBIAABAkAAAgCABAABBAgAAggQAAAT9MfoBcDvXa95u1DW1tddoxauEa6/RI1z3fG42AAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCXAccseK1nite2+qcz83ry5nYAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIch0wbGjU1aujrqld8Xpc4CcbAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBrgOGSax4pe8j1x+7ShjGsgEAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAEOQ64IhHrm3ldqOu1n2Ea3lv5/eIM7EBAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABDkOuCFuLaV16x4DfEofo/gJxsAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEGuA4ZJjLrS1/W40GQDAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACDIdcARj1wXW7Pi9bijrhJe0Yqvr+ue2YMNAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAICgp+/fvvwY/SBKaldzjrrGdNQVtys+5hWNOme/v5yJDQAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAoD9GPwBut+IVt4+oXUXqKuH5rfg7WLuSm9vZAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIch0wu6pdYzrqMa9oxZ+NR9SuEmZ+NgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAglwHzLtGXb1aux63dsXtqKtma9fy1n6PuJ0NAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAg1wEvxLWex1jxat0V/7uP8Ltwu1FXCa/4c1VjAwAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgyHXAsKEVr0Bd8frj2jmv+BoxPxsAAAgSAAAQJAAAIEgAAECQAACAIAEAAEECAACCBAAABAkAAAgSAAAQJAAAIEgAAECQAACAIAEAAEGuA16IqzlvN+r61Ec88pgf+dkY9d9dkdeIM7EBAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABDkOuCIFa/HXfEaU9e23m7Fs1rxSt8Vz5lj2AAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACHIdMGzIta23W/Exj+IqYfZgAwAAQQIAAIIEAAAECQAACBIAABAkAAAgSAAAQJAAAIAgAQAAQQIAAIIEAAAECQAACBIAABAkAAAgyHXAsKFHrk8dZcVrW1e8HndFK/5scDsbAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBrgOOcK3nMUad86jrcVe04pW+fq7Ygw0AAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCDXAS9kxWtMmd+on6tHrot95N+u+HxHWfExczsbAAAIEgAAECQAACBIAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAECQAACBIAABAkAAAgCABAABBT9+/ffkx+kEAAMeyAQCAIAEAAEECAACCBAAABH36/PXPp9EPAgA4zuevfz7ZAABAkAAAgCABAABBAgAAggQAAAQJAAAIEgAAEPTpcvn594CjHwgAsL/nmW8DAABBAgAAggQAAAQJAAAI+isAfBEQAM7tetbbAABAkAAAgCABAABBvwSA7wEAwDn9PuNtAAAgSAAAQJAAAICg/wsA3wMAgHN5abbbAABAkAAAgKAXA8DHAABwDq/NdBsAAAgSAAAQ9GoA+BgAANb21iy3AQCAoDcDwBYAANb03gy3AQCAIAEAAEHvBoCPAQBgLbfMbhsAAAi6KQBsAQBgDbfObBsAAAi6OQBsAQBgbh+Z1TYAABD0oQCwBQCAOX10RtsAAEDQhwPAFgAA5nLPbLYBAICguwLAFgAA5nDvTLYBAICguwPAFgAAxnpkFtsAAEDQQwFgCwAAYzw6gx/eAIgAADjWFrPXRwAAELRJANgCAMAxtpq5NgAAELRZANgCAMC+tpy1m24ARAAA7GPrGbv5RwAiAAC2tcds9R0AAAjaJQBsAQBgG3vN1N02ACIAAB6z5yzd9SMAEQAA99l7hvoOAAAE7R4AtgAA8DFHzM5DNgAiAABuc9TMPOwjABEAAG87clYe+h0AEQAALzt6Rh7+JUARAAC/GjEbh/wVgAgAgJ9GzUR/BggAQcMCwBYAgLqRs3DoBkAEAFA1egYO/whg9AEAwNFmmH3DA+BymeMgAOAIs8y8KR7Ete/fvvwY/RgAYGuzDP5nU2wArs12QADwqBln23QBcLnMeVAAcI9ZZ9qUAXC5zHtgAHCrmWfZtAFwucx9cADwltln2NQBcLnMf4AA8LsVZtf0D/CavxAAYGYrDP5n028Arq10sAC0rDajlgqAy2W9Awbg/FacTcs94Gs+EgBgpBUH/7PlNgDXVj54ANa2+gxaOgAul/VfAADWc4bZs/wTuOYjAQD2dIbB/+w0T+SaEABgS2ca/M+W/wjgJWd8oQAY46wz5ZRP6pptAAD3OOvgf3bqJ3dNCABwi7MP/meJJ3lNCADwksrgf5Z6steEAACXS2/wP0s+6WtCAKCpOvifpZ/8NSEA0FAf/M8cwm+EAMA5Gfy/chhvEAMAazP0X+dgbiAEANZi8L/PAX2QGACYk6H/MQ7rAWIAYCxD/34ObkOCAGBfBv52HOSOBAHAYwz8/TjYg4kCgJcZ9sdy2JMRCMBZGfBz+Q+ljO/KhONwDQAAAABJRU5ErkJggg==" alt="Taste Hub">
-  <div><div class="t1" id="hdrName">Taste Hub</div><div class="t2">Demo Restaurant &bull; <span id="hdrTable">Table 05</span> &bull; v1.8</div></div>
+  <div><div class="t1" id="hdrName">Taste Hub</div><div class="t2" id="hdrSub">Demo Restaurant &bull; <span id="hdrTable">Table 05</span> &bull; v1.8</div></div>
   <span class="demo-pill">DEMO &bull; No Real Payment</span>
 </header>
 <main>
 
 <!-- ============ CUSTOMER ============ -->
 <section id="view-customer" class="view on">
-  <div class="note">Welcome! Scan the QR on your table to open this menu. Everything here is demo data — no real order or payment is made.</div>
+  <div class="note" id="custNote">Welcome! Scan the QR on your table to open this menu. Everything here is demo data — no real order or payment is made.</div>
 
   <div class="card">
     <div class="row spread"><h2 id="custTableTitle">Table 05</h2><span class="pill pill-ok">Seated</span></div>
@@ -143,7 +148,7 @@ input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line2);bord
     <div class="action-grid">
       <button class="btn btn-gold" onclick="scrollToId('menuSec')">View Menu</button>
       <button class="btn btn-light" onclick="requestWaiter()">Request Waiter</button>
-      <button class="btn btn-light" onclick="showWifi()">WiFi</button>
+      <button class="btn btn-light" id="wifiBtn" onclick="showWifi()">WiFi</button>
       <button class="btn btn-light" onclick="scrollToId('billSec')">Request Bill</button>
       <button class="btn btn-light" onclick="scrollToId('reviewSec')">Reviews</button>
       <button class="btn btn-ghost" onclick="showOrderStatus()">Track My Order</button>
@@ -159,9 +164,11 @@ input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line2);bord
     </div>
   </div>
 
+  <div class="card hidden" id="branchesCard"></div>
+
   <div class="card" id="orderTypeSec">
     <h2>How Would You Like Your Order?</h2>
-    <p class="muted">Demo only — no real rider or courier. Delivery and takeaway are shown as they would work in the real app.</p>
+    <p class="muted" id="otNote">Demo only — no real rider or courier. Delivery and takeaway are shown as they would work in the real app.</p>
     <div class="grid3" style="margin-top:10px">
       <button class="btn btn-gold" id="otBtn-dinein" onclick="setOrderType('dinein')">Dine-In</button>
       <button class="btn btn-light" id="otBtn-delivery" onclick="setOrderType('delivery')">Delivery</button>
@@ -278,7 +285,7 @@ input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line2);bord
     <div id="updMoreStatus" class="muted" style="margin-top:8px"></div>
     <div id="updCard" style="display:none;margin-top:12px;border-top:1px solid #2E2A22;padding-top:12px">
       <div class="row spread"><div id="updVer" style="font-size:17px;font-weight:800">Update Available</div>
-      <span id="updPill" style="background:var(--acc);color:var(--bg);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700"></span></div>
+      <span id="updPill" style="background:var(--acc);color:var(--onAcc);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700"></span></div>
       <div id="updNotes" style="color:var(--muted);font-size:14px;margin-top:6px"></div>
       <div id="updProg" style="display:none">
         <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-top:14px"><span>Downloading&hellip;</span><span id="updProgPct"></span></div>
@@ -412,6 +419,9 @@ input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line2);bord
         <select id="stItemCat" onchange="studioItemCatChange()"></select></div>
       </div>
       <input type="text" id="stItemCatNew" class="hidden" maxlength="20" placeholder="New category name" style="margin-top:8px">
+      <label class="flab">Size Options (Optional) — e.g. Small 1290, Medium 1850, Large 2550</label>
+      <input type="text" id="stItemOpts" maxlength="120" placeholder="Leave empty for a single price">
+      <label class="flab" style="margin-top:8px"><input type="checkbox" id="stItemCrust" style="width:auto;vertical-align:middle"> Pizza crust choice (Thin Crust / Deep Pan)</label>
       <label class="flab">Description</label>
       <textarea id="stItemDesc" maxlength="120" placeholder="Short description for the customer menu"></textarea>
       <label class="flab">Photo — Tap To Choose</label>
@@ -474,7 +484,7 @@ input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line2);bord
     <div class="row spread"><b style="font-size:17px">Online Payment</b>
     <button class="btn btn-sm btn-light" onclick="closePay()">Cancel</button></div>
     <div class="demo-pay-banner">DEMO PAYMENT &mdash; No Real Money</div>
-    <p class="muted">Amount to pay: <b id="payAmount" style="font-size:16px;color:var(--acc)">Rs 0</b></p>
+    <p class="muted">Amount to pay: <b id="payAmount" style="font-size:16px;color:var(--accText)">Rs 0</b></p>
 
     <div id="payScreenMethods">
       <button class="pay-method" onclick="openPayMethod('jazz')"><span>JazzCash</span><span class="pm-tag">Mobile Wallet</span></button>
@@ -533,7 +543,7 @@ input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line2);bord
     </div>
 
     <div id="payScreenDone" class="hidden" style="text-align:center;padding:10px 0 4px">
-      <div style="font-size:44px;color:var(--acc)">&#10003;</div>
+      <div style="font-size:44px;color:var(--accText)">&#10003;</div>
       <h2 style="margin-top:4px">Payment Successful</h2>
       <div class="demo-pay-banner">DEMO PAYMENT &mdash; No Real Money</div>
       <div class="kv"><span>Amount Paid</span><b id="doneAmt">Rs 0</b></div>
@@ -11839,16 +11849,21 @@ setTimeout(function(){ try{ checkForUpdates(false); }catch(e){} }, 3000);
 
 /* ---------- Part A: pure logic ---------- */
 
-/* Themes: accent + surfaces. Midnight Gold is the default. */
+/* Themes: accent + surfaces. Midnight Gold is the default.
+   onAcc = text colour on accent backgrounds (buttons, chips, toasts);
+   accText = accent colour used as TEXT on light backgrounds (prices,
+   headings, active nav). For dark themes both track the accent; for the
+   light Good Fillers theme they are navy so yellow stays readable. */
 var THEMES = {
-  gold:     {name:"Midnight Gold",  bg:"#121212", bg2:"#1A1A1A", card:"#1E1E1E", card2:"#2A2A2A", acc:"#D4AF37", acc2:"#C9A227", accSoft:"#2A2416", accGlow:"rgba(212,175,55,.35)", text:"#E8E8E8", muted:"#AAAAAA", strong:"#FFFFFF", line:"#2E2A22", line2:"#3A3325"},
-  emerald:  {name:"Emerald Royale", bg:"#0B1410", bg2:"#0F1F16", card:"#122419", card2:"#1A2E22", acc:"#34D399", acc2:"#1E9E5A", accSoft:"#0F2A1E", accGlow:"rgba(52,211,153,.35)",  text:"#E6F2EA", muted:"#9DB8A6", strong:"#FFFFFF", line:"#223528", line2:"#2E4636"},
-  burgundy: {name:"Burgundy Luxe",  bg:"#160F11", bg2:"#1F1316", card:"#26171B", card2:"#332028", acc:"#E07856", acc2:"#A93246", accSoft:"#2E1418", accGlow:"rgba(224,120,86,.35)",  text:"#F2E8E6", muted:"#B89B96", strong:"#FFFFFF", line:"#332025", line2:"#402A30"},
-  sapphire: {name:"Sapphire Night", bg:"#0B1220", bg2:"#0F1830", card:"#131F38", card2:"#1B2A48", acc:"#6BA8E0", acc2:"#2E5F8A", accSoft:"#12233A", accGlow:"rgba(107,168,224,.35)", text:"#E6EEF7", muted:"#9DB2CC", strong:"#FFFFFF", line:"#22314E", line2:"#2C3E5E"},
-  copper:   {name:"Copper Ember",   bg:"#14100C", bg2:"#1C1510", card:"#241B12", card2:"#322619", acc:"#E08A4C", acc2:"#A85F2A", accSoft:"#2A1D12", accGlow:"rgba(224,138,76,.35)",  text:"#F2EAE0", muted:"#B8A48E", strong:"#FFFFFF", line:"#33291C", line2:"#403324"},
-  pearl:    {name:"Pearl Minimal",  bg:"#F5F3EF", bg2:"#FFFFFF", card:"#FFFFFF", card2:"#EFEDE8", acc:"#9A7B1E", acc2:"#C9A227", accSoft:"#F3EAD0", accGlow:"rgba(154,123,30,.25)",  text:"#1F1B16", muted:"#6E675C", strong:"#000000", line:"#E0DCD2", line2:"#D5D0C4"}
+  gold:     {name:"Midnight Gold",  bg:"#121212", bg2:"#1A1A1A", card:"#1E1E1E", card2:"#2A2A2A", acc:"#D4AF37", acc2:"#C9A227", accSoft:"#2A2416", accGlow:"rgba(212,175,55,.35)", text:"#E8E8E8", muted:"#AAAAAA", strong:"#FFFFFF", line:"#2E2A22", line2:"#3A3325", onAcc:"#121212", accText:"#D4AF37"},
+  emerald:  {name:"Emerald Royale", bg:"#0B1410", bg2:"#0F1F16", card:"#122419", card2:"#1A2E22", acc:"#34D399", acc2:"#1E9E5A", accSoft:"#0F2A1E", accGlow:"rgba(52,211,153,.35)",  text:"#E6F2EA", muted:"#9DB8A6", strong:"#FFFFFF", line:"#223528", line2:"#2E4636", onAcc:"#0B1410", accText:"#34D399"},
+  burgundy: {name:"Burgundy Luxe",  bg:"#160F11", bg2:"#1F1316", card:"#26171B", card2:"#332028", acc:"#E07856", acc2:"#A93246", accSoft:"#2E1418", accGlow:"rgba(224,120,86,.35)",  text:"#F2E8E6", muted:"#B89B96", strong:"#FFFFFF", line:"#332025", line2:"#402A30", onAcc:"#160F11", accText:"#E07856"},
+  sapphire: {name:"Sapphire Night", bg:"#0B1220", bg2:"#0F1830", card:"#131F38", card2:"#1B2A48", acc:"#6BA8E0", acc2:"#2E5F8A", accSoft:"#12233A", accGlow:"rgba(107,168,224,.35)", text:"#E6EEF7", muted:"#9DB2CC", strong:"#FFFFFF", line:"#22314E", line2:"#2C3E5E", onAcc:"#0B1220", accText:"#6BA8E0"},
+  copper:   {name:"Copper Ember",   bg:"#14100C", bg2:"#1C1510", card:"#241B12", card2:"#322619", acc:"#E08A4C", acc2:"#A85F2A", accSoft:"#2A1D12", accGlow:"rgba(224,138,76,.35)",  text:"#F2EAE0", muted:"#B8A48E", strong:"#FFFFFF", line:"#33291C", line2:"#403324", onAcc:"#14100C", accText:"#E08A4C"},
+  pearl:    {name:"Pearl Minimal",  bg:"#F5F3EF", bg2:"#FFFFFF", card:"#FFFFFF", card2:"#EFEDE8", acc:"#9A7B1E", acc2:"#C9A227", accSoft:"#F3EAD0", accGlow:"rgba(154,123,30,.25)",  text:"#1F1B16", muted:"#6E675C", strong:"#000000", line:"#E0DCD2", line2:"#D5D0C4", onAcc:"#F5F3EF", accText:"#9A7B1E"},
+  goodfillers: {name:"Good Fillers", bg:"#FFFFFF", bg2:"#F4F5FB", card:"#FFFFFF", card2:"#EEF0FA", acc:"#FFD400", acc2:"#1B2A7A", accSoft:"#FFF6BF", accGlow:"rgba(27,42,122,.18)", text:"#1A1A1A", muted:"#5A5F73", strong:"#141C5C", line:"#E3E6F2", line2:"#C9CFE8", onAcc:"#141C5C", accText:"#1B2A7A"}
 };
-var THEME_ORDER = ["gold", "emerald", "burgundy", "sapphire", "copper", "pearl"];
+var THEME_ORDER = ["gold", "emerald", "burgundy", "sapphire", "copper", "pearl", "goodfillers"];
 function themeName(k){ return (THEMES[k] || THEMES.gold).name; }
 
 /* Base64url (URL-safe, no padding) with full UTF-8 support. */
@@ -11871,12 +11886,17 @@ function b64urlDecode(s){
    and its QR code as small as possible; photos are indexes, never data):
    [name, address, phone, whatsapp, hours, currency, theme,
     deliveryFee, freeDeliveryMin, wifi,
-    [[itemName, category, price, desc, photoIdx, avail1or0], ...]] */
+    [[itemName, category, price, desc, photoIdx, avail1or0,
+      options[[label, price], ...] or 0, crust1or0, badge], ...]]
+   Items with fewer than 9 fields (old links) decode with options=null,
+   crust=false, badge="". */
 function encodeRestaurant(r){
   var a = [r.name || "", r.address || "", r.phone || "", r.whatsapp || "", r.hours || "",
     r.currency || "Rs", r.theme || "gold", r.deliveryFee || 0, r.freeDeliveryMin || 0, r.wifi || "",
     (r.menu || []).map(function(m){
-      return [m.name, m.cat, m.price, m.desc || "", (typeof m.photo === "number" ? m.photo : 0), m.avail === false ? 0 : 1];
+      return [m.name, m.cat, m.price, m.desc || "", (typeof m.photo === "number" ? m.photo : 0), m.avail === false ? 0 : 1,
+        (m.options && m.options.length) ? m.options.map(function(o){ return [o.label, o.price]; }) : 0,
+        m.crust ? 1 : 0, m.badge || ""];
     })];
   return b64urlEncode(JSON.stringify(a));
 }
@@ -11887,16 +11907,35 @@ function decodeRestaurant(s){
   if (!Array.isArray(items)) return null;
   var menu = items.map(function(x, i){
     if (!Array.isArray(x) || x.length < 3 || typeof x[0] !== "string") return null;
+    var opts = null;
+    if (Array.isArray(x[6]) && x[6].length) {
+      opts = x[6].map(function(o){ return {label: String(o[0]), price: (+o[1]) || 0}; })
+        .filter(function(o){ return o.label && o.price > 0; });
+      if (!opts.length) opts = null;
+    }
     return {id: i + 1, name: x[0], cat: x[1] || "Menu", price: (+x[2]) || 0,
-      desc: x[3] || "", photo: (typeof x[4] === "number" ? x[4] : 0), avail: x[5] !== 0};
+      desc: x[3] || "", photo: (typeof x[4] === "number" ? x[4] : 0), avail: x[5] !== 0,
+      options: opts, crust: x[7] === 1, badge: (typeof x[8] === "string" ? x[8] : "")};
   }).filter(function(x){ return x; });
   return {id: "hash", name: a[0], address: a[1] || "", phone: a[2] || "", whatsapp: a[3] || "",
     hours: a[4] || "", currency: a[5] || "Rs", theme: a[6] || "gold",
     deliveryFee: (+a[7]) || 0, freeDeliveryMin: (+a[8]) || 0, wifi: a[9] || "", menu: menu};
 }
+/* Built-in restaurants get a tiny short link (#r=id) so the QR code stays
+   small and scannable. Custom (edited or user-made) restaurants use the
+   full #m= link so their menu always travels with the link. */
+var BUILTINS = {
+  "tastehub": function(){ return tasteHubRestaurant(); },
+  "goodfillers": function(){ return goodFillersRestaurant(); }
+};
 function menuLinkFor(r, table){
   var base = (typeof location !== "undefined" && location.href) ? location.href.split("#")[0] : "studio.html";
-  var link = base + "#m=" + encodeRestaurant(r);
+  var link;
+  if (r && r.builtin && !r.customized && BUILTINS[r.builtin]) {
+    link = base + "#r=" + r.builtin;
+  } else {
+    link = base + "#m=" + encodeRestaurant(r);
+  }
   if (table) link += "&t=" + (table < 10 ? "0" + table : table);
   return link;
 }
@@ -11904,15 +11943,27 @@ function menuLinkFor(r, table){
    {mode:"customer", restaurant, table} */
 function parseMenuHash(hash){
   hash = hash || "";
+  if (hash.indexOf("#r=") === 0) {
+    var rest = hash.slice(3);
+    var table = null;
+    var ti = rest.indexOf("&t=");
+    if (ti >= 0) { table = parseInt(rest.slice(ti + 3), 10); rest = rest.slice(0, ti); }
+    var fn = BUILTINS[rest];
+    if (!fn) return {mode: "studio", invalid: true};
+    var r = null;
+    try { r = fn(); } catch (e) { r = null; }
+    if (!r) return {mode: "studio", invalid: true};
+    return {mode: "customer", invalid: false, restaurant: r, table: (table >= 1 && table <= 9) ? table : null};
+  }
   if (hash.indexOf("#m=") !== 0) return {mode: "studio", invalid: false};
-  var rest = hash.slice(3);
-  var table = null;
-  var ti = rest.indexOf("&t=");
-  if (ti >= 0) { table = parseInt(rest.slice(ti + 3), 10); rest = rest.slice(0, ti); }
-  var r = null;
-  try { r = decodeRestaurant(rest); } catch (e) { r = null; }
-  if (!r) return {mode: "studio", invalid: true};
-  return {mode: "customer", invalid: false, restaurant: r, table: (table >= 1 && table <= 9) ? table : null};
+  var rest2 = hash.slice(3);
+  var table2 = null;
+  var ti2 = rest2.indexOf("&t=");
+  if (ti2 >= 0) { table2 = parseInt(rest2.slice(ti2 + 3), 10); rest2 = rest2.slice(0, ti2); }
+  var r2 = null;
+  try { r2 = decodeRestaurant(rest2); } catch (e) { r2 = null; }
+  if (!r2) return {mode: "studio", invalid: true};
+  return {mode: "customer", invalid: false, restaurant: r2, table: (table2 >= 1 && table2 <= 9) ? table2 : null};
 }
 function escHtml(s){
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -11924,12 +11975,15 @@ function photoIndexFor(uri, fb){
   if (uri) { for (var i = 0; i < PHOTOS.length; i++) if (PHOTOS[i].file === uri) return i; }
   return (typeof fb === "number" ? fb : 0);
 }
-/* Stored/hash menu items carry a photo index; the app needs m.img. */
+/* Stored/hash menu items carry a photo index; the app needs m.img.
+   photo -1 = no photo (text-only row). options/crust/badge ride along. */
 function menuWithImg(menu){
   return (menu || []).map(function(m, i){
     var it = {id: (m.id || i + 1), name: m.name, cat: m.cat, price: m.price, desc: m.desc || "",
-      photo: (typeof m.photo === "number" ? m.photo : photoIndexFor(m.img, i)), avail: m.avail !== false};
-    it.img = photoUri(it.photo);
+      photo: (typeof m.photo === "number" ? m.photo : photoIndexFor(m.img, i)), avail: m.avail !== false,
+      options: (m.options && m.options.length) ? JSON.parse(JSON.stringify(m.options)) : null,
+      crust: !!m.crust, badge: m.badge || ""};
+    it.img = (it.photo === -1) ? "" : photoUri(it.photo);
     return it;
   });
 }
@@ -11937,17 +11991,143 @@ function menuWithImg(menu){
 function menuForStore(menu){
   return (menu || []).map(function(m){
     return {id: m.id, name: m.name, cat: m.cat, price: m.price, desc: m.desc || "",
-      photo: (typeof m.photo === "number" ? m.photo : photoIndexFor(m.img, 0)), avail: !!m.avail};
+      photo: (typeof m.photo === "number" ? m.photo : photoIndexFor(m.img, 0)), avail: !!m.avail,
+      options: (m.options && m.options.length) ? JSON.parse(JSON.stringify(m.options)) : null,
+      crust: !!m.crust, badge: m.badge || ""};
   });
 }
 function tasteHubRestaurant(){
   var menu = (typeof DEFAULT_MENU !== "undefined" ? DEFAULT_MENU : []).map(function(m, i){
     return {id: m.id || i + 1, name: m.name, cat: m.cat, price: m.price, desc: m.desc || "",
-      photo: photoIndexFor(m.img, i), avail: m.avail !== false};
+      photo: photoIndexFor(m.img, i), avail: m.avail !== false, options: null, crust: false, badge: ""};
   });
-  return {id: "taste-hub", name: "Taste Hub", address: "Shahabpura Road, Sialkot",
+  return {id: "taste-hub", builtin: "tastehub", customized: false, name: "Taste Hub",
+    tagline: "Demo Restaurant", address: "Shahabpura Road, Sialkot",
     phone: "+92 52 3554444", whatsapp: "923001234567", hours: "12:00 PM – 3:00 AM",
-    currency: "Rs", theme: "gold", deliveryFee: 150, freeDeliveryMin: 2000, wifi: "taste2025", menu: menu};
+    currency: "Rs", theme: "gold", deliveryFee: 150, freeDeliveryMin: 2000, wifi: "taste2025",
+    taxIncluded: false, real: false, branches: null, menu: menu};
+}
+
+/* ---- Good Fillers, Sialkot — REAL menu, newer photo (Dec 2026).
+   Prices include taxes. Free delivery. Two branches.
+   Photo indexes: 0 Burger, 1 Zinger, 2 Margherita, 3 Tikka Pizza,
+   4 Biryani, 5 Karahi, 6 Mint Cooler, 7 Cold Drink, 8 Fries, 9 Wings.
+   photo -1 = no good stock photo, text-only row. ---- */
+function goodFillersRestaurant(){
+  function sizes(s, m, l, p){ return [{label:"Small", price:s}, {label:"Medium", price:m}, {label:"Large", price:l}, {label:"Party", price:p}]; }
+  function pcs(a, b){ return [{label:"5 Pcs", price:a}, {label:"10 Pcs", price:b}]; }
+  var CL = sizes(1290, 1850, 2550, 2750);
+  var SG = sizes(1450, 1850, 2590, 2990);
+  var PR = sizes(1490, 1850, 2590, 2990);
+  var menu = [
+    /* Pizza — Classic Flavors */
+    {name:"Chicken Tikka", cat:"Pizza — Classic Flavors", desc:"Chicken, cheese, onion, capsicum, jalapeno", photo:3, options:CL, crust:true},
+    {name:"Chicken Fajita", cat:"Pizza — Classic Flavors", desc:"Chicken, cheese, capsicum, black olive, mushroom", photo:3, options:CL, crust:true},
+    {name:"Chicken Mexican", cat:"Pizza — Classic Flavors", desc:"Chicken, cheese, onion, tomato, jalapeno, sweet corn", photo:3, options:CL, crust:true},
+    {name:"Smoke", cat:"Pizza — Classic Flavors", desc:"Chicken, cheese, black olive, mushroom topping with BBQ sauce", photo:3, options:CL, crust:true},
+    {name:"Tandoori", cat:"Pizza — Classic Flavors", desc:"Chicken, cheese, onion, tomato, green chilli", photo:3, options:CL, crust:true, badge:"New Launch"},
+    {name:"Cheese Lover", cat:"Pizza — Classic Flavors", desc:"Only cheese", photo:2, options:CL, crust:true},
+    /* Pizza — Signature Flavors */
+    {name:"Donnar", cat:"Pizza — Signature Flavors", desc:"Chicken, cheese, onion, tomato, capsicum, black olive stuffed with special mayonnaise & sweet corn", photo:3, options:SG, crust:true},
+    {name:"Creamy Donnar", cat:"Pizza — Signature Flavors", desc:"Chicken, cheese, onion, capsicum, mushroom stuffed with special mayonnaise topping with special white sauce", photo:3, options:SG, crust:true},
+    {name:"Creamy Melt", cat:"Pizza — Signature Flavors", desc:"Chicken, cheese, onion, capsicum, mushroom topping with special white sauce", photo:3, options:SG, crust:true},
+    /* Pizza — Premium Flavors */
+    {name:"Crown Crust", cat:"Pizza — Premium Flavors", desc:"Chicken, cheese, onion, tomato, capsicum, black olive topping with special sauce", photo:3, options:PR, crust:true},
+    {name:"Dynamite", cat:"Pizza — Premium Flavors", desc:"Chicken, cheese, capsicum, tomato, red jalapeno topping with dynamite sauce", photo:3, options:PR, crust:true},
+    /* Cheese Sticks */
+    {name:"Cheese Sticks", cat:"Cheese Sticks", desc:"Chicken, cheese, onion, capsicum, stuffed with special mayonnaise", photo:-1, price:790},
+    /* Dips — Rs 100 each */
+    {name:"Dynamite", cat:"Dips", desc:"", photo:-1, price:100},
+    {name:"Ranch", cat:"Dips", desc:"", photo:-1, price:100},
+    {name:"Tangy Masala", cat:"Dips", desc:"", photo:-1, price:100},
+    {name:"Chipotle", cat:"Dips", desc:"", photo:-1, price:100},
+    {name:"Garlic Mayo", cat:"Dips", desc:"", photo:-1, price:100},
+    {name:"Vietnam", cat:"Dips", desc:"", photo:-1, price:100},
+    /* Cheesy Combos */
+    {name:"Deal 1", cat:"Cheesy Combos", desc:"Any Small Classic, 5 Hot Wings, 2 Reg Drinks", photo:-1, price:1890},
+    {name:"Deal 2", cat:"Cheesy Combos", desc:"1 Medium Classic, 6 Hot Wings, 3 Reg Drinks", photo:-1, price:2390},
+    {name:"Deal 3", cat:"Cheesy Combos", desc:"1 Large Classic, 10 Crispy Wings, 1.5 Ltr Drink", photo:-1, price:3190},
+    {name:"Deal 4", cat:"Cheesy Combos", desc:"1 Party Classic, 15 Crispy Wings, 1.5 Ltr Drink", photo:-1, price:3790},
+    /* Extra Topping */
+    {name:"Meat", cat:"Extra Topping", desc:"Add extra meat to any pizza", photo:-1, options:sizes(150, 200, 350, 350)},
+    {name:"Cheese", cat:"Extra Topping", desc:"Add extra cheese to any pizza", photo:-1, options:sizes(160, 220, 300, 380)},
+    /* Starters */
+    {name:"Chicken Cheese Roll (6 Pcs)", cat:"Starters", desc:"Chicken and cheese roll", photo:-1, price:790},
+    {name:"Chicken Strips (5 Pcs)", cat:"Starters", desc:"Crispy chicken strips", photo:-1, price:690},
+    /* Salad */
+    {name:"Apple Cocktail Salad", cat:"Salad", desc:"Creamy and dreamy — apple and fruit cocktail", photo:-1, price:450},
+    {name:"Grilled Chicken Salad", cat:"Salad", desc:"Fresh veggies and grilled chicken", photo:-1, price:650},
+    /* Pasta (Baked) */
+    {name:"Alfredo Pasta", cat:"Pasta (Baked)", desc:"Cheesy baked pasta", photo:-1, price:890},
+    {name:"Mexican Pasta", cat:"Pasta (Baked)", desc:"Cheesy baked pasta, spicy", photo:-1, price:890},
+    /* Wrap */
+    {name:"Crispy Wrap", cat:"Wrap", desc:"Flavors wrapped up in a soft delicious tortilla", photo:-1, price:750},
+    {name:"Grill Wrap", cat:"Wrap", desc:"Flavors wrapped up in a soft delicious tortilla", photo:-1, price:750},
+    /* Burger */
+    {name:"Crispy Bae", cat:"Burger", desc:"Crispy chicken burger", photo:1, price:400},
+    {name:"Patty Burger", cat:"Burger", desc:"Classic patty burger", photo:0, price:280},
+    /* Grill Burger — served with fries & dip sauce */
+    {name:"Double Dare", cat:"Grill Burger", desc:"Served with fries & dip sauce", photo:0, price:850},
+    {name:"Saucy Situation", cat:"Grill Burger", desc:"Served with fries & dip sauce", photo:1, price:850},
+    {name:"Beefy Beast", cat:"Grill Burger", desc:"Served with fries & dip sauce", photo:0, price:1150},
+    {name:"Weld Well Mushroom", cat:"Grill Burger", desc:"Served with fries & dip sauce", photo:1, price:1150},
+    /* Sandwich */
+    {name:"Grandwich", cat:"Sandwich", desc:"Served with fries & dip sauce", photo:-1, price:890},
+    /* Fryz */
+    {name:"Potato Wedges (15 Pcs)", cat:"Fryz", desc:"", photo:8, price:450},
+    {name:"Regular Fries", cat:"Fryz", desc:"", photo:8, price:250},
+    {name:"Rainbow Fries", cat:"Fryz", desc:"A colorful combination of different sauces over crispy fries", photo:8, price:550},
+    {name:"Crispy Chicken Fries", cat:"Fryz", desc:"Loaded saucy fries topped with crispy fried chunks", photo:8, price:850},
+    /* Dessert */
+    {name:"Fudge Brownie", cat:"Dessert", desc:"Warm, fudgy brownie paired with creamy vanilla icecream", photo:-1, price:750},
+    /* Wingers */
+    {name:"Crispy Wings", cat:"Wingers", desc:"Taste the crunch, savor the flavor", photo:9, options:pcs(450, 790)},
+    {name:"Bake Wings", cat:"Wingers", desc:"Warning! These wings may cause extreme hunger", photo:9, options:pcs(450, 790)},
+    {name:"Tangy Masala", cat:"Wingers", desc:"Get ready for a mouthwatering experience, spiced to perfection", photo:9, options:pcs(450, 790)},
+    {name:"Vietnam Wings", cat:"Wingers", desc:"Spicy, savory, and bursting with flavor, perfect kick of heat in every bite", photo:9, options:pcs(450, 790)},
+    /* Nuggets */
+    {name:"Nuggets", cat:"Nuggets", desc:"Crispy chicken nuggets", photo:-1, options:pcs(450, 790)},
+    /* Combo Cravings */
+    {name:"Deal 1", cat:"Combo Cravings", desc:"1 Crispy Bae, 1 Regular Fries, 1 Regular Drink", photo:-1, price:690},
+    {name:"Deal 2", cat:"Combo Cravings", desc:"1 Patty Burger, 1 Regular Fries, 1 Regular Drink", photo:-1, price:590},
+    {name:"Deal 3", cat:"Combo Cravings", desc:"2 Crispy Bae, 2 Regular Drinks", photo:-1, price:990},
+    {name:"Feast Box", cat:"Combo Cravings", desc:"4 Crispy Bae, 1 Regular Fries, 1.5 Ltr Drink", photo:-1, price:1890},
+    {name:"Extra Cheese Slice", cat:"Combo Cravings", desc:"Add a cheese slice to any deal", photo:-1, price:60},
+    /* Hot Beverages */
+    {name:"Espresso", cat:"Hot Beverages", desc:"", photo:-1, options:[{label:"Single Shot", price:200}, {label:"Double Shot", price:290}]},
+    {name:"Cardamom Tea", cat:"Hot Beverages", desc:"", photo:-1, price:290},
+    {name:"Karak Tea", cat:"Hot Beverages", desc:"", photo:-1, price:290},
+    {name:"Cappuccino", cat:"Hot Beverages", desc:"", photo:-1, price:350},
+    {name:"Latte", cat:"Hot Beverages", desc:"", photo:-1, price:350},
+    /* Drinks */
+    {name:"Small Water-Glass", cat:"Drinks", desc:"", photo:-1, price:80},
+    {name:"Large Water-Glass", cat:"Drinks", desc:"", photo:-1, price:150},
+    {name:"Regular Drink", cat:"Drinks", desc:"", photo:7, price:100},
+    {name:"1.5 Ltr Drink-Glass", cat:"Drinks", desc:"", photo:7, price:290},
+    {name:"Milo", cat:"Drinks", desc:"", photo:7, price:150},
+    /* Kids Meal */
+    {name:"Kids Meal", cat:"Kids Meal", desc:"5 Pcs Nuggets, Regular Fries, Milo/Drink", photo:-1, price:750}
+  ];
+  menu.forEach(function(m, i){
+    m.id = i + 1;
+    m.avail = true;
+    m.crust = !!m.crust;
+    m.badge = m.badge || "";
+    if (m.options && m.options.length) m.price = m.options[0].price;
+    else { m.options = null; m.price = m.price || 0; }
+  });
+  return {id: "goodfillers", builtin: "goodfillers", customized: false, name: "Good Fillers",
+    tagline: "Filled With Goodness", address: "Shahabpura Road, Near Meezan Bank, Sialkot",
+    phone: "052 355 2222 / 052 355 4444", whatsapp: "923363554444", hours: "12:00 PM – 3:00 AM",
+    currency: "Rs", theme: "goodfillers", deliveryFee: 0, freeDeliveryMin: 0, wifi: "",
+    taxIncluded: true, real: true,
+    branches: [
+      {name: "Shahabpura Branch", address: "Shahabpura Road, Near Meezan Bank, Sialkot",
+       phone: "052 355 2222 / 052 355 4444", whatsapp: "923363554444"},
+      {name: "Cantt Branch", address: "Sialkot Cantt",
+       phone: "052 429 4001 / 052 429 4002", whatsapp: "923304294111"}
+    ],
+    menu: menu};
 }
 
 /* ==== STUDIO BOOT (browser only) ==== */
@@ -11968,11 +12148,20 @@ var studioThemeSel = "gold";
 var studioDelArmed = false;
 
 function loadRestaurants(){
+  var saved = null;
   try {
     var raw = localStorage.getItem(REST_KEY);
-    if (raw) { var arr = JSON.parse(raw); if (Array.isArray(arr) && arr.length) return arr; }
+    if (raw) { var arr = JSON.parse(raw); if (Array.isArray(arr) && arr.length) saved = arr; }
   } catch (e) {}
-  return [tasteHubRestaurant()];
+  if (!saved) return [tasteHubRestaurant(), goodFillersRestaurant()];
+  /* Merge built-ins: a saved list from before Good Fillers existed (or a
+     list where a built-in was deleted) gains the pristine built-in back.
+     A saved (possibly customised) copy is never overwritten. */
+  var have = {};
+  saved.forEach(function(r){ if (r && r.id) have[r.id] = true; });
+  if (!have["taste-hub"]) saved.unshift(tasteHubRestaurant());
+  if (!have["goodfillers"]) saved.push(goodFillersRestaurant());
+  return saved;
 }
 function saveRestaurants(){ try { localStorage.setItem(REST_KEY, JSON.stringify(RESTAURANTS)); } catch (e) {} }
 function findRestaurant(id){
@@ -11983,10 +12172,244 @@ function findRestaurant(id){
 function applyTheme(key){
   var t = THEMES[key] || THEMES.gold;
   var root = document.documentElement;
-  ["bg", "bg2", "card", "card2", "acc", "acc2", "accSoft", "accGlow", "text", "muted", "strong", "line", "line2"].forEach(function(k){
+  ["bg", "bg2", "card", "card2", "acc", "acc2", "accSoft", "accGlow", "text", "muted", "strong", "line", "line2", "onAcc", "accText"].forEach(function(k){
     root.style.setProperty("--" + k, t[k]);
   });
 }
+
+/* ---- Size variants (options + free crust choice) ----
+   Cart keys are composite: "itemId|optIdx|crustIdx" (-1 = not applicable).
+   The cart itself is in-memory only, so old numeric keys never persist. */
+var selOpt = {};   /* itemId -> selected option index (default 0) */
+var selCrust = {}; /* itemId -> selected crust index (0 Thin Crust, 1 Deep Pan) */
+function cartKey(id, opt, crust){ return id + "|" + (typeof opt === "number" ? opt : -1) + "|" + (typeof crust === "number" ? crust : -1); }
+function parseCartKey(k){
+  var p = String(k).split("|");
+  return {id: +p[0], opt: (+p[1] === -1 ? null : +p[1]), crust: (+p[2] === -1 ? null : +p[2])};
+}
+function itemPrice(m, opt){ return (m.options && m.options.length && opt != null && m.options[opt]) ? m.options[opt].price : m.price; }
+function itemLabel(m, opt, crust){
+  var s = m.name;
+  if (m.options && m.options.length && opt != null && m.options[opt]) s += " (" + m.options[opt].label + ")";
+  if (m.crust && crust != null) s += " — " + (crust === 0 ? "Thin Crust" : "Deep Pan");
+  return s;
+}
+function setOpt(id, i){ selOpt[id] = i; renderMenu(); }
+function setCrust(id, i){ selCrust[id] = i; renderMenu(); }
+menuItemHtml = function(m){
+  var hasOpts = !!(m.options && m.options.length);
+  var opt = hasOpts ? (selOpt[m.id] || 0) : -1;
+  var crust = m.crust ? (selCrust[m.id] || 0) : -1;
+  var q = cart[cartKey(m.id, opt, crust)] || 0;
+  var html = '<div class="menu-item">';
+  if (m.img) html += '<img class="mi-img" src="' + m.img + '" alt="' + m.name + '" onerror="this.style.display=\'none\'">';
+  html += '<div class="mi-body"><div class="mi-name">' + m.name
+    + (m.badge ? ' <span class="pill pill-ok">' + m.badge + '</span>' : '') + '</div>'
+    + (m.desc ? '<div class="mi-desc">' + m.desc + '</div>' : '');
+  if (hasOpts) {
+    html += '<div class="opt-row">' + m.options.map(function(o, i){
+      return '<button class="chip' + (i === opt ? ' on' : '') + '" onclick="setOpt(' + m.id + ',' + i + ')">' + o.label + ' • ' + fmt(o.price) + '</button>';
+    }).join("") + '</div>';
+  }
+  if (m.crust) {
+    html += '<div class="opt-row"><span class="muted" style="font-size:12px;margin-right:2px">Crust:</span>'
+      + ["Thin Crust", "Deep Pan"].map(function(c, i){
+        return '<button class="chip' + (i === crust ? ' on' : '') + '" onclick="setCrust(' + m.id + ',' + i + ')">' + c + '</button>';
+      }).join("") + '</div>';
+  }
+  html += '<div class="mi-price">' + fmt(itemPrice(m, hasOpts ? opt : null)) + '</div></div>'
+    + '<div class="qty"><button onclick="chQty(' + m.id + ', -1)">-</button><span>' + q + '</span>'
+    + '<button onclick="chQty(' + m.id + ', 1)">+</button></div></div>';
+  return html;
+};
+chQty = function(id, d){
+  var m = MENU.find(function(x){ return x.id == id; });
+  if (!m) return;
+  var opt = (m.options && m.options.length) ? (selOpt[id] || 0) : -1;
+  var crust = m.crust ? (selCrust[id] || 0) : -1;
+  var k = cartKey(id, opt, crust);
+  cart[k] = Math.max(0, (cart[k] || 0) + d);
+  if (cart[k] === 0) delete cart[k];
+  renderMenu(); renderBill();
+};
+cartTotals = function(){
+  var items = 0, sub = 0;
+  Object.keys(cart).forEach(function(k){
+    var pk = parseCartKey(k);
+    var m = MENU.find(function(x){ return x.id == pk.id; });
+    if (!m) { delete cart[k]; return; }
+    items += cart[k]; sub += itemPrice(m, pk.opt) * cart[k];
+  });
+  return {items: items, sub: sub};
+};
+placeOrder = function(){
+  var t = cartTotals();
+  if (t.items === 0) { toast("Your cart is empty. Add an item first."); return; }
+  if (orderType !== "dinein" && !orderDetailsValid(orderType)) {
+    toast("Please add your " + orderTypeLabel(orderType).toLowerCase() + " details first.");
+    showDetailsForm();
+    scrollToId("orderTypeSec");
+    return;
+  }
+  var items = Object.keys(cart).map(function(k){
+    var pk = parseCartKey(k);
+    var m = MENU.find(function(x){ return x.id == pk.id; });
+    return cart[k] + "x " + itemLabel(m, pk.opt, pk.crust);
+  }).join(", ");
+  var no = nextOrder++;
+  myOrderNo = no; myOrderPlaced = true;
+  var d = orderDetails[orderType] || {};
+  orders.unshift({no: no, table: orderType === "dinein" ? tableStr() : orderTypeLabel(orderType),
+    items: items, total: t.sub, status: "Waiting", wait: "00:00", waitSec: 0, placedAt: Date.now(), type: orderType,
+    fee: deliveryFeeFor(t.sub), name: d.name || "", mobile: d.mobile || "", address: d.address || ""});
+  cart = {};
+  renderMenu(); renderBill(); renderKitchen();
+  playKitchenAlert();
+  document.getElementById("trackTitle").textContent = "Order #" + no;
+  document.getElementById("trackPill").textContent = "Confirmed";
+  document.getElementById("st1").className = "step done";
+  document.getElementById("st2").className = "step now";
+  document.getElementById("st3").className = "step";
+  document.getElementById("orderTrack").classList.remove("hidden");
+  renderTrackInfo();
+  elapsedSec = 0; startTimer();
+  toast("Order #" + no + " placed! Track it live below.");
+  scrollToId("orderTrack");
+  setTimeout(function(){ advanceOrder(no); }, 9000);
+};
+billLines = function(){
+  var taxIncluded = !!(REST && REST.taxIncluded);
+  var taxOf = function(sub){ return taxIncluded ? 0 : Math.round(sub * 0.05); };
+  if (myOrderPlaced) {
+    var o = orders.find(function(x){ return x.no === myOrderNo; });
+    if (o) {
+      var tax = taxOf(o.total);
+      var fee = o.fee || 0;
+      var otype = o.type || "dinein";
+      return {ref: "O" + o.no + "-" + otype, lines: [{label: "Order #" + o.no + " — " + o.items, amt: o.total}],
+        sub: o.total, tax: tax, fee: fee, type: otype, total: o.total + tax + fee, taxIncluded: taxIncluded};
+    }
+  }
+  var t = cartTotals();
+  if (t.items > 0) {
+    var lines = Object.keys(cart).map(function(k){
+      var pk = parseCartKey(k);
+      var m = MENU.find(function(x){ return x.id == pk.id; });
+      if (!m) return null;
+      return {label: cart[k] + "x " + itemLabel(m, pk.opt, pk.crust), amt: itemPrice(m, pk.opt) * cart[k]};
+    }).filter(function(x){ return x; });
+    var tax2 = taxOf(t.sub);
+    var fee2 = deliveryFeeFor(t.sub);
+    return {ref: "C" + t.sub + "-" + orderType, lines: lines, sub: t.sub, tax: tax2, fee: fee2, type: orderType, total: t.sub + tax2 + fee2, taxIncluded: taxIncluded};
+  }
+  /* Sample bill (Order #128, Table 05). Taste Hub keeps the reel's
+     Rs 3,633 bill; other restaurants sample their own first 3 items. */
+  var dfee = deliveryFeeFor(3460);
+  if (!REST || REST.id === "taste-hub") {
+    return {ref: "D-" + orderType, lines: [
+      {label: "2x Smash Burger", amt: 1780},
+      {label: "1x Margherita", amt: 1290},
+      {label: "1x Mint Cooler", amt: 390}
+    ], sub: 3460, tax: 173, fee: dfee, type: orderType, total: 3460 + 173 + dfee, demo: true, taxIncluded: false};
+  }
+  var demoItems = (REST.menu || []).filter(function(m){ return m.avail !== false; }).slice(0, 3);
+  var qtys = [2, 1, 1];
+  var dlines = demoItems.map(function(m, i){
+    var p = (m.options && m.options.length) ? m.options[0].price : m.price;
+    var label = m.name + ((m.options && m.options.length) ? " (" + m.options[0].label + ")" : "");
+    return {label: qtys[i] + "x " + label, amt: p * qtys[i]};
+  });
+  var dsub = dlines.reduce(function(s, l){ return s + l.amt; }, 0);
+  var dfee2 = deliveryFeeFor(dsub);
+  var dtax = taxOf(dsub);
+  return {ref: "D-" + orderType, lines: dlines, sub: dsub, tax: dtax, fee: dfee2, type: orderType,
+    total: dsub + dtax + dfee2, demo: true, taxIncluded: taxIncluded};
+};
+renderBill = function(){
+  var b = billLines();
+  renderPayRow();
+  var html = "";
+  if (b.type === "delivery") {
+    html += '<p class="muted" style="margin-bottom:6px">Order Type: <b>Delivery</b> &bull; Estimated ' + DELIVERY_ETA
+      + (REST && REST.real ? ' &bull; Free Delivery.' : ' &bull; No real rider — demo only.') + '</p>';
+  } else if (b.type === "takeaway") {
+    html += '<p class="muted" style="margin-bottom:6px">Order Type: <b>Takeaway</b> &bull; ' + TAKEAWAY_ETA + ' &bull; Pickup at Counter.</p>';
+  } else {
+    html += '<p class="muted" style="margin-bottom:6px">Order Type: <b>Dine-In</b> &bull; ' + tableStr() + '</p>';
+  }
+  if (b.demo) html += '<p class="muted" style="margin-bottom:6px">Sample bill — Order #128' + (b.type === "dinein" ? ', ' + tableStr() : '') + ' (from the demo).</p>';
+  b.lines.forEach(function(l){
+    html += '<div class="kv"><span>' + l.label + '</span><b>' + fmt(l.amt) + '</b></div>';
+  });
+  html += '<div class="kv"><span>Subtotal</span><b>' + fmt(b.sub) + '</b></div>';
+  if (b.taxIncluded) html += '<div class="kv"><span>Tax</span><b>Included In Prices</b></div>';
+  else html += '<div class="kv"><span>Tax (5%)</span><b>' + fmt(b.tax) + '</b></div>';
+  if (b.type === "delivery") {
+    if (b.fee > 0) html += '<div class="kv"><span>Delivery Fee</span><b>' + fmt(b.fee) + '</b></div>';
+    else html += '<div class="kv"><span>Delivery Fee</span><b>Free Delivery</b></div>';
+  }
+  html += '<div class="kv total"><span>Total</span><span>' + fmt(b.total) + '</span></div>';
+  var paid = currentBillPayment();
+  var payRow = document.getElementById("payRow");
+  if (paid) {
+    html += '<div class="paid-stamp">PAID &bull; ' + paid.label + ' (Demo) &bull; ' + paid.txn + '</div>';
+    if (payRow) payRow.style.display = "none";
+  } else if (payRow) payRow.style.display = "";
+  document.getElementById("billBody").innerHTML = html;
+};
+billTotalForOrder = function(o){
+  var tax = (REST && REST.taxIncluded) ? 0 : Math.round(o.total * 0.05);
+  return o.total + tax + (o.fee || 0);
+};
+deleteEditorItem = function(){
+  if (!delArmed) {
+    delArmed = true;
+    document.getElementById("edDeleteBtn").textContent = "Tap Again To Confirm Delete";
+    setTimeout(function(){
+      delArmed = false;
+      var b = document.getElementById("edDeleteBtn");
+      if (b) b.textContent = "Delete Item";
+    }, 4000);
+    return;
+  }
+  var m = MENU.find(function(x){ return x.id === editingId; });
+  if (m) {
+    MENU = MENU.filter(function(x){ return x.id !== editingId; });
+    Object.keys(cart).forEach(function(k){ if (parseCartKey(k).id === editingId) delete cart[k]; });
+    toast(m.name + " deleted from the menu.");
+  }
+  saveMenu();
+  closeEditor();
+  renderCats(); renderMenu(); renderBill(); renderOwner(); renderKitchen();
+};
+renderOrderType = function(){
+  ["dinein","delivery","takeaway"].forEach(function(t){
+    var btn = document.getElementById("otBtn-" + t);
+    if (btn) btn.className = "btn " + (t === orderType ? "btn-gold" : "btn-light");
+  });
+  var hint = document.getElementById("orderTypeHint");
+  if (hint) {
+    if (orderType === "delivery") {
+      hint.textContent = (DELIVERY_FEE === 0)
+        ? "Delivery — Free Delivery. Arrives in " + DELIVERY_ETA + "."
+        : "Delivery — " + fmt(DELIVERY_FEE) + " fee, free over " + fmt(FREE_DELIVERY_MIN) + ". Arrives in " + DELIVERY_ETA + ".";
+    }
+    else if (orderType === "takeaway") hint.textContent = "Takeaway — no fee. " + TAKEAWAY_ETA + ", pickup at the counter.";
+    else hint.textContent = "Dine-In — eat at your table. " + tableStr() + ", or scan a table QR code.";
+  }
+  var form = document.getElementById("orderDetailsForm");
+  var summary = document.getElementById("orderDetailsSummary");
+  if (orderType === "dinein") {
+    if (form) form.classList.add("hidden");
+    if (summary) summary.classList.add("hidden");
+  } else if (orderDetailsValid(orderType)) {
+    if (form) form.classList.add("hidden");
+    renderDetailsSummary();
+  } else {
+    if (summary) summary.classList.add("hidden");
+    if (form) form.classList.remove("hidden");
+  }
+};
 
 /* ---- Overrides of v1.8 functions for Studio behaviour ---- */
 /* Currency comes from the active restaurant (Rs / AED). */
@@ -12009,8 +12432,12 @@ resetMenu = function(){
   resetArmed = false;
   document.getElementById("resetBtn").textContent = "Reset Demo Menu";
   if (REST && REST.id === "taste-hub") MENU = menuWithImg(JSON.parse(JSON.stringify(DEFAULT_MENU)));
+  else if (REST && REST.id === "goodfillers") {
+    MENU = menuWithImg(goodFillersRestaurant().menu);
+    REST.customized = false;
+  }
   else { var saved = REST ? findRestaurant(REST.id) : null; MENU = (saved && saved.menu) ? menuWithImg(saved.menu) : MENU; }
-  cart = {}; saveMenu(); cat = "All";
+  cart = {}; selOpt = {}; selCrust = {}; saveMenu(); cat = "All";
   renderCats(); renderMenu(); renderBill(); renderOwner(); renderKitchen();
   toast("Menu restored.");
 };
@@ -12044,21 +12471,68 @@ showView = function(v){
 };
 
 /* ---- Apply a restaurant to the whole app ---- */
+function renderBranches(){
+  var card = document.getElementById("branchesCard");
+  if (!card) return;
+  if (!REST || !REST.branches || !REST.branches.length) { card.classList.add("hidden"); card.innerHTML = ""; return; }
+  var html = "<h2>Branches &amp; Contact</h2>";
+  REST.branches.forEach(function(b){
+    var wa = String(b.whatsapp || "").replace(/\D/g, "");
+    var firstPhone = String(b.phone || "").split("/")[0].trim().replace(/\s/g, "");
+    html += '<div class="branch-row"><div style="flex:1"><b>' + escHtml(b.name) + '</b><br>'
+      + '<span class="muted">' + escHtml(b.address || "") + '</span><br>'
+      + '<span class="muted">' + escHtml(b.phone || "") + '</span></div>'
+      + '<span class="row" style="gap:6px"><a class="btn btn-sm btn-gold" href="tel:' + escHtml(firstPhone) + '">Call</a>'
+      + (wa ? '<a class="btn btn-sm btn-light" href="https://wa.me/' + wa + '" target="_blank">WhatsApp</a>' : '') + '</span></div>';
+  });
+  html += '<p class="muted" style="margin-top:8px">Free Delivery &bull; All Prices Include Taxes &bull; Open ' + escHtml(REST.hours || "") + '</p>';
+  card.innerHTML = html;
+  card.classList.remove("hidden");
+}
 function applyRestaurant(r){
   REST = r;
   MENU = menuWithImg(r.menu);
   DELIVERY_FEE = r.deliveryFee || 0;
   FREE_DELIVERY_MIN = r.freeDeliveryMin || 0;
   cat = "All"; cart = {};
+  selOpt = {}; selCrust = {};
   applyTheme(r.theme || "gold");
   document.title = r.name + " — DineQR";
   var hn = document.getElementById("hdrName"); if (hn) hn.textContent = r.name;
+  var hs = document.getElementById("hdrSub");
+  if (hs) hs.innerHTML = escHtml(r.tagline || "Demo Restaurant") + ' &bull; <span id="hdrTable">' + tableStr() + '</span> &bull; v1.8';
   var orn = document.getElementById("ownerRestName"); if (orn) orn.textContent = r.name;
   var otn = document.getElementById("ownerThemeName"); if (otn) otn.textContent = themeName(r.theme);
   var rrn = document.getElementById("reviewRestName"); if (rrn) rrn.textContent = r.name;
   var wp = document.getElementById("wifiPass"); if (wp) wp.textContent = r.wifi || "—";
+  var wb = document.getElementById("wifiBtn"); if (wb) wb.style.display = r.wifi ? "" : "none";
+  var cn = document.getElementById("custNote");
+  if (cn) cn.textContent = (r.id === "goodfillers")
+    ? "Welcome To Good Fillers! Order from the menu below and send it on WhatsApp — free delivery, all prices include taxes."
+    : (r.id === "taste-hub")
+    ? "Welcome! Scan the QR on your table to open this menu. Everything here is demo data — no real order or payment is made."
+    : "Welcome! Order from the menu below and send it on WhatsApp.";
+  var on = document.getElementById("otNote");
+  if (on) on.textContent = (r.real)
+    ? "Free delivery — call 052 355 2222 / 052 355 4444, or order here and send it on WhatsApp."
+    : "Demo only — no real rider or courier. Delivery and takeaway are shown as they would work in the real app.";
   var wa = document.getElementById("waNewOrder");
-  if (wa) wa.innerHTML = "<b>New Order:</b> Order #128, " + tableStr() + " — 2x Smash Burger, 1x Margherita, 1x Mint Cooler. Total " + fmt(3633) + ".";
+  if (wa) {
+    if (!r || r.id === "taste-hub") {
+      wa.innerHTML = "<b>New Order:</b> Order #128, " + tableStr() + " — 2x Smash Burger, 1x Margherita, 1x Mint Cooler. Total " + fmt(3633) + ".";
+    } else {
+      var di = (r.menu || []).filter(function(m){ return m.avail !== false; }).slice(0, 3);
+      var qtys = [2, 1, 1];
+      var parts = di.map(function(m, i){
+        var p = (m.options && m.options.length) ? m.options[0] : null;
+        return qtys[i] + "x " + m.name + (p ? " (" + p.label + ")" : "");
+      });
+      var dsub = di.reduce(function(s, m, i){ return s + ((m.options && m.options.length) ? m.options[0].price : m.price) * qtys[i]; }, 0);
+      var dtax = r.taxIncluded ? 0 : Math.round(dsub * 0.05);
+      wa.innerHTML = "<b>New Order:</b> Order #128, " + tableStr() + " — " + parts.join(", ") + ". Total " + fmt(dsub + dtax) + ".";
+    }
+  }
+  renderBranches();
   renderOrderType(); renderCats(); renderMenu(); renderBill(); renderStars(); renderKitchen(); renderOwner();
 }
 
@@ -12083,7 +12557,8 @@ function sendOrderWhatsApp(){
   String(o.items || "").split(",").forEach(function(x){ var t = x.trim(); if (t) lines.push("• " + t); });
   lines.push("");
   lines.push("Subtotal: " + fmt(b.sub));
-  lines.push("Tax (5%): " + fmt(b.tax));
+  if (b.taxIncluded) lines.push("Tax: Included In Prices");
+  else lines.push("Tax (5%): " + fmt(b.tax));
   if (b.fee) lines.push("Delivery Fee: " + fmt(b.fee));
   lines.push("Total: " + fmt(b.total));
   lines.push("");
@@ -12153,11 +12628,31 @@ function renderStudioMenuList(){
   var menu = studioDraft.menu || [];
   if (!menu.length) { el.innerHTML = '<p class="muted">No items yet — add your first dish below, or start from the Taste Hub menu.</p>'; return; }
   el.innerHTML = menu.map(function(m){
-    return '<div class="st-row"><img src="' + photoUri(m.photo) + '" alt="">'
-      + '<span style="flex:1"><b>' + escHtml(m.name) + '</b><br><span class="muted">' + escHtml(m.cat) + ' — ' + studioMoney(m.price, studioVal("stCurrency") || studioDraft.currency) + (m.avail === false ? ' • Unavailable' : '') + '</span></span>'
+    var cur = studioVal("stCurrency") || studioDraft.currency;
+    var priceTxt = (m.options && m.options.length)
+      ? "From " + studioMoney(m.options[0].price, cur) + " • " + m.options.length + " sizes" + (m.crust ? " • Crust choice" : "")
+      : studioMoney(m.price, cur);
+    var imgHtml = (typeof m.photo === "number" && m.photo === -1)
+      ? '<span class="st-nophoto">No Photo</span>'
+      : '<img src="' + photoUri(m.photo) + '" alt="">';
+    return '<div class="st-row">' + imgHtml
+      + '<span style="flex:1"><b>' + escHtml(m.name) + '</b>' + (m.badge ? ' <span class="pill pill-ok">' + escHtml(m.badge) + '</span>' : '')
+      + '<br><span class="muted">' + escHtml(m.cat) + ' — ' + priceTxt + (m.avail === false ? ' • Unavailable' : '') + '</span></span>'
       + '<span class="row" style="gap:6px"><button class="btn btn-sm btn-light" onclick="studioEditItem(' + m.id + ')">Edit</button>'
       + '<button class="btn btn-sm btn-danger" onclick="studioDeleteItem(' + m.id + ')">Delete</button></span></div>';
   }).join("");
+}
+/* "Small 1290, Medium 1850" -> [{label, price}, ...] */
+function parseItemOptions(text){
+  var out = [];
+  String(text || "").split(",").forEach(function(part){
+    var m = part.trim().match(/^(.*\S)\s+(\d+)\s*$/);
+    if (m) out.push({label: m[1].trim(), price: parseInt(m[2], 10)});
+  });
+  return out.filter(function(o){ return o.label && o.price > 0; });
+}
+function optionsText(opts){
+  return (opts || []).map(function(o){ return o.label + " " + o.price; }).join(", ");
 }
 function renderStudioItemForm(){
   if (!studioDraft) return;
@@ -12172,6 +12667,8 @@ function renderStudioItemForm(){
   var saveBtn = studioEl("stItemSaveBtn");
   if (studioEditItemId === null) {
     studioSetVal("stItemName", ""); studioSetVal("stItemPrice", ""); studioSetVal("stItemDesc", "");
+    studioSetVal("stItemOpts", "");
+    var cr0 = studioEl("stItemCrust"); if (cr0) cr0.checked = false;
     if (sel) sel.value = cats[0] || "Burgers";
     studioPhotoSel = 0;
     if (saveBtn) saveBtn.textContent = "Add Item";
@@ -12181,6 +12678,8 @@ function renderStudioItemForm(){
     (studioDraft.menu || []).forEach(function(x){ if (x.id === studioEditItemId) m = x; });
     if (!m) { studioEditItemId = null; renderStudioItemForm(); return; }
     studioSetVal("stItemName", m.name); studioSetVal("stItemPrice", m.price); studioSetVal("stItemDesc", m.desc || "");
+    studioSetVal("stItemOpts", optionsText(m.options));
+    var cr1 = studioEl("stItemCrust"); if (cr1) cr1.checked = !!m.crust;
     if (sel) sel.value = m.cat;
     studioPhotoSel = (typeof m.photo === "number" ? m.photo : 0);
     if (saveBtn) saveBtn.textContent = "Save Item";
@@ -12212,6 +12711,9 @@ function studioSaveItem(){
   if (!studioDraft) return;
   var name = studioVal("stItemName").trim();
   var price = parseInt(studioVal("stItemPrice"), 10);
+  var opts = parseItemOptions(studioVal("stItemOpts"));
+  var crust = !!(studioEl("stItemCrust") && studioEl("stItemCrust").checked);
+  if (opts.length) price = opts[0].price;
   var catSel = studioVal("stItemCat");
   var catVal = catSel === "__new__" ? studioVal("stItemCatNew").trim() : catSel;
   var desc = studioVal("stItemDesc").trim() || ("Tasty favourite from " + (studioDraft.name || "our kitchen") + ".");
@@ -12221,13 +12723,15 @@ function studioSaveItem(){
   catVal = catVal.charAt(0).toUpperCase() + catVal.slice(1);
   if (studioEditItemId === null) {
     var nid = (studioDraft.menu || []).reduce(function(mx, x){ return Math.max(mx, x.id || 0); }, 0) + 1;
-    studioDraft.menu.push({id: nid, name: name, cat: catVal, price: price, desc: desc, photo: studioPhotoSel, avail: true});
+    studioDraft.menu.push({id: nid, name: name, cat: catVal, price: price, desc: desc, photo: studioPhotoSel, avail: true,
+      options: opts.length ? opts : null, crust: crust, badge: ""});
     toast(name + " added.");
   } else {
     var m = null;
     studioDraft.menu.forEach(function(x){ if (x.id === studioEditItemId) m = x; });
     if (!m) { studioCancelItem(); return; }
     m.name = name; m.price = price; m.cat = catVal; m.desc = desc; m.photo = studioPhotoSel;
+    m.options = opts.length ? opts : null; m.crust = crust;
     toast(name + " updated.");
   }
   studioEditItemId = null;
@@ -12265,10 +12769,28 @@ function studioReadForm(){
   r.theme = studioThemeSel || "gold";
   return r;
 }
+/* A built-in keeps its tiny #r= short link only while it is still the
+   pristine menu. Any real edit flips it to a full #m= link so the link
+   always shows the edited menu. */
+function pristineBuiltin(id){
+  if (id === "taste-hub") return tasteHubRestaurant();
+  if (id === "goodfillers") return goodFillersRestaurant();
+  return null;
+}
+function draftDiffers(draft){
+  var p = draft.builtin ? pristineBuiltin(draft.id) : null;
+  if (!p) return false;
+  var keys = ["name", "address", "phone", "whatsapp", "hours", "currency", "theme", "deliveryFee", "freeDeliveryMin", "wifi"];
+  for (var i = 0; i < keys.length; i++) {
+    if (String(draft[keys[i]] == null ? "" : draft[keys[i]]) !== String(p[keys[i]] == null ? "" : p[keys[i]])) return true;
+  }
+  return JSON.stringify(menuForStore(draft.menu || [])) !== JSON.stringify(menuForStore(p.menu || []));
+}
 function studioSave(silent){
   if (!studioDraft) return false;
   studioReadForm();
   if (!studioDraft.name) { toast("Please enter the restaurant name."); return false; }
+  if (studioDraft.builtin) studioDraft.customized = draftDiffers(studioDraft);
   var i = -1;
   for (var k = 0; k < RESTAURANTS.length; k++) if (RESTAURANTS[k].id === studioDraft.id) i = k;
   if (i >= 0) RESTAURANTS[i] = studioDraft;
