@@ -286,6 +286,31 @@ body.pro header{display:none}
 @media (prefers-reduced-motion: reduce){
   .anim-rv{opacity:1;transform:none;transition:none}
 }
+
+/* 5. Order Success Tick — the order tracker card shows "Order Placed!"
+   with an animated tick above it when an order is placed. Gold filled
+   circle + navy check (page palette); the check draws itself via
+   stroke-dashoffset (pathLength=100, so no length maths). The draw is
+   triggered by .tick-go on #orderTrack, added by showOrderTick() in
+   studio.js once the tracker card has faded in via #4 (~400ms after
+   place). The tick block stays hidden (.hidden) until an order is
+   placed, so the tracker never shows an undrawn check when it is
+   opened later (showOrderStatus). Disabled under
+   prefers-reduced-motion — the check is fully drawn instantly. */
+.tick-wrap{text-align:center;padding:20px 0 6px}
+.tick-svg{width:72px;height:72px;display:block;margin:0 auto}
+.tick-circle{fill:#FFD400;stroke:#C9A227;stroke-width:2}
+.tick-check{fill:none;stroke:#1B2A7A;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100}
+.tick-text{font-size:20px;font-weight:800;color:#1B2A7A;margin-top:10px;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px}
+@media (prefers-reduced-motion: no-preference){
+  #orderTrack.tick-go .tick-svg{animation:tickPop .45s ease;transform-box:fill-box;transform-origin:center}
+  #orderTrack.tick-go .tick-check{animation:tickDraw .6s cubic-bezier(.65,0,.35,1) .05s forwards}
+  @keyframes tickPop{0%{transform:scale(.7)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+  @keyframes tickDraw{to{stroke-dashoffset:0}}
+}
+@media (prefers-reduced-motion: reduce){
+  .tick-check{stroke-dashoffset:0}
+}
 </style>
 </head>
 <body>
@@ -356,6 +381,7 @@ body.pro header{display:none}
   </div>
 
   <div id="orderTrack" class="card hidden">
+    <div class="tick-wrap hidden" id="orderTick"><svg class="tick-svg" viewBox="0 0 64 64" aria-hidden="true"><circle class="tick-circle" cx="32" cy="32" r="29" pathLength="100"/><path class="tick-check" d="M20 33l8 8 17-18" pathLength="100"/></svg><div class="tick-text">Order Placed!</div></div>
     <div class="row spread"><h2 id="trackTitle">Order #128</h2><span class="pill pill-wait" id="trackPill">Confirmed</span></div>
     <div class="steps">
       <div class="step done" id="st1">Confirmed</div>
@@ -12597,8 +12623,28 @@ function rvObserveDynamic(){
 /* ---- Animations (Good Fillers): #1 Hero Entrance (CSS, triggered in
    renderProChrome), #2 Card Hover (CSS), #3 Add To Cart Fly
    (flyToCartFromRect above, called from chQty / proSigAdd), #4 Scroll
-   Reveal (rvMark / rvObserveDynamic / rvObserveStatic above).
-   #5 Order Success Tick is NOT built yet — one by one. ---- */
+   Reveal (rvMark / rvObserveDynamic / rvObserveStatic above),
+   #5 Order Success Tick (showOrderTick below, called from the Studio
+   placeOrder wrapper). ---- */
+
+/* ---- Animation #5: Order Success Tick ----
+   When an order is placed, the tracker card shows "Order Placed!" with
+   a tick that draws itself (SVG stroke, .6s). The tick block is hidden
+   until place time, so opening the tracker later (showOrderStatus)
+   never shows an undrawn check. The draw starts ~400ms after place —
+   once the tracker card has faded in via #4 — so the user actually
+   sees the check being drawn. Re-placing re-triggers the draw (class
+   removed, reflow, re-added). Under prefers-reduced-motion the CSS
+   draws the check instantly (dashoffset 0, no animation). */
+function showOrderTick(){
+  var card = document.getElementById("orderTrack");
+  var tick = document.getElementById("orderTick");
+  if (!card || !tick) return;
+  tick.classList.remove("hidden");
+  card.classList.remove("tick-go");
+  void card.offsetWidth; /* restart the draw animation */
+  setTimeout(function(){ card.classList.add("tick-go"); }, 400);
+}
 cartTotals = function(){
   var items = 0, sub = 0;
   Object.keys(cart).forEach(function(k){
@@ -13168,6 +13214,8 @@ placeOrder = function(){
   updateWaBtn();
   /* Animation #4: the order tracker fades in as it scrolls into view. */
   rvMark("sec-track", document.getElementById("orderTrack"));
+  /* Animation #5: the success tick draws above "Order Placed!". */
+  showOrderTick();
 };
 function sendOrderWhatsApp(){
   var o = null;
