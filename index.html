@@ -142,14 +142,14 @@ body.pro main{max-width:1140px}
    the scrollbar-width excess of 100vw; it propagates to the viewport
    in Chrome, so the sticky nav keeps working. */
 body.pro{overflow-x:hidden}
-body.pro .pro-nav,body.pro .pro-hero,body.pro .pro-sig,body.pro .pro-how,body.pro .pro-footer{width:100vw;margin-left:calc(50% - 50vw)}
+body.pro .pro-nav,body.pro .pro-hero,body.pro .pro-sig,body.pro .pro-footer{width:100vw;margin-left:calc(50% - 50vw)}
 body.pro header{border-bottom-color:var(--line);padding:12px 20px}
 body.pro .card{border-color:var(--line)}
 body.pro #view-customer .card{max-width:640px;margin-left:auto;margin-right:auto}
 body.pro #view-customer #menuSec{max-width:none;background:transparent;border:0;padding:0}
 body.pro #menuSec h2{text-align:center;font-size:28px;margin-bottom:4px;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px}
 body.pro #menuSec h2::after{content:"";display:block;width:64px;height:2px;background:#C9A227;border-radius:99px;margin:12px auto 0}
-body.pro #menuSec,body.pro #proHero,body.pro #proFooter,body.pro .pro-sig,body.pro #proHow{scroll-margin-top:96px}
+body.pro #menuSec,body.pro #proHero,body.pro #proFooter,body.pro .pro-sig{scroll-margin-top:96px}
 body.pro #catChips{text-align:center;margin:14px 0 22px}
 body.pro #catChips .chip{margin:0 4px 8px;padding:8px 16px}
 body.pro #menuList{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -220,18 +220,6 @@ body.pro header{display:none}
 @media(max-width:1100px){.pro-sig-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.pro-sig-grid{grid-template-columns:1fr}.pro-sig-card img{height:200px}}
 /* Pro footer: navy, 3 columns (brand / hours / contact), footer bar. */
-/* Pro "How It Works" section: white band, 3 numbered steps. */
-.pro-sec-title{text-align:center;font-size:30px;color:#1B2A7A;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px;margin:0}
-.pro-sec-title::after{content:"";display:block;width:64px;height:2px;background:#C9A227;border-radius:99px;margin:12px auto 0}
-.pro-sec-sub{text-align:center;color:var(--muted);margin:10px 0 24px;font-size:14.5px}
-.pro-how{margin:0;padding:48px max(20px,calc((100vw - 1140px)/2)) 44px;background:#FFFFFF}
-.pro-how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pro-how-step{position:relative;text-align:center;padding:8px 12px}
-.pro-how-step:not(:last-child)::after{content:"\2192";position:absolute;right:-16px;top:34px;font-size:26px;color:#C9A227;font-weight:800}
-.pro-how-num{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#FFD400;color:#1B2A7A;font-size:22px;font-weight:800;margin-bottom:12px}
-.pro-how-step h3{font-size:18px;color:#1B2A7A;margin:0 0 6px}
-.pro-how-step p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
-@media(max-width:640px){.pro-how-grid{grid-template-columns:1fr}.pro-how-step:not(:last-child)::after{display:none}}
 .pro-footer{margin:32px 0 0;background:#1B2A7A;color:#FFFFFF;border-radius:0;padding:40px max(20px,calc((100vw - 1140px)/2)) 24px;box-shadow:none}
 .pro-foot-inner{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:28px}
 .pro-foot-col{display:flex;flex-direction:column;gap:6px}
@@ -12808,31 +12796,6 @@ function renderProSig(){
     + '<div class="pro-sig-grid">' + cards + '</div>'
     + '<button class="btn pro-view-full" onclick="scrollToId(\'menuSec\')">View Full Menu</button>';
 }
-/* ---- Pro "How It Works" section (Good Fillers customer page only) ----
-   Shows the ordering flow to customers: scan QR, menu opens, order
-   arrives on WhatsApp. Inserted between the bill area and the navy
-   footer. (The owner pitch section was removed at his word
-   2026-12-02 — "han hata do".) */
-function ensureProSales(){
-  var view = document.getElementById("view-customer");
-  if (!view) return null;
-  var foot = document.getElementById("proFooter");
-  var how = document.getElementById("proHow");
-  if (!how) {
-    how = document.createElement("div");
-    how.id = "proHow";
-    how.className = "pro-how hidden";
-    how.innerHTML = '<h2 class="pro-sec-title">How It Works</h2>'
-      + '<p class="pro-sec-sub">Three simple steps — no app needed.</p>'
-      + '<div class="pro-how-grid">'
-      + '<div class="pro-how-step"><span class="pro-how-num">1</span><h3>Scan QR Code</h3><p>Your customer scans the QR code on the table.</p></div>'
-      + '<div class="pro-how-step"><span class="pro-how-num">2</span><h3>Menu Opens</h3><p>The full menu book opens on their phone, instantly.</p></div>'
-      + '<div class="pro-how-step"><span class="pro-how-num">3</span><h3>Order On WhatsApp</h3><p>The order arrives straight on your WhatsApp.</p></div>'
-      + '</div>';
-    if (foot) view.insertBefore(how, foot); else view.appendChild(how);
-  }
-  return {how: how};
-}
 function fmtWa(w){
   w = String(w || "").replace(/\D/g, "");
   if (w.indexOf("92") === 0 && w.length === 12) return "+92 " + w.slice(2, 5) + " " + w.slice(5, 8) + " " + w.slice(8);
@@ -12852,8 +12815,6 @@ function renderProChrome(){
   if (bc && on) bc.classList.add("hidden");
   var foot = ensureProFooter();
   if (!foot) return;
-  var _sales = ensureProSales();
-  if (_sales) { _sales.how.classList.toggle("hidden", !on); }
   if (!on || !REST || !REST.branches || !REST.branches.length) { foot.classList.add("hidden"); return; }
   var html = '<div class="pro-foot-inner">'
     + '<div class="pro-foot-col"><img class="pro-foot-logo" src="' + GF_LOGO_URI + '" alt="Good Fillers">'
