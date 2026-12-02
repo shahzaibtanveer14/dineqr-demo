@@ -149,7 +149,7 @@ body.pro #view-customer .card{max-width:640px;margin-left:auto;margin-right:auto
 body.pro #view-customer #menuSec{max-width:none;background:transparent;border:0;padding:0}
 body.pro #menuSec h2{text-align:center;font-size:28px;margin-bottom:4px;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px}
 body.pro #menuSec h2::after{content:"";display:block;width:64px;height:2px;background:#C9A227;border-radius:99px;margin:12px auto 0}
-body.pro #menuSec,body.pro #proHero,body.pro #proFooter,body.pro .pro-sig{scroll-margin-top:96px}
+body.pro #menuSec,body.pro #proHero,body.pro #proFooter,body.pro .pro-sig,body.pro #orderTrack{scroll-margin-top:96px}
 body.pro #catChips{text-align:center;margin:14px 0 22px}
 body.pro #catChips .chip{margin:0 4px 8px;padding:8px 16px}
 body.pro #menuList{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -232,6 +232,51 @@ body.pro header{display:none}
 .pro-foot-branch b{color:#FFFFFF;font-size:14px}
 .pro-foot-bar{text-align:center;color:#B9C0D8;font-size:12.5px;border-top:1px solid rgba(255,255,255,.22);margin-top:20px;padding-top:14px}
 @media(max-width:760px){.pro-foot-inner{grid-template-columns:1fr}.pro-footer{padding:24px 20px 16px}}
+
+/* ---------- Animations (Good Fillers + shared customer views) ----------
+   1 Hero Entrance, 2 Card Hover, 3 Add To Cart Fly, 4 Scroll Reveal,
+   5 Order Success Tick. All quick (<=0.7s); disabled under
+   prefers-reduced-motion. */
+/* 1. Hero entrance — staggered fade + slide up (logo first). The hidden
+   base state lives inside the no-preference query only, so a disabled
+   or interrupted animation can never leave the hero invisible. */
+@media (prefers-reduced-motion: no-preference){
+  body.pro #proHero .ah{opacity:0;transform:translateY(14px)}
+  body.pro #proHero.anim-go .ah{animation:proHeroIn .55s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--d,0s)}
+  @keyframes proHeroIn{to{opacity:1;transform:translateY(0)}}
+  /* 5. Order success tick — circle + check draw themselves. */
+  .order-tick.anim-tick-go .ot-circle{stroke-dasharray:151;stroke-dashoffset:151;animation:otDraw .6s ease-out forwards}
+  .order-tick.anim-tick-go .ot-mark{stroke-dasharray:36;stroke-dashoffset:36;animation:otDraw .4s ease-out .5s forwards}
+  @keyframes otDraw{to{stroke-dashoffset:0}}
+}
+@media (prefers-reduced-motion: reduce){
+  body.pro #proHero .ah{opacity:1;transform:none;animation:none}
+  .anim-rv{opacity:1!important;transform:none!important;transition:none!important}
+  .menu-item,.pro-sig-card{transition:none!important}
+  .menu-item:hover,.pro-sig-card:hover{transform:none}
+}
+/* 2. Menu card hover — lift + deeper shadow (transform only, so the
+   layout never shifts). Shared rows (Taste Hub) and Pro cards alike. */
+.menu-item{transition:transform .25s ease,box-shadow .25s ease}
+.menu-item:hover{transform:translateY(-6px);box-shadow:0 10px 24px rgba(0,0,0,.28)}
+body.pro .menu-item:hover{transform:translateY(-6px);box-shadow:0 10px 26px rgba(27,42,122,.16)}
+.pro-sig-card{transition:transform .25s ease,box-shadow .25s ease}
+.pro-sig-card:hover{transform:translateY(-6px);box-shadow:0 10px 26px rgba(27,42,122,.18)}
+/* 3. Add To Cart Fly — the dot + the cart-count pop. */
+.anim-fly-dot{position:fixed;width:16px;height:16px;border-radius:50%;background:#FFD400;border:2px solid #1B2A7A;z-index:60;pointer-events:none;box-shadow:0 2px 8px rgba(27,42,122,.35)}
+#proNavCount{display:inline-block}
+#cartSummary{display:inline-block}
+#proNavCount.anim-pop,#cartSummary.anim-pop{animation:animPop .35s ease}
+@keyframes animPop{40%{transform:scale(1.45)}100%{transform:scale(1)}}
+/* 4. Scroll reveal — menu cards + group headings fade + slide up as
+   they enter view. .anim-rv-in is the end state; items already
+   revealed once render with it directly (no re-animation on re-render). */
+.anim-rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.anim-rv-in{opacity:1;transform:translateY(0)}
+/* 5. Order success tick — shown in the order track card after Place Order. */
+.order-tick{text-align:center;padding:8px 0 2px}
+.order-tick.hidden{display:none}
+.order-tick-text{font-size:16px;font-weight:800;color:#1B2A7A;margin-top:4px}
 </style>
 </head>
 <body>
@@ -12366,7 +12411,7 @@ menuItemHtml = function(m){
   }
   html += '<div class="mi-price">' + fmt(itemPrice(m, hasOpts ? opt : null)) + '</div></div>'
     + '<div class="qty"><button onclick="chQty(' + m.id + ', -1)">-</button><span>' + q + '</span>'
-    + '<button onclick="chQty(' + m.id + ', 1)">+</button></div></div>';
+    + '<button onclick="chQtyAnim(this, ' + m.id + ', 1)">+</button></div></div>';
   return html;
 };
 chQty = function(id, d){
@@ -12389,6 +12434,148 @@ chQty = function(id, d){
   if (cart[k] === 0) delete cart[k];
   renderMenu(); renderBill();
 };
+
+/* ---- Animations: Hero Entrance (CSS, triggered in renderProChrome),
+   Card Hover (CSS), Add To Cart Fly, Scroll Reveal, Order Success
+   Tick. All quick (<=0.7s) and disabled under prefers-reduced-motion
+   (see studio.css). ---- */
+var animReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+/* Add To Cart Fly: a dot flies from the tapped control to the cart
+   indicator (pro nav Order Now, else the bottom cart bar), then the
+   cart count pops. The dot is position:fixed so it survives the
+   renderMenu() re-render that follows the add. */
+function animFlyToCart(srcEl){
+  var popEl = null, tx = 0, ty = 0;
+  if (isPro()) {
+    var navBtn = document.querySelector(".pro-nav-order");
+    if (navBtn) {
+      var nr = navBtn.getBoundingClientRect();
+      tx = nr.left + nr.width / 2; ty = nr.top + nr.height / 2;
+      popEl = document.getElementById("proNavCount");
+    }
+  }
+  if (!tx && !ty) {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = Math.min(vw - 24, 616);
+    tx = (vw - w) / 2 + w - 56;
+    ty = vh - 74 - 24;
+    popEl = document.getElementById("cartSummary");
+  }
+  var pop = function(){
+    if (!popEl) return;
+    popEl.classList.remove("anim-pop");
+    void popEl.offsetWidth;
+    popEl.classList.add("anim-pop");
+  };
+  if (animReducedMotion || !srcEl || !srcEl.getBoundingClientRect) { pop(); return; }
+  var r = srcEl.getBoundingClientRect();
+  var sx = r.left + r.width / 2, sy = r.top + r.height / 2;
+  var dx = tx - sx, dy = ty - sy;
+  var dot = document.createElement("div");
+  dot.className = "anim-fly-dot";
+  dot.style.left = (sx - 8) + "px";
+  dot.style.top = (sy - 8) + "px";
+  document.body.appendChild(dot);
+  var done = function(){ if (dot.parentNode) dot.parentNode.removeChild(dot); pop(); };
+  var anim = null;
+  try {
+    anim = dot.animate([
+      {transform: "translate(0,0) scale(1)", opacity: 1},
+      {transform: "translate(" + (dx * 0.5) + "px," + (dy - 60) + "px) scale(.9)", opacity: 1, offset: 0.55},
+      {transform: "translate(" + dx + "px," + dy + "px) scale(.35)", opacity: 0.85}
+    ], {duration: 550, easing: "cubic-bezier(.3,.7,.4,1)"});
+  } catch (e) { anim = null; }
+  if (anim && anim.finished) anim.finished.then(done, done);
+  else setTimeout(done, 560);
+}
+function chQtyAnim(el, id, d){
+  if (d > 0) animFlyToCart(el);
+  chQty(id, d);
+}
+/* Scroll Reveal: menu cards + group headings fade + slide up as they
+   enter view. Keys are stable across re-renders, so an item revealed
+   once renders with .anim-rv-in directly and never re-animates when
+   renderMenu() rebuilds the list on every qty change. A safety timer
+   reveals anything already in the viewport in case the observer
+   callback never fires. */
+var animObserver = null;
+var animRevealed = {};
+function animObserveReveals(){
+  var nodes = [];
+  var list = document.getElementById("menuList");
+  if (list) {
+    var cat = "";
+    Array.prototype.slice.call(list.children).forEach(function(ch){
+      if (ch.tagName === "H3") { cat = ch.textContent.trim(); nodes.push({el: ch, key: "h3|" + cat}); }
+      else if (ch.classList && ch.classList.contains("menu-item")) {
+        var nm = ch.querySelector(".mi-name");
+        nodes.push({el: ch, key: "menu|" + cat + "|" + (nm ? nm.textContent.trim() : "")});
+      }
+    });
+  }
+  var sig = document.getElementById("proSig");
+  if (sig) {
+    Array.prototype.slice.call(sig.querySelectorAll(".pro-sig-card")).forEach(function(card){
+      var nm2 = card.querySelector(".pro-sig-name");
+      nodes.push({el: card, key: "sig|" + (nm2 ? nm2.textContent.trim() : "")});
+    });
+  }
+  if (!nodes.length) return;
+  if (!("IntersectionObserver" in window)) {
+    nodes.forEach(function(n){ n.el.classList.add("anim-rv-in"); });
+    return;
+  }
+  if (!animObserver) {
+    animObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var k = en.target.getAttribute("data-anim-key");
+        if (k) animRevealed[k] = true;
+        en.target.classList.add("anim-rv-in");
+        animObserver.unobserve(en.target);
+      });
+    }, {threshold: 0.15});
+  }
+  nodes.forEach(function(n){
+    if (animRevealed[n.key]) { n.el.classList.add("anim-rv-in"); return; }
+    n.el.setAttribute("data-anim-key", n.key);
+    if (!n.el.classList.contains("anim-rv")) n.el.classList.add("anim-rv");
+    if (!n.el.classList.contains("anim-rv-in")) animObserver.observe(n.el);
+  });
+  setTimeout(function(){
+    document.querySelectorAll(".anim-rv:not(.anim-rv-in)").forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) {
+        var k2 = el.getAttribute("data-anim-key");
+        if (k2) animRevealed[k2] = true;
+        el.classList.add("anim-rv-in");
+      }
+    });
+  }, 900);
+}
+/* Order Success Tick: a checkmark that draws itself in the order
+   track card after Place Order. The WhatsApp button is untouched. */
+function ensureOrderTick(){
+  var track = document.getElementById("orderTrack");
+  if (!track) return null;
+  var tick = document.getElementById("orderTick");
+  if (!tick) {
+    tick = document.createElement("div");
+    tick.id = "orderTick";
+    tick.className = "order-tick hidden";
+    tick.innerHTML = '<svg class="order-tick-svg" width="54" height="54" viewBox="0 0 54 54"><circle class="ot-circle" cx="27" cy="27" r="24" fill="none" stroke="#1B2A7A" stroke-width="3"/><path class="ot-mark" d="M16 28 L24 36 L39 19" fill="none" stroke="#1B2A7A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="order-tick-text">Order Placed!</div>';
+    track.insertBefore(tick, track.firstChild);
+  }
+  return tick;
+}
+function animShowOrderTick(){
+  var tick = ensureOrderTick();
+  if (!tick) return;
+  tick.classList.remove("hidden");
+  tick.classList.remove("anim-tick-go");
+  void tick.offsetWidth;
+  tick.classList.add("anim-tick-go");
+}
 cartTotals = function(){
   var items = 0, sub = 0;
   Object.keys(cart).forEach(function(k){
@@ -12605,7 +12792,7 @@ renderCats = function(){
   }).join("");
 };
 renderMenu = function(){
-  if (!isPro()) { _baseRenderMenu(); return; }
+  if (!isPro()) { _baseRenderMenu(); animObserveReveals(); return; }
   var f = null;
   PRO_FILTERS.forEach(function(x){ if (x.label === proFilter) f = x; });
   var items = MENU.filter(function(m){
@@ -12622,6 +12809,7 @@ renderMenu = function(){
     group.forEach(function(m){ html += menuItemHtml(m); });
   });
   document.getElementById("menuList").innerHTML = html;
+  animObserveReveals();
   renderCartBar();
   updateProNavCount();
 };
@@ -12694,12 +12882,12 @@ function ensureProHero(){
     hero = document.createElement("div");
     hero.id = "proHero";
     hero.className = "pro-hero hidden";
-    hero.innerHTML = '<div class="pro-hero-text"><img class="pro-hero-logo" src="' + GF_LOGO_URI + '" alt="Good Fillers">'
-      + '<h1>FILLED WITH GOODNESS</h1><div class="pro-hero-rule"></div>'
-      + "<p>Sialkot's favourite pizza, burgers &amp; wings. Free delivery, all prices include taxes.</p>"
-      + '<div class="pro-hero-btns"><button class="btn pro-explore-btn" onclick="scrollToId(\'menuSec\')">Explore Our Menu</button>'
+    hero.innerHTML = '<div class="pro-hero-text"><img class="pro-hero-logo ah" style="--d:0s" src="' + GF_LOGO_URI + '" alt="Good Fillers">'
+      + '<h1 class="ah" style="--d:.12s">FILLED WITH GOODNESS</h1><div class="pro-hero-rule ah" style="--d:.24s"></div>'
+      + '<p class="ah" style="--d:.36s">Sialkot\'s favourite pizza, burgers &amp; wings. Free delivery, all prices include taxes.</p>'
+      + '<div class="pro-hero-btns ah" style="--d:.48s"><button class="btn pro-explore-btn" onclick="scrollToId(\'menuSec\')">Explore Our Menu</button>'
       + '<button class="btn pro-book-btn" onclick="scrollToId(\'proFooter\')">Book a Table</button></div>'
-      + '<div class="pro-trust"><span>Fresh Ingredients</span><i>&bull;</i><span>Fast Delivery</span><i>&bull;</i><span>Made to Order</span></div></div>';
+      + '<div class="pro-trust ah" style="--d:.6s"><span>Fresh Ingredients</span><i>&bull;</i><span>Fast Delivery</span><i>&bull;</i><span>Made to Order</span></div></div>';
     /* After the top nav when it exists (nav is the first child), else first. */
     var nav0 = document.getElementById("proNav");
     if (nav0 && nav0.nextSibling) view.insertBefore(hero, nav0.nextSibling);
@@ -12774,9 +12962,10 @@ function gfSigItem(name){
   });
   return pizza || m;
 }
-function proSigAdd(name){
+function proSigAdd(name, el){
   var m = gfSigItem(name);
   if (!m) { toast("That pizza is not on the menu right now."); return; }
+  if (el) animFlyToCart(el);
   selOpt[m.id] = 0; selCrust[m.id] = 0;
   chQty(m.id, 1);
   toast(m.name + " (Small, Thin Crust) added to your order.");
@@ -12804,7 +12993,7 @@ function renderProSig(){
     var m = gfSigItem(s.name);
     if (!m) return;
     var small = (m.options && m.options.length) ? m.options[0].price : m.price;
-    cards += '<div class="pro-sig-card" onclick="proSigAdd(\'' + s.name + '\')">'
+    cards += '<div class="pro-sig-card" onclick="proSigAdd(\'' + s.name + '\', this)">'
       + '<img src="' + photoUri(s.photo) + '" alt="' + escHtml(m.name) + '">'
       + '<div class="pro-sig-name">' + escHtml(m.name) + '</div>'
       + (m.desc ? '<div class="pro-sig-desc">' + escHtml(m.desc) + '</div>' : '')
@@ -12814,6 +13003,7 @@ function renderProSig(){
     + '<p class="pro-sig-sub">Our most-loved pizzas — pick a size, choose your crust. Tap a card to add the Small to your order.</p>'
     + '<div class="pro-sig-grid">' + cards + '</div>'
     + '<button class="btn pro-view-full" onclick="scrollToId(\'menuSec\')">View Full Menu</button>';
+  animObserveReveals();
 }
 function fmtWa(w){
   w = String(w || "").replace(/\D/g, "");
@@ -12825,7 +13015,12 @@ function renderProChrome(){
   var nav = ensureProNav();
   if (nav) nav.classList.toggle("hidden", !on);
   var hero = ensureProHero();
-  if (hero) hero.classList.toggle("hidden", !on);
+  if (hero) {
+    hero.classList.toggle("hidden", !on);
+    /* Animation 1 (Hero Entrance): start the staggered entrance once
+       the hero is visible. Re-adding is a no-op after the first run. */
+    if (on) requestAnimationFrame(function(){ hero.classList.add("anim-go"); });
+  }
   var sig = ensureProSig();
   if (sig) { sig.classList.toggle("hidden", !on); if (on) renderProSig(); }
   /* In Pro mode the branches live in the navy footer below the menu,
@@ -12942,7 +13137,14 @@ function updateWaBtn(){
   if (b) b.classList.toggle("hidden", !(myOrderPlaced && REST && REST.whatsapp));
 }
 var _studioPlaceOrder = placeOrder;
-placeOrder = function(){ _studioPlaceOrder(); updateWaBtn(); };
+placeOrder = function(){
+  var before = myOrderNo;
+  _studioPlaceOrder();
+  updateWaBtn();
+  /* Animation 5 (Order Success Tick): only when an order was actually
+     placed (myOrderNo advanced) — not on empty-cart / details errors. */
+  if (myOrderNo !== before) animShowOrderTick();
+};
 function sendOrderWhatsApp(){
   var o = null;
   for (var i = 0; i < orders.length; i++) if (orders[i].no === myOrderNo) { o = orders[i]; break; }
