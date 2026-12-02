@@ -260,6 +260,13 @@ body.pro header{display:none}
 @media (prefers-reduced-motion: reduce){
   body.pro .menu-item,.pro-sig-card{transition:none;transform:none}
 }
+
+/* 3. Add To Cart Fly — the dot's look only (motion runs via the Web
+   Animations API in studio.js). position:fixed so it survives the
+   cart re-render; pointer-events:none so it never blocks a tap.
+   Disabled under prefers-reduced-motion — the JS helper returns
+   early there, so no dot is ever created. */
+.fly-dot{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#FFD400;border:2px solid #C9A227;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none;z-index:9999}
 </style>
 </head>
 <body>
@@ -12394,12 +12401,16 @@ menuItemHtml = function(m){
   }
   html += '<div class="mi-price">' + fmt(itemPrice(m, hasOpts ? opt : null)) + '</div></div>'
     + '<div class="qty"><button onclick="chQty(' + m.id + ', -1)">-</button><span>' + q + '</span>'
-    + '<button onclick="chQty(' + m.id + ', 1)">+</button></div></div>';
+    + '<button onclick="chQty(' + m.id + ', 1, this)">+</button></div></div>';
   return html;
 };
-chQty = function(id, d){
+chQty = function(id, d, srcEl){
   var m = MENU.find(function(x){ return x.id == id; });
   if (!m) return;
+  /* Animation #3 (Add To Cart Fly): capture the tapped button's rect
+     BEFORE renderMenu() destroys it in the re-render. */
+  var flyRect = null;
+  if (d > 0 && srcEl && srcEl.getBoundingClientRect) flyRect = srcEl.getBoundingClientRect();
   var opt = (m.options && m.options.length) ? (selOpt[id] || 0) : -1;
   var crust = m.crust ? (selCrust[id] || 0) : -1;
   var k = cartKey(id, opt, crust);
@@ -12416,10 +12427,50 @@ chQty = function(id, d){
   cart[k] = Math.max(0, (cart[k] || 0) + d);
   if (cart[k] === 0) delete cart[k];
   renderMenu(); renderBill();
+  if (flyRect) flyToCartFromRect(flyRect);
 };
 
-/* ---- Animation: Hero Entrance only (CSS, triggered in renderProChrome).
-   Animations 2-5 were removed one-by-one at the user's word — only #1 remains. ---- */
+/* ---- Animation #3: Add To Cart Fly ----
+   A small gold dot flies from the tapped Add button / card to the cart
+   bar (#cartBar when shown, else the sticky Order Now button in the
+   pro nav). position:fixed, so it survives the menu/cart re-render.
+   Arc via the Web Animations API; the dot is removed on finish (plus
+   a safety timeout). Disabled under prefers-reduced-motion — the item
+   just adds to the cart instantly. */
+function flyToCartFromRect(r){
+  if (!r) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var sx = r.left + r.width / 2, sy = r.top + r.height / 2;
+  var tr = null;
+  var bar = document.getElementById("cartBar");
+  if (bar && bar.classList.contains("show")) tr = bar.getBoundingClientRect();
+  if (!tr || (tr.width === 0 && tr.height === 0)) {
+    var navBtn = document.querySelector(".pro-nav-order");
+    if (navBtn) tr = navBtn.getBoundingClientRect();
+  }
+  if (!tr) return;
+  var tx = tr.left + tr.width / 2, ty = tr.top + tr.height / 2;
+  var dot = document.createElement("div");
+  dot.className = "fly-dot";
+  dot.style.left = (sx - 7) + "px";
+  dot.style.top = (sy - 7) + "px";
+  document.body.appendChild(dot);
+  var mx = (sx + tx) / 2, my = Math.max(10, Math.min(sy, ty) - 70);
+  var anim = dot.animate([
+    { transform: "translate(0px, 0px) scale(1)", opacity: 1 },
+    { transform: "translate(" + (mx - sx) + "px, " + (my - sy) + "px) scale(1.05)", opacity: 1, offset: 0.5 },
+    { transform: "translate(" + (tx - sx) + "px, " + (ty - sy) + "px) scale(.6)", opacity: .9 }
+  ], { duration: 600, easing: "cubic-bezier(.3,.7,.4,1)" });
+  var done = false;
+  var remove = function(){ if (!done) { done = true; if (dot.parentNode) dot.parentNode.removeChild(dot); } };
+  if (anim) { anim.onfinish = remove; if (anim.finished && anim.finished.then) anim.finished.then(remove, remove); }
+  setTimeout(remove, 900);
+}
+
+/* ---- Animations (Good Fillers): #1 Hero Entrance (CSS, triggered in
+   renderProChrome), #2 Card Hover (CSS), #3 Add To Cart Fly
+   (flyToCartFromRect above, called from chQty / proSigAdd). #4 Scroll
+   Reveal and #5 Order Success Tick are NOT built yet — one by one. ---- */
 cartTotals = function(){
   var items = 0, sub = 0;
   Object.keys(cart).forEach(function(k){
@@ -12808,8 +12859,11 @@ function gfSigItem(name){
 function proSigAdd(name, el){
   var m = gfSigItem(name);
   if (!m) { toast("That pizza is not on the menu right now."); return; }
+  /* Animation #3: capture the card's rect before the add re-renders. */
+  var flyRect = (el && el.getBoundingClientRect) ? el.getBoundingClientRect() : null;
   selOpt[m.id] = 0; selCrust[m.id] = 0;
   chQty(m.id, 1);
+  if (flyRect) flyToCartFromRect(flyRect);
   toast(m.name + " (Small, Thin Crust) added to your order.");
 }
 function ensureProSig(){
