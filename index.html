@@ -129,27 +129,29 @@ input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line2);bord
 .theme-opt .theme-dot{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.2)}
 .theme-opt.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--accGlow)}
 
-/* ---------- Professional light — Good Fillers customer page only ----------
+/* ---------- Premium Light — Good Fillers customer page only ----------
    Gated on body.pro (set in applyRestaurant for the #r=goodfillers
    customer page). Taste Hub and the Studio builder are untouched.
-   White + navy #1B2A7A + yellow #FFD400, used sparingly. No dark
-   background anywhere on this page. */
+   Pearl/ivory #FAF9F6 + white + navy #1B2A7A + yellow #FFD400, used
+   sparingly, with gold #C9A227 hairlines and serif display headings.
+   No dark background anywhere on this page. */
 body.pro main{max-width:1140px}
 body.pro header{border-bottom-color:var(--line);padding:12px 20px}
 body.pro .card{border-color:var(--line)}
 body.pro #view-customer .card{max-width:640px;margin-left:auto;margin-right:auto}
 body.pro #view-customer #menuSec{max-width:none;background:transparent;border:0;padding:0}
-body.pro #menuSec h2{text-align:center;font-size:26px;margin-bottom:4px}
-body.pro #catChips{text-align:center;margin:10px 0 16px}
+body.pro #menuSec h2{text-align:center;font-size:28px;margin-bottom:4px;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px}
+body.pro #menuSec h2::after{content:"";display:block;width:64px;height:2px;background:#C9A227;border-radius:99px;margin:12px auto 0}
+body.pro #catChips{text-align:center;margin:14px 0 22px}
 body.pro #catChips .chip{margin:0 4px 8px;padding:8px 16px}
-body.pro #menuList{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-body.pro #menuList h3{grid-column:1/-1;font-size:19px;margin:10px 0 0}
-body.pro .menu-item{flex-direction:column;gap:0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;box-shadow:0 2px 10px rgba(27,42,122,.07)}
+body.pro #menuList{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+body.pro #menuList h3{grid-column:1/-1;font-size:20px;margin:20px 0 2px;padding-bottom:12px;border-bottom:1px solid #C9A227;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px}
+body.pro .menu-item{flex-direction:column;gap:0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;box-shadow:0 4px 18px rgba(27,42,122,.08)}
 body.pro .menu-item .mi-img{width:100%;height:170px;border-radius:0}
-body.pro .menu-item .mi-body{padding:14px 14px 0}
+body.pro .menu-item .mi-body{padding:16px 16px 0}
 body.pro .menu-item .mi-name{font-size:16px}
 body.pro .menu-item .mi-price{font-size:17px;margin-top:6px}
-body.pro .menu-item .qty{padding:4px 14px 14px;justify-content:flex-end}
+body.pro .menu-item .qty{padding:6px 16px 16px;justify-content:flex-end}
 /* Light pills; navy with white text when selected (filter chips and
    size/crust chips alike). */
 body.pro .chip{border-color:var(--line2);background:#FFFFFF;color:var(--text)}
@@ -158,8 +160,9 @@ body.pro .cartbar{box-shadow:0 6px 20px rgba(27,42,122,.16)}
 @media(max-width:1100px){body.pro #menuList{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){body.pro #menuList{grid-template-columns:1fr}body.pro .menu-item .mi-img{height:190px}}
 /* Pro hero: white card, navy heading, yellow accent underline, navy
-   Order Now button with yellow text, food photo in a clean frame. */
-.pro-hero{display:flex;align-items:center;gap:28px;background:#FFFFFF;border:1px solid var(--line);border-radius:18px;padding:32px 36px;margin-bottom:16px;box-shadow:0 2px 12px rgba(27,42,122,.06)}
+   Order Now button with yellow text, food photo in a clean frame.
+   Premium Light: roomier padding + a thin gold top border. */
+.pro-hero{display:flex;align-items:center;gap:32px;background:#FFFFFF;border:1px solid var(--line);border-top:3px solid #C9A227;border-radius:18px;padding:40px 44px;margin-bottom:20px;box-shadow:0 4px 18px rgba(27,42,122,.08)}
 .pro-hero-text{flex:1}
 .pro-hero h1{font-size:44px;line-height:1.05;color:#1B2A7A}
 .pro-hero-rule{width:72px;height:5px;background:#FFD400;border-radius:99px;margin:14px 0 0}
@@ -172,11 +175,12 @@ body.pro .cartbar{box-shadow:0 6px 20px rgba(27,42,122,.16)}
 body.pro header img{width:170px;height:auto;border-radius:0}
 body.pro #hdrName{display:none}
 .pro-hero-logo{width:300px;max-width:85%;height:auto;display:block}
-@media(max-width:700px){.pro-hero{flex-direction:column;text-align:center;padding:24px 18px}.pro-hero h1{font-size:32px}.pro-hero-rule{margin-left:auto;margin-right:auto}.pro-hero-img img{width:220px;height:220px}.pro-hero-logo{width:240px}}
+@media(max-width:700px){.pro-hero{flex-direction:column;text-align:center;padding:28px 20px}.pro-hero h1{font-size:32px}.pro-hero-rule{margin-left:auto;margin-right:auto}.pro-hero-img img{width:220px;height:220px}.pro-hero-logo{width:240px}}
 @media(max-width:640px){body.pro header img{width:110px}}
 /* Pro footer: branches + contact strip, then a simple footer bar. */
-.pro-footer{margin-top:20px}
-.pro-foot-title{text-align:center;font-size:22px;margin-bottom:12px}
+.pro-footer{margin-top:28px}
+.pro-foot-title{text-align:center;font-size:24px;margin-bottom:16px;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px}
+.pro-foot-title::after{content:"";display:block;width:64px;height:2px;background:#C9A227;border-radius:99px;margin:12px auto 0}
 .pro-branch-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:640px){.pro-branch-grid{grid-template-columns:1fr}}
 .pro-branch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px;box-shadow:0 2px 10px rgba(27,42,122,.06)}
@@ -11909,8 +11913,9 @@ setTimeout(function(){ try{ checkForUpdates(false); }catch(e){} }, 3000);
    accText = accent colour used as TEXT on light backgrounds (prices,
    headings, active nav). For dark themes both track the accent; for the
    light Good Fillers theme they are navy so yellow stays readable.
-   Good Fillers uses a professional light look: white + navy #1B2A7A
-   + yellow #FFD400, used sparingly. */
+   Good Fillers uses a premium light look: pearl/ivory #FAF9F6 + white
+   + navy #1B2A7A + yellow #FFD400, used sparingly, with gold #C9A227
+   hairlines and serif display headings (Premium Light, user's pick). */
 var THEMES = {
   gold:     {name:"Midnight Gold",  bg:"#121212", bg2:"#1A1A1A", card:"#1E1E1E", card2:"#2A2A2A", acc:"#D4AF37", acc2:"#C9A227", accSoft:"#2A2416", accGlow:"rgba(212,175,55,.35)", text:"#E8E8E8", muted:"#AAAAAA", strong:"#FFFFFF", line:"#2E2A22", line2:"#3A3325", onAcc:"#121212", accText:"#D4AF37"},
   emerald:  {name:"Emerald Royale", bg:"#0B1410", bg2:"#0F1F16", card:"#122419", card2:"#1A2E22", acc:"#34D399", acc2:"#1E9E5A", accSoft:"#0F2A1E", accGlow:"rgba(52,211,153,.35)",  text:"#E6F2EA", muted:"#9DB8A6", strong:"#FFFFFF", line:"#223528", line2:"#2E4636", onAcc:"#0B1410", accText:"#34D399"},
@@ -11918,7 +11923,7 @@ var THEMES = {
   sapphire: {name:"Sapphire Night", bg:"#0B1220", bg2:"#0F1830", card:"#131F38", card2:"#1B2A48", acc:"#6BA8E0", acc2:"#2E5F8A", accSoft:"#12233A", accGlow:"rgba(107,168,224,.35)", text:"#E6EEF7", muted:"#9DB2CC", strong:"#FFFFFF", line:"#22314E", line2:"#2C3E5E", onAcc:"#0B1220", accText:"#6BA8E0"},
   copper:   {name:"Copper Ember",   bg:"#14100C", bg2:"#1C1510", card:"#241B12", card2:"#322619", acc:"#E08A4C", acc2:"#A85F2A", accSoft:"#2A1D12", accGlow:"rgba(224,138,76,.35)",  text:"#F2EAE0", muted:"#B8A48E", strong:"#FFFFFF", line:"#33291C", line2:"#403324", onAcc:"#14100C", accText:"#E08A4C"},
   pearl:    {name:"Pearl Minimal",  bg:"#F5F3EF", bg2:"#FFFFFF", card:"#FFFFFF", card2:"#EFEDE8", acc:"#9A7B1E", acc2:"#C9A227", accSoft:"#F3EAD0", accGlow:"rgba(154,123,30,.25)",  text:"#1F1B16", muted:"#6E675C", strong:"#000000", line:"#E0DCD2", line2:"#D5D0C4", onAcc:"#F5F3EF", accText:"#9A7B1E"},
-  goodfillers: {name:"Good Fillers", bg:"#F7F8FA", bg2:"#FFFFFF", card:"#FFFFFF", card2:"#EFF1F4", acc:"#FFD400", acc2:"#D9C200", accSoft:"#FFF8D6", accGlow:"rgba(255,212,0,.25)", text:"#333333", muted:"#666666", strong:"#1B2A7A", line:"#E8EAED", line2:"#D8DCE2", onAcc:"#1B2A7A", accText:"#1B2A7A"}
+  goodfillers: {name:"Good Fillers", bg:"#FAF9F6", bg2:"#FFFFFF", card:"#FFFFFF", card2:"#F2EFE7", acc:"#FFD400", acc2:"#C9A227", accSoft:"#FFF8D6", accGlow:"rgba(255,212,0,.25)", text:"#333333", muted:"#666666", strong:"#1B2A7A", line:"#E7E2D5", line2:"#D8D2C0", onAcc:"#1B2A7A", accText:"#1B2A7A"}
 };
 var THEME_ORDER = ["gold", "emerald", "burgundy", "sapphire", "copper", "pearl", "goodfillers"];
 function themeName(k){ return (THEMES[k] || THEMES.gold).name; }
