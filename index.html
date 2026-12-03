@@ -12957,9 +12957,10 @@ renderBill = function(){
   } else if (b.type === "takeaway") {
     html += '<p class="muted" style="margin-bottom:6px">Order Type: <b>Takeaway</b> &bull; ' + TAKEAWAY_ETA + ' &bull; Pickup at Counter.</p>';
   } else {
-    html += '<p class="muted" style="margin-bottom:6px">Order Type: <b>Dine-In</b> &bull; ' + tableStr() + '</p>';
+    /* Scan-only tables: no bullet + no table number until a scan. */
+    html += '<p class="muted" style="margin-bottom:6px">Order Type: <b>Dine-In</b>' + (dqHasTable() ? ' &bull; ' + tableStr() : '') + '</p>';
   }
-  if (b.demo) html += '<p class="muted" style="margin-bottom:6px">Sample bill — Order #128' + (b.type === "dinein" ? ', ' + tableStr() : '') + ' (from the demo).</p>';
+  if (b.demo) html += '<p class="muted" style="margin-bottom:6px">Sample bill — Order #128' + ((b.type === "dinein" && dqHasTable()) ? ', ' + tableStr() : '') + ' (from the demo).</p>';
   if (b.sections) {
     /* M1: placed order and new cart items as two separate blocks. */
     b.sections.forEach(function(s){
@@ -13027,7 +13028,11 @@ renderOrderType = function(){
         : "Delivery — " + fmt(DELIVERY_FEE) + " fee, free over " + fmt(FREE_DELIVERY_MIN) + ". Arrives in " + DELIVERY_ETA + ".";
     }
     else if (orderType === "takeaway") hint.textContent = "Takeaway — no fee. " + TAKEAWAY_ETA + ", pickup at the counter.";
-    else hint.textContent = "Dine-In — eat at your table. " + tableStr() + ", or scan a table QR code.";
+    /* Scan-only tables: with no scanned table the hint must not claim
+       one — "scan a table QR code" only. */
+    else hint.textContent = dqHasTable()
+      ? "Dine-In — eat at your table. " + tableStr() + ", or scan a table QR code."
+      : "Dine-In — eat at your table. Scan a table QR code to link your table.";
   }
   var form = document.getElementById("orderDetailsForm");
   var summary = document.getElementById("orderDetailsSummary");
@@ -13559,10 +13564,9 @@ function applyRestaurant(r){
   proFilter = "All";
   document.title = r.name + " — DineQR";
   var hn = document.getElementById("hdrName"); if (hn) hn.textContent = r.name;
-  var hs = document.getElementById("hdrSub");
-  if (hs) hs.innerHTML = proOn
-    ? '<span id="hdrTable">' + tableStr() + '</span> &bull; v1.8'
-    : escHtml(r.tagline || "Demo Restaurant") + ' &bull; <span id="hdrTable">' + tableStr() + '</span> &bull; v1.8';
+  /* Scan-only tables: the header subtitle carries the table only when
+     a table was actually scanned (dqRenderHdrSub). */
+  dqRenderHdrSub();
   var orn = document.getElementById("ownerRestName"); if (orn) orn.textContent = r.name;
   var otn = document.getElementById("ownerThemeName"); if (otn) otn.textContent = themeName(r.theme);
   var rrn = document.getElementById("reviewRestName"); if (rrn) rrn.textContent = r.name;
@@ -13581,7 +13585,7 @@ function applyRestaurant(r){
   var wa = document.getElementById("waNewOrder");
   if (wa) {
     if (!r || r.id === "taste-hub") {
-      wa.innerHTML = "<b>New Order:</b> Order #128, " + tableStr() + " — 2x Smash Burger, 1x Margherita, 1x Mint Cooler. Total " + fmt(3633) + ".";
+      wa.innerHTML = "<b>New Order:</b> Order #128, " + (dqHasTable() ? tableStr() : "Dine-In") + " — 2x Smash Burger, 1x Margherita, 1x Mint Cooler. Total " + fmt(3633) + ".";
     } else {
       var di = (r.menu || []).filter(function(m){ return m.avail !== false; }).slice(0, 3);
       var qtys = [2, 1, 1];
@@ -13591,7 +13595,7 @@ function applyRestaurant(r){
       });
       var dsub = di.reduce(function(s, m, i){ return s + ((m.options && m.options.length) ? m.options[0].price : m.price) * qtys[i]; }, 0);
       var dtax = r.taxIncluded ? 0 : Math.round(dsub * 0.05);
-      wa.innerHTML = "<b>New Order:</b> Order #128, " + tableStr() + " — " + parts.join(", ") + ". Total " + fmt(dsub + dtax) + ".";
+      wa.innerHTML = "<b>New Order:</b> Order #128, " + (dqHasTable() ? tableStr() : "Dine-In") + " — " + parts.join(", ") + ". Total " + fmt(dsub + dtax) + ".";
     }
   }
   renderBranches();
@@ -13599,6 +13603,9 @@ function applyRestaurant(r){
   rvObserveStatic();
   renderOrderType(); renderCats(); renderMenu(); renderBill(); renderStars(); renderKitchen(); renderOwner();
   renderTestimonials();
+  /* Scan-only tables: sync the Table card / header / hint to the
+     current (possibly empty) table after every restaurant render. */
+  dqSyncTableUI();
 }
 
 /* ---- WhatsApp order (no backend — the order goes to the restaurant) ---- */
@@ -13616,6 +13623,13 @@ function updateWaBtn(){
 var _studioPlaceOrder = placeOrder;
 placeOrder = function(){
   _studioPlaceOrder();
+  /* Scan-only tables: a Dine-In order placed with no scanned table
+     must not carry a blank table — record plain Dine-In (kitchen). */
+  if (orderType === "dinein" && !dqHasTable()) {
+    var _po = null;
+    for (var i = 0; i < orders.length; i++) if (orders[i].no === myOrderNo) { _po = orders[i]; break; }
+    if (_po && _po.table === "") { _po.table = "Dine-In"; renderKitchen(); }
+  }
   updateWaBtn();
   /* Animation #4: the order tracker fades in as it scrolls into view. */
   rvMark("sec-track", document.getElementById("orderTrack"));
@@ -13649,7 +13663,7 @@ function sendOrderWhatsApp(){
   var type = o.type || "dinein";
   if (type === "delivery") lines.push("Delivery To: " + (o.name || "") + ", " + (o.address || ""));
   else if (type === "takeaway") lines.push("Takeaway — Pickup At Counter" + (o.name ? " (" + o.name + ")" : ""));
-  else lines.push("Dine-In — " + (o.table || tableStr()));
+  else lines.push(dqHasTable() ? "Dine-In — " + tableStr() : "Dine-In");
   if (o.name) lines.push("Name: " + o.name);
   if (o.mobile) lines.push("Mobile: " + o.mobile);
   var url = "https://wa.me/" + wa + "?text=" + encodeURIComponent(lines.join("\n"));
@@ -14046,6 +14060,92 @@ function studioNew(){
   scrollToId("stFormCard");
 }
 
+/* ---- Scan-only tables ----
+   The table belongs to a real table-QR scan ONLY. The base page used to
+   default to Table 05 (var currentTable = 5 + "Table 05" hardcoded in
+   the markup), so the plain Good Fillers link showed "Table 05 /
+   Seated" with nobody seated. Rule: no table until a scan sets one —
+   from &t=NN in the loaded URL, a hashchange to a table URL (a new
+   scan), or the in-app QR scanner (demoScan). An anchor-only reload
+   restores the restaurant but never the table (dqRememberRoute strips
+   &t=NN before remembering). */
+currentTable = 0;
+function dqHasTable(){ return typeof currentTable === "number" && currentTable >= 1 && currentTable <= 9; }
+function dqClearTable(){ currentTable = 0; dqSyncTableUI(); }
+function dqTableCardEl(){ var t = document.getElementById("custTableTitle"); return (t && t.closest) ? t.closest(".card") : null; }
+function dqRenderHdrSub(){
+  var hs = document.getElementById("hdrSub");
+  if (!hs || !REST) return;
+  var proOn = MODE === "customer" && REST && REST.id === "goodfillers";
+  var tbl = dqHasTable() ? '<span id="hdrTable">' + tableStr() + '</span> &bull; ' : "";
+  hs.innerHTML = proOn
+    ? tbl + "v1.8"
+    : escHtml(REST.tagline || "Demo Restaurant") + " &bull; " + tbl + "v1.8";
+}
+function dqSyncTableUI(){
+  var card = dqTableCardEl();
+  if (card) card.style.display = dqHasTable() ? "" : "none";
+  var t = document.getElementById("custTableTitle");
+  if (t) t.textContent = dqHasTable() ? tableStr() : "";
+  var w = document.getElementById("waiterMsgText");
+  if (w && !dqHasTable()) w.textContent = "Waiter is on the way to your table. Thank you for your patience.";
+  var tl = document.getElementById("trackTypeLine");
+  if (tl && !dqHasTable()) tl.innerHTML = "Order placed. Your food goes straight from the kitchen to your table.";
+  dqRenderHdrSub();
+  renderOrderType();
+}
+/* Base overrides: tableStr() is empty with no table; every base call
+   site that prints it gets a no-table branch below. NOTE: renderBill
+   and renderOrderType already have assignment-style overrides earlier
+   in this file (audit fixes) — assignments beat declarations, so the
+   table guards live INSIDE those overrides, not as redeclarations. */
+function tableStr(){ return dqHasTable() ? "Table " + pad2(currentTable) : ""; }
+function setTable(n){
+  currentTable = n;
+  var h = document.getElementById("hdrTable"); if (h) h.textContent = tableStr();
+  var t = document.getElementById("custTableTitle"); if (t) t.textContent = tableStr();
+  var w = document.getElementById("waiterMsgText"); if (w) w.textContent = "Waiter is on the way to " + tableStr() + ". Thank you for your patience.";
+  var ots = document.getElementsByClassName("ordTable");
+  for (var i = 0; i < ots.length; i++) ots[i].textContent = tableStr();
+  renderBill();
+  dqSyncTableUI();
+}
+function requestBill(){
+  var b = billLines();
+  var dest = b.type === "delivery" ? "Delivery" : b.type === "takeaway" ? "Takeaway" : (dqHasTable() ? tableStr() : "Dine-In");
+  document.getElementById("payMsgText").textContent = "Bill requested for " + dest + " — Total " + fmt(b.total) + ". Choose a payment method below (demo, no real payment).";
+  document.getElementById("payMsg").classList.remove("hidden");
+  toast("Bill requested for " + dest + ".");
+}
+function requestWaiter(){
+  document.getElementById("waiterMsg").classList.remove("hidden");
+  toast(dqHasTable() ? "Waiter requested for " + tableStr() + "." : "Waiter requested.");
+}
+function renderTrackInfo(){
+  var o = orders.find(function(x){ return x.no === myOrderNo; });
+  var type = o ? (o.type || "dinein") : orderType;
+  var label = document.getElementById("prepLabel");
+  var prep = document.getElementById("prepTime");
+  var line = document.getElementById("trackTypeLine");
+  if (type === "delivery") {
+    if (label) label.textContent = "Estimated delivery time";
+    if (prep) prep.textContent = DELIVERY_ETA;
+    if (line) line.textContent = "Delivery to " + (o && o.name ? o.name + ", " : "") + (o && o.address ? o.address : "") + " — estimated " + DELIVERY_ETA + ". No real rider — demo only.";
+  } else if (type === "takeaway") {
+    if (label) label.textContent = "Pickup time";
+    if (prep) prep.textContent = TAKEAWAY_ETA;
+    if (line) line.textContent = "Takeaway order" + (o && o.name ? " for " + o.name : "") + " — " + TAKEAWAY_ETA + ", pickup at the counter.";
+  } else {
+    if (label) label.textContent = "Estimated preparation time";
+    if (prep) prep.textContent = "12 min";
+    if (line) {
+      line.innerHTML = dqHasTable()
+        ? 'Order placed for <span class="ordTable">' + tableStr() + '</span>. Your food goes straight from the kitchen to your table.'
+        : "Order placed — Dine-In. Your food goes straight from the kitchen to your table.";
+    }
+  }
+}
+
 /* ---- Phase D m4: hashchange routing ----
    Route hashes (#r=..., #m=...) switch restaurants; in-page anchors
    (#menuSec / #proHero / #proFooter) are scroll targets only and must
@@ -14059,7 +14159,14 @@ function studioNew(){
 var LAST_ROUTE_KEY = "dineqr.lastRoute.v1";
 function dqIsRouteHash(h){ return h.indexOf("#r=") === 0 || h.indexOf("#m=") === 0; }
 function dqRememberRoute(h){
-  try { if (dqIsRouteHash(h)) localStorage.setItem(LAST_ROUTE_KEY, h); } catch (e) {}
+  try {
+    if (dqIsRouteHash(h)) {
+      /* Scan-only tables: the remembered route restores the restaurant
+         after an anchor-only reload — it must never resurrect a table.
+         Strip &t=NN here; a real re-scan puts it back in the URL. */
+      localStorage.setItem(LAST_ROUTE_KEY, h.replace(/&t=\d+/, ""));
+    }
+  } catch (e) {}
 }
 function dqLastRoute(){
   try { return localStorage.getItem(LAST_ROUTE_KEY) || ""; } catch (e) { return ""; }
@@ -14077,7 +14184,9 @@ function dqApplyRouteHash(h){
   if (p.mode !== "customer") return false;
   MODE = "customer";
   applyRestaurant(p.restaurant);
-  if (p.table) setTable(p.table);
+  /* Scan-only tables: a route hash without &t=NN clears any table —
+     navigating away from a table URL is not a scan. */
+  if (p.table) setTable(p.table); else dqClearTable();
   /* Scan Landing B: a fresh navigation to a table URL is a new scan. */
   if (p.table) showTableWelcome(p.table);
   var _navS = document.getElementById("nav-studio");
