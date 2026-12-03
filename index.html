@@ -724,6 +724,16 @@ body.pro :focus-visible{outline-color:#1B2A7A}
       <div><label class="flab">Free Delivery Over</label>
       <input type="number" id="stFreeMin" min="0" max="100000" step="1" placeholder="e.g. 2000"></div>
     </div>
+    <h3>Tax</h3>
+    <label class="flab">Tax — Included In Prices Or Added On Top?</label>
+    <select id="stTaxMode" onchange="studioTaxModeChange()"><option value="included">Included In Prices</option><option value="added">Added On Top</option></select>
+    <div class="grid2">
+      <div><label class="flab">Cash Tax %</label>
+      <input type="number" id="stTaxCash" min="0" max="100" step="0.5" placeholder="e.g. 16"></div>
+      <div><label class="flab">Online / Card Tax %</label>
+      <input type="number" id="stTaxOnline" min="0" max="100" step="0.5" placeholder="e.g. 5"></div>
+    </div>
+    <p class="muted">Cash and card tax can differ — e.g. Punjab restaurants charge more on cash than on card. The bill uses the rate for the payment method the customer picks, and you can change these rates anytime.</p>
     <label class="flab">WiFi Password (Shown To Customers)</label>
     <input type="text" id="stWifi" maxlength="30" placeholder="e.g. taste2025">
 
@@ -12212,9 +12222,11 @@ function b64urlDecode(s){
    [name, address, phone, whatsapp, hours, currency, theme,
     deliveryFee, freeDeliveryMin, wifi,
     [[itemName, category, price, desc, photoIdx, avail1or0,
-      options[[label, price], ...] or 0, crust1or0, badge], ...]]
+      options[[label, price], ...] or 0, crust1or0, badge], ...],
+    taxIncluded1or0, taxCash%, taxOnline%]
    Items with fewer than 9 fields (old links) decode with options=null,
-   crust=false, badge="". */
+   crust=false, badge="". Links without the tax fields (old links)
+   decode as Added On Top at 5% — the old behaviour. */
 function encodeRestaurant(r){
   var a = [r.name || "", r.address || "", r.phone || "", r.whatsapp || "", r.hours || "",
     r.currency || "Rs", r.theme || "gold", r.deliveryFee || 0, r.freeDeliveryMin || 0, r.wifi || "",
@@ -12222,7 +12234,10 @@ function encodeRestaurant(r){
       return [m.name, m.cat, m.price, m.desc || "", (typeof m.photo === "number" ? m.photo : 0), m.avail === false ? 0 : 1,
         (m.options && m.options.length) ? m.options.map(function(o){ return [o.label, o.price]; }) : 0,
         m.crust ? 1 : 0, m.badge || ""];
-    })];
+    }),
+    r.taxIncluded ? 1 : 0,
+    (typeof r.taxCash === "number" ? r.taxCash : 5),
+    (typeof r.taxOnline === "number" ? r.taxOnline : 5)];
   return b64urlEncode(JSON.stringify(a));
 }
 function decodeRestaurant(s){
@@ -12244,7 +12259,10 @@ function decodeRestaurant(s){
   }).filter(function(x){ return x; });
   return {id: "hash", name: a[0], address: a[1] || "", phone: a[2] || "", whatsapp: a[3] || "",
     hours: a[4] || "", currency: a[5] || "Rs", theme: a[6] || "gold",
-    deliveryFee: (+a[7]) || 0, freeDeliveryMin: (+a[8]) || 0, wifi: a[9] || "", menu: menu};
+    deliveryFee: (+a[7]) || 0, freeDeliveryMin: (+a[8]) || 0, wifi: a[9] || "", menu: menu,
+    taxIncluded: a[11] === 1,
+    taxCash: (typeof a[12] === "number" ? a[12] : 5),
+    taxOnline: (typeof a[13] === "number" ? a[13] : 5)};
 }
 /* Built-in restaurants get a tiny short link (#r=id) so the QR code stays
    small and scannable. Custom (edited or user-made) restaurants use the
@@ -12330,7 +12348,7 @@ function tasteHubRestaurant(){
     tagline: "Demo Restaurant", address: "Shahabpura Road, Sialkot",
     phone: "+92 52 3554444", whatsapp: "923001234567", hours: "12:00 PM – 3:00 AM",
     currency: "Rs", theme: "gold", deliveryFee: 150, freeDeliveryMin: 2000, wifi: "taste2025",
-    taxIncluded: false, real: false, branches: null, menu: menu};
+    taxIncluded: false, taxCash: 5, taxOnline: 5, real: false, branches: null, menu: menu};
 }
 
 /* ---- Good Fillers, Sialkot — REAL menu, newer photo (Dec 2026).
@@ -12445,7 +12463,7 @@ function goodFillersRestaurant(){
     tagline: "Filled With Goodness", address: "Shahabpura Road, Near Meezan Bank, Sialkot",
     phone: "052 355 2222 / 052 355 4444", whatsapp: "923363554444", hours: "12:00 PM – 3:00 AM",
     currency: "Rs", theme: "goodfillers", deliveryFee: 0, freeDeliveryMin: 0, wifi: "",
-    taxIncluded: true, real: true,
+    taxIncluded: true, taxCash: 16, taxOnline: 5, real: true,
     branches: [
       {name: "Shahabpura Branch", address: "Shahabpura Road, Near Meezan Bank, Sialkot",
        phone: "052 355 2222 / 052 355 4444", whatsapp: "923363554444"},
@@ -12880,12 +12898,14 @@ placedOrderBill = function(){
   var o = orders.find(function(x){ return x.no === myOrderNo; });
   if (!o) return null;
   var taxIncluded = !!(REST && REST.taxIncluded);
-  var tax = taxIncluded ? 0 : Math.round(o.total * 0.05);
+  var tx = taxFor(o.total);
+  var tax = taxIncluded ? 0 : tx.tax;
   var fee = o.fee || 0;
   var otype = o.type || "dinein";
   return {ref: "O" + o.no + "-" + otype, title: "Placed Order #" + o.no,
     lines: [{label: "Order #" + o.no + " — " + o.items, amt: o.total}],
-    sub: o.total, tax: tax, fee: fee, type: otype, total: o.total + tax + fee, taxIncluded: taxIncluded};
+    sub: o.total, tax: tax, fee: fee, type: otype, total: o.total + tax + fee, taxIncluded: taxIncluded,
+    taxRate: tx.rate, taxKind: tx.kind};
 };
 cartBill = function(){
   var t = cartTotals();
@@ -12897,23 +12917,25 @@ cartBill = function(){
     if (!m) return null;
     return {label: cart[k] + "x " + itemLabel(m, pk.opt, pk.crust), amt: itemPrice(m, pk.opt) * cart[k]};
   }).filter(function(x){ return x; });
-  var tax = taxIncluded ? 0 : Math.round(t.sub * 0.05);
+  var txc = taxFor(t.sub);
+  var tax = taxIncluded ? 0 : txc.tax;
   var fee = deliveryFeeFor(t.sub);
   return {ref: "C" + t.sub + "-" + orderType, title: "Current Cart",
-    lines: lines, sub: t.sub, tax: tax, fee: fee, type: orderType, total: t.sub + tax + fee, taxIncluded: taxIncluded};
+    lines: lines, sub: t.sub, tax: tax, fee: fee, type: orderType, total: t.sub + tax + fee, taxIncluded: taxIncluded,
+    taxRate: txc.rate, taxKind: txc.kind};
 };
 sampleBill = function(){
   var taxIncluded = !!(REST && REST.taxIncluded);
-  var taxOf = function(sub){ return taxIncluded ? 0 : Math.round(sub * 0.05); };
   /* Sample bill (Order #128, Table 05). Taste Hub keeps the reel's
      Rs 3,633 bill; other restaurants sample their own first 3 items. */
   var dfee = deliveryFeeFor(3460);
   if (!REST || REST.id === "taste-hub") {
+    var tx0 = taxFor(3460);
     return {ref: "D-" + orderType, lines: [
       {label: "2x Smash Burger", amt: 1780},
       {label: "1x Margherita", amt: 1290},
       {label: "1x Mint Cooler", amt: 390}
-    ], sub: 3460, tax: 173, fee: dfee, type: orderType, total: 3460 + 173 + dfee, demo: true, taxIncluded: false};
+    ], sub: 3460, tax: taxIncluded ? 0 : tx0.tax, fee: dfee, type: orderType, total: 3460 + (taxIncluded ? 0 : tx0.tax) + dfee, demo: true, taxIncluded: taxIncluded, taxRate: tx0.rate, taxKind: tx0.kind};
   }
   var demoItems = (REST.menu || []).filter(function(m){ return m.avail !== false; }).slice(0, 3);
   var qtys = [2, 1, 1];
@@ -12924,9 +12946,10 @@ sampleBill = function(){
   });
   var dsub = dlines.reduce(function(s, l){ return s + l.amt; }, 0);
   var dfee2 = deliveryFeeFor(dsub);
-  var dtax = taxOf(dsub);
+  var tx2 = taxFor(dsub);
+  var dtax = taxIncluded ? 0 : tx2.tax;
   return {ref: "D-" + orderType, lines: dlines, sub: dsub, tax: dtax, fee: dfee2, type: orderType,
-    total: dsub + dtax + dfee2, demo: true, taxIncluded: taxIncluded};
+    total: dsub + dtax + dfee2, demo: true, taxIncluded: taxIncluded, taxRate: tx2.rate, taxKind: tx2.kind};
 };
 billLines = function(){
   var p = placedOrderBill();
@@ -12937,18 +12960,35 @@ billLines = function(){
        renderBill to draw under their own headings. */
     var sub = p.sub + c.sub;
     var taxIncluded = p.taxIncluded;
-    var tax = taxIncluded ? 0 : Math.round(sub * 0.05);
+    var txm = taxFor(sub);
+    var tax = taxIncluded ? 0 : txm.tax;
     var fee = deliveryFeeFor(sub);
     return {ref: p.ref + "+" + c.ref, lines: p.lines.concat(c.lines),
       sub: sub, tax: tax, fee: fee, type: p.type, total: sub + tax + fee,
-      taxIncluded: taxIncluded, sections: [p, c]};
+      taxIncluded: taxIncluded, taxRate: txm.rate, taxKind: txm.kind, sections: [p, c]};
   }
   if (c) return c;
   if (p) return p;
-  return sampleBill();
+  /* No placed order and an empty cart: Taste Hub (demo) keeps its
+     sample bill; a real restaurant shows an empty bill — a customer
+     who ordered nothing must never see a Rs 5,160 "Your Bill". */
+  if (!REST || REST.id === "taste-hub") return sampleBill();
+  return {ref: "E-" + orderType, lines: [], sub: 0, tax: 0, fee: 0, type: orderType,
+    total: 0, taxIncluded: !!(REST && REST.taxIncluded), taxRate: 0, taxKind: paySel, empty: true};
 };
 renderBill = function(){
   var b = billLines();
+  /* Empty bill (real restaurant, nothing ordered yet): heading only,
+     no lines, no totals, no payment buttons, no Request Bill. */
+  var reqBtn = document.querySelector("#billSec > button");
+  if (b.empty) {
+    var payRow0 = document.getElementById("payRow");
+    if (payRow0) { payRow0.innerHTML = ""; payRow0.style.display = "none"; }
+    if (reqBtn) reqBtn.style.display = "none";
+    document.getElementById("billBody").innerHTML = '<p class="muted">Add items from the menu to see your bill.</p>';
+    return;
+  }
+  if (reqBtn) reqBtn.style.display = "";
   renderPayRow();
   var html = "";
   if (b.type === "delivery") {
@@ -12976,7 +13016,7 @@ renderBill = function(){
   }
   html += '<div class="kv"><span>Subtotal</span><b>' + fmt(b.sub) + '</b></div>';
   if (b.taxIncluded) html += '<div class="kv"><span>Tax</span><b>Included In Prices</b></div>';
-  else html += '<div class="kv"><span>Tax (5%)</span><b>' + fmt(b.tax) + '</b></div>';
+  else html += '<div class="kv"><span>Tax (' + (b.taxRate != null ? b.taxRate : 5) + '% — ' + (b.taxKind === "online" ? "Online" : "Cash") + ')</span><b>' + fmt(b.tax) + '</b></div>';
   if (b.type === "delivery") {
     if (b.fee > 0) html += '<div class="kv"><span>Delivery Fee</span><b>' + fmt(b.fee) + '</b></div>';
     else html += '<div class="kv"><span>Delivery Fee</span><b>Free Delivery</b></div>';
@@ -12991,8 +13031,89 @@ renderBill = function(){
   document.getElementById("billBody").innerHTML = html;
 };
 billTotalForOrder = function(o){
-  var tax = (REST && REST.taxIncluded) ? 0 : Math.round(o.total * 0.05);
+  var tax = (REST && REST.taxIncluded) ? 0 : taxFor(o.total).tax;
   return o.total + tax + (o.fee || 0);
+};
+
+/* ---- Tax system (per payment method) ----
+   Restaurant tax in Pakistan differs by how the customer pays (e.g.
+   Punjab: ~16% on cash, ~5% on card/digital) and rates change over
+   time, so one fixed 5% is wrong. Each restaurant stores taxIncluded
+   (prices already include tax — Good Fillers), taxCash % and
+   taxOnline %. The bill taxes on the SELECTED payment method (paySel,
+   default cash) and re-computes live when it changes. Legacy
+   restaurants without rates keep the old 5% flat. */
+var paySel = "cash"; /* payment method the bill taxes on: "cash" | "online" */
+function taxRateForRest(r, kind){
+  if (r && r.taxIncluded) return 0;
+  var v = r ? r[kind === "online" ? "taxOnline" : "taxCash"] : undefined;
+  if (typeof v !== "number" || isNaN(v) || v < 0 || v > 100) return 5;
+  return v;
+}
+function taxRateFor(kind){ return taxRateForRest(REST, kind); }
+function taxFor(sub){
+  var rate = taxRateFor(paySel);
+  return {rate: rate, tax: Math.round(sub * rate / 100),
+    kind: paySel, label: rate + "% — " + (paySel === "online" ? "Online" : "Cash")};
+}
+function taxNum(v, fb){
+  var n = parseFloat(v);
+  if (isNaN(n) || n < 0 || n > 100) return fb;
+  return n;
+}
+/* The base renderPayRow (studio.html) draws the same buttons but with
+   no selection state. This override (assignment beats the base
+   declaration) highlights the method the bill is currently taxing on
+   and hides the row entirely for an empty bill. */
+renderPayRow = function(){
+  var row = document.getElementById("payRow");
+  if (!row) return;
+  var b = billLines();
+  if (b.empty) { row.innerHTML = ""; row.style.display = "none"; return; }
+  row.style.display = "";
+  var cls = function(kind){ return "btn " + (paySel === kind ? "btn-gold" : "btn-light"); };
+  var btns;
+  if (b.type === "delivery") {
+    btns = '<h3>Choose Payment</h3><div class="grid2">'
+      + '<button class="' + cls("online") + '" onclick="openPayPicker()">Online</button>'
+      + '<button class="' + cls("cash") + '" onclick="pay(\'Cash on Delivery\')">Cash on Delivery</button></div>';
+  } else if (b.type === "takeaway") {
+    btns = '<h3>Choose Payment</h3><div class="grid3">'
+      + '<button class="' + cls("online") + '" onclick="openPayPicker()">Online</button>'
+      + '<button class="' + cls("cash") + '" onclick="pay(\'Cash on Pickup\')">Cash on Pickup</button>'
+      + '<button class="' + cls("cash") + '" onclick="pay(\'Pay at Counter\')">Pay at Counter</button></div>';
+  } else {
+    btns = '<h3>Choose Payment</h3><div class="grid3">'
+      + '<button class="' + cls("online") + '" onclick="openPayPicker()">Online</button>'
+      + '<button class="' + cls("cash") + '" onclick="pay(\'Cash at Table\')">Cash at Table</button>'
+      + '<button class="' + cls("cash") + '" onclick="pay(\'Pay at Counter\')">Pay at Counter</button></div>';
+  }
+  row.innerHTML = btns;
+};
+/* Tapping a payment method selects it for tax first (the bill
+   re-computes with that method's rate), then runs the usual demo
+   payment action — cash shows the demo message, Online opens the
+   picker. */
+pay = function(method){
+  if (method === "Online") { openPayPicker(); return; }
+  paySel = "cash";
+  renderBill();
+  var b = billLines();
+  document.getElementById("payMsgText").textContent = "Demo Payment — " + method + ": " + fmt(b.total) + ". No real payment was taken. Thank you for dining at " + REST.name + "!";
+  document.getElementById("payMsg").classList.remove("hidden");
+  toast("Demo payment confirmed (" + method + ").");
+};
+openPayPicker = function(){
+  paySel = "online";
+  renderBill();
+  if (currentBillPayment()) { toast("This bill is already paid (demo)."); return; }
+  var b = billLines();
+  var amt = document.getElementById("payAmount");
+  if (amt) amt.textContent = fmt(b.total);
+  payErr("jcErr", ""); payErr("epErr", ""); payErr("cardErr", "");
+  showPayScreen("payScreenMethods");
+  var ov = document.getElementById("payOverlay");
+  if (ov) ov.classList.remove("hidden");
 };
 deleteEditorItem = function(){
   if (!delArmed) {
@@ -13545,6 +13666,7 @@ function applyRestaurant(r){
   MENU = menuWithImg(r.menu);
   DELIVERY_FEE = r.deliveryFee || 0;
   FREE_DELIVERY_MIN = r.freeDeliveryMin || 0;
+  paySel = "cash"; /* fresh customer view starts on the cash tax rate */
   cat = "All"; cart = {};
   selOpt = {}; selCrust = {};
   applyTheme(r.theme || "gold");
@@ -13594,7 +13716,7 @@ function applyRestaurant(r){
         return qtys[i] + "x " + m.name + (p ? " (" + p.label + ")" : "");
       });
       var dsub = di.reduce(function(s, m, i){ return s + ((m.options && m.options.length) ? m.options[0].price : m.price) * qtys[i]; }, 0);
-      var dtax = r.taxIncluded ? 0 : Math.round(dsub * 0.05);
+      var dtax = r.taxIncluded ? 0 : Math.round(dsub * taxRateForRest(r, "cash") / 100);
       wa.innerHTML = "<b>New Order:</b> Order #128, " + (dqHasTable() ? tableStr() : "Dine-In") + " — " + parts.join(", ") + ". Total " + fmt(dsub + dtax) + ".";
     }
   }
@@ -13656,7 +13778,7 @@ function sendOrderWhatsApp(){
   lines.push("");
   lines.push("Subtotal: " + fmt(b.sub));
   if (b.taxIncluded) lines.push("Tax: Included In Prices");
-  else lines.push("Tax (5%): " + fmt(b.tax));
+  else lines.push("Tax (" + (b.taxRate != null ? b.taxRate : 5) + "% — " + (b.taxKind === "online" ? "Online" : "Cash") + "): " + fmt(b.tax));
   if (b.fee) lines.push("Delivery Fee: " + fmt(b.fee));
   lines.push("Total: " + fmt(b.total));
   lines.push("");
@@ -13765,7 +13887,8 @@ function renderStudioList(){
 }
 function studioBlank(){
   return {id: "r" + Date.now().toString(36), name: "", address: "", phone: "", whatsapp: "",
-    hours: "", currency: "Rs", theme: "gold", deliveryFee: 150, freeDeliveryMin: 2000, wifi: "", menu: []};
+    hours: "", currency: "Rs", theme: "gold", deliveryFee: 150, freeDeliveryMin: 2000, wifi: "", menu: [],
+    taxIncluded: false, taxCash: 16, taxOnline: 5};
 }
 function studioFillForm(){
   var r = studioDraft;
@@ -13774,6 +13897,10 @@ function studioFillForm(){
   studioSetVal("stHours", r.hours); studioSetVal("stCurrency", r.currency || "Rs");
   studioSetVal("stFee", r.deliveryFee); studioSetVal("stFreeMin", r.freeDeliveryMin);
   studioSetVal("stWifi", r.wifi);
+  studioSetVal("stTaxMode", r.taxIncluded ? "included" : "added");
+  studioSetVal("stTaxCash", (typeof r.taxCash === "number" ? r.taxCash : 5));
+  studioSetVal("stTaxOnline", (typeof r.taxOnline === "number" ? r.taxOnline : 5));
+  studioTaxModeChange();
   studioThemeSel = r.theme || "gold";
   studioEditItemId = null; studioPhotoSel = 0;
   var t = studioEl("stFormTitle");
@@ -13934,8 +14061,18 @@ function studioReadForm(){
   r.deliveryFee = parseInt(studioVal("stFee"), 10) || 0;
   r.freeDeliveryMin = parseInt(studioVal("stFreeMin"), 10) || 0;
   r.wifi = studioVal("stWifi").trim();
+  r.taxIncluded = studioVal("stTaxMode") === "included";
+  r.taxCash = taxNum(studioVal("stTaxCash"), (typeof r.taxCash === "number" ? r.taxCash : 5));
+  r.taxOnline = taxNum(studioVal("stTaxOnline"), (typeof r.taxOnline === "number" ? r.taxOnline : 5));
   r.theme = studioThemeSel || "gold";
   return r;
+}
+/* Included prices make the % fields irrelevant — grey them out. */
+function studioTaxModeChange(){
+  var inc = studioVal("stTaxMode") === "included";
+  ["stTaxCash", "stTaxOnline"].forEach(function(id){
+    var el = studioEl(id); if (el) el.disabled = inc;
+  });
 }
 /* A built-in keeps its tiny #r= short link only while it is still the
    pristine menu. Any real edit flips it to a full #m= link so the link
@@ -13948,7 +14085,7 @@ function pristineBuiltin(id){
 function draftDiffers(draft){
   var p = draft.builtin ? pristineBuiltin(draft.id) : null;
   if (!p) return false;
-  var keys = ["name", "address", "phone", "whatsapp", "hours", "currency", "theme", "deliveryFee", "freeDeliveryMin", "wifi"];
+  var keys = ["name", "address", "phone", "whatsapp", "hours", "currency", "theme", "deliveryFee", "freeDeliveryMin", "wifi", "taxIncluded", "taxCash", "taxOnline"];
   for (var i = 0; i < keys.length; i++) {
     if (String(draft[keys[i]] == null ? "" : draft[keys[i]]) !== String(p[keys[i]] == null ? "" : p[keys[i]])) return true;
   }
@@ -14112,6 +14249,7 @@ function setTable(n){
 }
 function requestBill(){
   var b = billLines();
+  if (b.empty) { toast("Your cart is empty. Add an item first."); return; }
   var dest = b.type === "delivery" ? "Delivery" : b.type === "takeaway" ? "Takeaway" : (dqHasTable() ? tableStr() : "Dine-In");
   document.getElementById("payMsgText").textContent = "Bill requested for " + dest + " — Total " + fmt(b.total) + ". Choose a payment method below (demo, no real payment).";
   document.getElementById("payMsg").classList.remove("hidden");
