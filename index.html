@@ -143,20 +143,20 @@ input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line2);bord
    sparingly, with gold #C9A227 hairlines and serif display headings.
    No dark background anywhere on this page. */
 body.pro main{max-width:1140px}
-/* Full-width pro sections: the nav, hero, signature menu and footer
+/* Full-width pro sections: the nav, hero and footer
    break out of the centered container and span the viewport edge to
    edge (the reference mockup is full-width). overflow-x hidden clips
    the scrollbar-width excess of 100vw; it propagates to the viewport
    in Chrome, so the sticky nav keeps working. */
 body.pro{overflow-x:hidden}
-body.pro .pro-nav,body.pro .pro-hero,body.pro .pro-sig,body.pro .pro-footer{width:100vw;margin-left:calc(50% - 50vw)}
+body.pro .pro-nav,body.pro .pro-hero,body.pro .pro-footer{width:100vw;margin-left:calc(50% - 50vw)}
 body.pro header{border-bottom-color:var(--line);padding:12px 20px}
 body.pro .card{border-color:var(--line)}
 body.pro #view-customer .card{max-width:640px;margin-left:auto;margin-right:auto}
 body.pro #view-customer #menuSec{max-width:none;background:transparent;border:0;padding:0}
 body.pro #menuSec h2{text-align:center;font-size:28px;margin-bottom:4px;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px}
 body.pro #menuSec h2::after{content:"";display:block;width:64px;height:2px;background:#C9A227;border-radius:99px;margin:12px auto 0}
-body.pro #menuSec,body.pro #proHero,body.pro #proFooter,body.pro .pro-sig,body.pro #orderTrack,body.pro #billSec{scroll-margin-top:96px}
+body.pro #menuSec,body.pro #proHero,body.pro #proFooter,body.pro #orderTrack,body.pro #billSec{scroll-margin-top:96px}
 body.pro #catChips{text-align:center;margin:14px 0 22px}
 body.pro #catChips .chip{margin:0 4px 8px;padding:8px 16px}
 body.pro #menuList{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -210,22 +210,6 @@ body.pro .cartbar{box-shadow:0 6px 20px rgba(27,42,122,.16)}
 body.pro header{display:none}
 .pro-hero-logo{width:360px;max-width:85%;height:auto;display:block;margin:0 auto}
 @media(max-width:700px){.pro-hero{text-align:center;padding:36px 20px}.pro-hero h1{font-size:32px}.pro-hero-rule{margin-left:auto;margin-right:auto}.pro-hero-btns{justify-content:center}.pro-trust{justify-content:center}.pro-hero-logo{width:240px}}
-/* Our Signature Menu: 6 real pizzas, 3-column card grid, yellow price tags. */
-.pro-sig{margin:0;padding:48px max(20px,calc((100vw - 1140px)/2)) 44px;background:transparent}
-.pro-sig-title{text-align:center;font-size:30px;color:#1B2A7A;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px;margin:0}
-.pro-sig-title::after{content:"";display:block;width:64px;height:2px;background:#C9A227;border-radius:99px;margin:12px auto 0}
-.pro-sig-sub{text-align:center;color:var(--muted);margin:10px 0 20px;font-size:14.5px}
-.pro-sig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pro-sig-card{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(27,42,122,.08);cursor:pointer;text-align:center;padding-bottom:16px}
-.pro-sig-card:hover{box-shadow:0 8px 26px rgba(27,42,122,.16)}
-.pro-sig-card img{width:100%;height:190px;object-fit:cover;display:block}
-.pro-sig-name{font-size:18px;font-weight:800;color:#1B2A7A;margin:12px 12px 4px}
-.pro-sig-desc{font-size:13px;color:var(--muted);margin:0 14px 12px;min-height:34px}
-.pro-sig-price{display:inline-block;background:#FFD400;color:#1B2A7A;font-weight:800;padding:6px 16px;border-radius:8px;font-size:15px}
-.pro-view-full{display:block;margin:22px auto 0;background:#FFD400;color:#1B2A7A;padding:13px 28px;font-size:15px;font-weight:800}
-.pro-view-full:hover{background:#F0C800}
-@media(max-width:1100px){.pro-sig-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.pro-sig-grid{grid-template-columns:1fr}.pro-sig-card img{height:200px}}
 /* Pro footer: navy, 3 columns (brand / hours / contact), footer bar. */
 .pro-footer{margin:32px 0 0;background:#1B2A7A;color:#FFFFFF;border-radius:0;padding:40px max(20px,calc((100vw - 1140px)/2)) 24px;box-shadow:none}
 .pro-foot-inner{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:28px}
@@ -255,17 +239,17 @@ body.pro header{display:none}
   body.pro #proHero .ah{opacity:1;transform:none;animation:none}
 }
 
-/* 2. Card Hover — signature + menu cards lift on hover/tap.
+/* 2. Card Hover — menu cards lift on hover/tap.
    Transform-only, so the layout never shifts. Disabled under
    prefers-reduced-motion. (Taste Hub rows are list rows with a bottom
    border, not cards, so they get no lift — a lift would detach the
    separator line.) */
 @media (prefers-reduced-motion: no-preference){
-  body.pro .menu-item,.pro-sig-card{transition:transform .25s ease,box-shadow .25s ease}
-  body.pro .menu-item:hover,.pro-sig-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(27,42,122,.18)}
+  body.pro .menu-item{transition:transform .25s ease,box-shadow .25s ease}
+  body.pro .menu-item:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(27,42,122,.18)}
 }
 @media (prefers-reduced-motion: reduce){
-  body.pro .menu-item,.pro-sig-card{transition:none;transform:none}
+  body.pro .menu-item{transition:none;transform:none}
 }
 
 /* 3. Add To Cart Fly — the dot's look only (motion runs via the Web
@@ -288,7 +272,7 @@ body.pro header{display:none}
 @media (prefers-reduced-motion: no-preference){
   .anim-rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
   .anim-rv.rv-in{opacity:1;transform:translateY(0)}
-  body.pro .menu-item.anim-rv,.pro-sig-card.anim-rv{transition:opacity .5s ease,transform .5s ease,box-shadow .25s ease}
+  body.pro .menu-item.anim-rv{transition:opacity .5s ease,transform .5s ease,box-shadow .25s ease}
 }
 @media (prefers-reduced-motion: reduce){
   .anim-rv{opacity:1;transform:none;transition:none}
@@ -12689,20 +12673,8 @@ function rvObserveStatic(){
   if (bc && !bc.classList.contains("hidden")) rvMark("sec-branches", bc);
 }
 function rvObserveDynamic(){
-  /* Re-rendered targets: signature cards + menu cards/headers. Called
-     after every renderMenu / renderProSig — rvMark skips anything
-     already tagged or revealed. */
-  var sig = document.getElementById("proSig");
-  if (sig && !sig.classList.contains("hidden")) {
-    rvMark("sig-title", sig.querySelector(".pro-sig-title"));
-    rvMark("sig-sub", sig.querySelector(".pro-sig-sub"));
-    var cards = sig.querySelectorAll(".pro-sig-card");
-    for (var i = 0; i < cards.length; i++) {
-      var nm = cards[i].querySelector(".pro-sig-name");
-      rvMark("sig-" + (nm ? nm.textContent.trim() : i), cards[i]);
-    }
-    rvMark("sig-more", sig.querySelector(".pro-view-full"));
-  }
+  /* Re-rendered targets: menu cards/headers. Called after every
+     renderMenu — rvMark skips anything already tagged or revealed. */
   var ml = document.getElementById("menuList");
   if (ml) {
     var cat = "";
@@ -12720,7 +12692,7 @@ function rvObserveDynamic(){
 
 /* ---- Animations (Good Fillers): #1 Hero Entrance (CSS, triggered in
    renderProChrome), #2 Card Hover (CSS), #3 Add To Cart Fly
-   (flyToCartFromRect above, called from chQty / proSigAdd), #4 Scroll
+   (flyToCartFromRect above, called from chQty), #4 Scroll
    Reveal (rvMark / rvObserveDynamic / rvObserveStatic above),
    #5 Order Success Tick (showOrderTick below, called from the Studio
    placeOrder wrapper). ---- */
@@ -13144,19 +13116,13 @@ function ensureProFooter(){
   }
   return foot;
 }
-/* ---- Pro top nav + signature menu (Good Fillers customer page) ----
+/* ---- Pro top nav (Good Fillers customer page) ----
    Layout follows the reference mockup: nav bar (small logo, Menu /
    About / Locations / Catering / Contact, yellow Order Now with live
-   cart count), hero, "Our Signature Menu" (6 real pizzas), full menu,
-   navy footer. Real data only — no mockup data anywhere. */
-var GF_SIG = [
-  {name:"Chicken Tikka", photo:11},
-  {name:"Chicken Fajita", photo:12},
-  {name:"Smoke", photo:13},
-  {name:"Creamy Donnar", photo:14},
-  {name:"Crown Crust", photo:15},
-  {name:"Dynamite", photo:16}
-];
+   cart count), hero, full menu, navy footer. Real data only — no
+   mockup data anywhere. (The "Our Signature Menu" showcase was
+   removed 2026-12-03 at the user's word; the 6 signature pizzas
+   stay orderable in the full menu below.) */
 /* M4 (Phase D): mobile hamburger for the pro nav. The links row is
    hidden below 760px; the burger toggles .nav-open on the nav, which
    shows the links as a dropdown panel. Tapping a link navigates and
@@ -13211,63 +13177,6 @@ function ensureProNav(){
   }
   return nav;
 }
-function gfSigItem(name){
-  /* Name lookup for signature pizzas. "Dynamite" exists twice in the
-     real menu (Premium pizza Rs 1,490 AND a Rs 100 dip) — always prefer
-     the Pizza-category item. */
-  var m = null, pizza = null;
-  MENU.forEach(function(x){
-    if (x.name !== name) return;
-    if (!m) m = x;
-    if (x.cat.indexOf("Pizza") === 0) pizza = x;
-  });
-  return pizza || m;
-}
-function proSigAdd(name, el){
-  var m = gfSigItem(name);
-  if (!m) { toast("That pizza is not on the menu right now."); return; }
-  /* Animation #3: capture the card's rect before the add re-renders. */
-  var flyRect = (el && el.getBoundingClientRect) ? el.getBoundingClientRect() : null;
-  selOpt[m.id] = 0; selCrust[m.id] = 0;
-  chQty(m.id, 1);
-  if (flyRect) flyToCartFromRect(flyRect);
-  toast(m.name + " (Small, Thin Crust) added to your order.");
-}
-function ensureProSig(){
-  var view = document.getElementById("view-customer");
-  if (!view) return null;
-  var sig = document.getElementById("proSig");
-  if (!sig) {
-    sig = document.createElement("div");
-    sig.id = "proSig";
-    sig.className = "pro-sig hidden";
-    var hero = document.getElementById("proHero");
-    if (hero && hero.nextSibling) view.insertBefore(sig, hero.nextSibling);
-    else if (hero) view.appendChild(sig);
-    else view.insertBefore(sig, view.firstChild);
-  }
-  return sig;
-}
-function renderProSig(){
-  var sig = document.getElementById("proSig");
-  if (!sig) return;
-  var cards = "";
-  GF_SIG.forEach(function(s){
-    var m = gfSigItem(s.name);
-    if (!m) return;
-    var small = (m.options && m.options.length) ? m.options[0].price : m.price;
-    cards += '<div class="pro-sig-card" onclick="proSigAdd(\'' + s.name + '\', this)">'
-      + '<img loading="lazy" src="' + photoUri(s.photo) + '" alt="' + escHtml(m.name) + '">'
-      + '<div class="pro-sig-name">' + escHtml(m.name) + '</div>'
-      + (m.desc ? '<div class="pro-sig-desc">' + escHtml(m.desc) + '</div>' : '')
-      + '<span class="pro-sig-price">from ' + fmt(small) + '</span></div>';
-  });
-  sig.innerHTML = '<h2 class="pro-sig-title">Our Signature Menu</h2>'
-    + '<p class="pro-sig-sub">Our most-loved pizzas — pick a size, choose your crust. Tap a card to add the Small to your order.</p>'
-    + '<div class="pro-sig-grid">' + cards + '</div>'
-    + '<button class="btn pro-view-full" onclick="scrollToId(\'menuSec\')">View Full Menu</button>';
-  rvObserveDynamic();
-}
 function fmtWa(w){
   w = String(w || "").replace(/\D/g, "");
   if (w.indexOf("92") === 0 && w.length === 12) return "+92 " + w.slice(2, 5) + " " + w.slice(5, 8) + " " + w.slice(8);
@@ -13293,8 +13202,6 @@ function renderProChrome(){
        the hero is visible. Re-adding is a no-op after the first run. */
     if (on) requestAnimationFrame(function(){ hero.classList.add("anim-go"); });
   }
-  var sig = ensureProSig();
-  if (sig) { sig.classList.toggle("hidden", !on); if (on) renderProSig(); }
   /* In Pro mode the branches live in the navy footer below the menu,
      so the top branches card (above the order form) is hidden. */
   var bc = document.getElementById("branchesCard");
