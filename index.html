@@ -390,6 +390,48 @@ body.pro :focus-visible{outline-color:#1B2A7A}
   #tblWelcome.tbl-in{animation:tblFade .35s ease}
   @keyframes tblFade{from{opacity:0}to{opacity:1}}
 }
+
+/* ---------- Table Tent (printable, one per table) ----------
+   A5 portrait tent, opened from the Studio Tables/QR section ("View
+   Table Tent"). One template, table number + QR dynamic per table
+   (01–09); logo, name, tagline, branch line and colours come from the
+   loaded restaurant, so Good Fillers gets pearl/navy/gold and Taste
+   Hub gets its dark/gold theme. QR payload is the table menu URL
+   (…#r=<id>&t=NN) — the same URL as the table QR GIF. No WiFi line:
+   no password is on file for Good Fillers, and none is invented.
+   Print: only the tent prints, one A5 page, no toolbar or nav. */
+#tentView{position:fixed;inset:0;z-index:110;background:#141414;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;padding:14px 12px 28px;box-sizing:border-box}
+#tentView.hidden{display:none}
+.tent-toolbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.tent-toolbar .tent-title{color:#fff;font-weight:700;font-size:15px;margin-right:6px}
+.tent-scale{transform-origin:top left}
+.tent{width:559px;height:794px;padding:26px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;border:3px solid var(--acc2);outline:1px solid var(--acc2);outline-offset:-9px;background:var(--bg);box-sizing:border-box}
+.tent-logo{width:118px;height:auto;margin-top:6px}
+.tent-name{font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.1;color:var(--strong);margin:10px 0 0}
+.tent-tag{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--strong);margin:8px 0 0;text-transform:uppercase}
+.tent-rule{width:64px;height:3px;background:var(--acc);border-radius:99px;margin:12px auto 0}
+.tent-qr{margin-top:16px;background:#FFFFFF;border:1px solid var(--acc2);border-radius:10px;padding:12px}
+.tent-qr img{width:280px;height:280px;display:block}
+.tent-table{font-family:Georgia,'Times New Roman',serif;font-size:46px;line-height:1;color:var(--strong);margin:16px 0 0;letter-spacing:.5px}
+.tent-scan{font-size:18px;font-weight:800;color:var(--strong);margin:8px 0 0}
+.tent-steps{display:flex;gap:10px;width:100%;margin-top:18px}
+.tent-step{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 6px 10px}
+.tent-step b{display:inline-block;width:26px;height:26px;line-height:26px;border-radius:50%;background:var(--acc);color:var(--onAcc);font-size:14px;margin-bottom:6px}
+.tent-step span{display:block;font-size:12px;line-height:1.35;color:var(--text)}
+.tent-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);width:100%;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.tent-foot b{color:var(--strong)}
+@media print{
+  @page{size:A5 portrait;margin:0}
+  body{background:#fff !important}
+  body > *:not(#tentView){display:none !important}
+  /* The base KOT print rule hides everything (body * visibility hidden);
+     restore visibility for the tent, mirroring the KOT pattern. */
+  #tentView,#tentView *{visibility:visible !important}
+  #tentView{position:static !important;display:block !important;background:#fff !important;padding:0 !important;overflow:visible !important;z-index:auto}
+  .tent-toolbar{display:none !important}
+  .tent-scale{transform:none !important;width:auto !important;height:auto !important}
+  .tent{width:148mm;height:210mm;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -721,6 +763,7 @@ body.pro :focus-visible{outline-color:#1B2A7A}
     </select>
     <div style="text-align:center;margin-top:12px"><img id="stTableQrImg" style="width:220px;max-width:80vw;aspect-ratio:1/1;background:#fff;border-radius:12px;padding:8px" alt="Table QR Code"></div>
     <button class="btn btn-gold btn-block" onclick="studioDownloadQr(1)">Download Table QR (GIF)</button>
+    <button class="btn btn-gold btn-block" onclick="showTableTent()" style="margin-top:8px">View Table Tent (Print)</button>
     <div class="grid2" style="margin-top:12px">
       <button class="btn btn-light" onclick="studioPreview()">Preview As Customer</button>
       <button class="btn btn-light" onclick="studioOpenLink()">Open Menu Link</button>
@@ -13295,6 +13338,119 @@ function tblWelcomeGo(){
   try { document.body.style.overflow = ""; } catch (e) {}
   scrollToId("menuSec");
 }
+
+/* ---- Table Tent (printable, one per table) ----
+   Opened from the Studio Tables/QR section ("View Table Tent"). One
+   template, table number + QR dynamic per table (01–09); logo, name,
+   tagline, branch line and colours come from the restaurant being
+   edited (studioDraft, falling back to REST), so Good Fillers and
+   Taste Hub each get their own tent. QR payload is the table menu URL
+   (…#r=<id>&t=NN) — the same URL as the table QR GIF — generated at
+   a larger cell size (10) so it stays crisp in print. No WiFi line:
+   Good Fillers has no password on file, and none is invented. The
+   footer shows the address, the call-primary phone (last of a pair)
+   and hours; "All prices include taxes" only when taxIncluded, and
+   "Free delivery" only when the delivery fee is 0. Print button calls
+   window.print(); print CSS shows only the tent, one A5 page. */
+function qrDataUrlBig(text){
+  try{
+    var qr = qrcode(0, "M");
+    qr.addData(text);
+    qr.make();
+    return qr.createDataURL(10, 0);
+  }catch(e){ return ""; }
+}
+function tentThemeVars(t){
+  var th = THEMES[t] || THEMES.gold;
+  return "--bg:" + th.bg + ";--card:" + th.card + ";--acc:" + th.acc + ";--acc2:" + th.acc2
+    + ";--strong:" + th.strong + ";--text:" + th.text + ";--muted:" + th.muted
+    + ";--line:" + th.line + ";--onAcc:" + th.onAcc + ";";
+}
+function tentLogoFor(r){
+  if (!r) return "";
+  if (r.builtin === "goodfillers") return GF_LOGO_URI;
+  if (r.builtin === "tastehub") {
+    var himg = document.querySelector("header img");
+    return (himg && (himg.dataset.origSrc || himg.src)) || "";
+  }
+  return ""; /* custom restaurants have no logo — the name is shown as text */
+}
+function tentEl(){
+  var el = document.getElementById("tentView");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "tentView";
+    el.className = "hidden";
+    el.innerHTML = '<div class="tent-toolbar"><span class="tent-title" id="tentTitle"></span>'
+      + '<button class="btn btn-gold" onclick="printTableTent()">Print</button>'
+      + '<button class="btn btn-light" onclick="closeTableTent()">Close</button></div>'
+      + '<div class="tent-scale" id="tentScale"><div class="tent" id="tentBody"></div></div>';
+    document.body.appendChild(el);
+  }
+  return el;
+}
+function showTableTent(n){
+  var r = (typeof studioDraft !== "undefined" && studioDraft) ? studioDraft : REST;
+  if (!r) { toast("Pick a restaurant first."); return; }
+  var t = n || parseInt(studioVal("stTableSel") || "1", 10) || 1;
+  if (t < 1 || t > 9) t = 1;
+  var el = tentEl();
+  var title = document.getElementById("tentTitle");
+  if (title) title.textContent = (r.name || "Restaurant") + " — Table " + pad2(t) + " Tent";
+  var body = document.getElementById("tentBody");
+  var qr = qrDataUrlBig(menuLinkFor(r, t));
+  var logo = tentLogoFor(r);
+  var phones = String(r.phone || "").split("/").map(function(s){ return s.trim(); }).filter(function(s){ return s; });
+  var mainPhone = phones.length ? phones[phones.length - 1] : "";
+  var foot = [];
+  if (r.address) foot.push(escHtml(r.address));
+  var second = "";
+  if (mainPhone) second += "<b>" + escHtml(mainPhone) + "</b>";
+  if (r.hours) second += (second ? " &nbsp;&bull;&nbsp; " : "") + escHtml(r.hours);
+  if (second) foot.push(second);
+  var third = "";
+  if (r.taxIncluded) third += "All prices include taxes";
+  if (!r.deliveryFee) third += (third ? " &nbsp;&bull;&nbsp; " : "") + "Free delivery";
+  if (third) foot.push(third);
+  var logoHtml = logo
+    ? '<img class="tent-logo" src="' + logo + '" alt="' + escHtml(r.name || "") + '">'
+    : '<div class="tent-name">' + escHtml(r.name || "") + '</div>';
+  var tagHtml = r.tagline ? '<div class="tent-tag">' + escHtml(r.tagline) + '</div>' : "";
+  body.setAttribute("style", tentThemeVars(r.theme));
+  body.innerHTML = logoHtml + tagHtml
+    + '<div class="tent-rule"></div>'
+    + '<div class="tent-qr">' + (qr ? '<img src="' + qr + '" alt="QR code for Table ' + pad2(t) + '">' : '<p class="muted">QR unavailable</p>') + '</div>'
+    + '<div class="tent-table">TABLE ' + pad2(t) + '</div>'
+    + '<div class="tent-scan">Scan To Order &mdash; No App Needed</div>'
+    + '<div class="tent-steps">'
+    + '<div class="tent-step"><b>1</b><span>Scan the QR code</span></div>'
+    + '<div class="tent-step"><b>2</b><span>Choose from the menu</span></div>'
+    + '<div class="tent-step"><b>3</b><span>Order on WhatsApp</span></div>'
+    + '</div>'
+    + '<div class="tent-foot">' + foot.join("<br>") + '</div>';
+  el.classList.remove("hidden");
+  try { document.body.style.overflow = "hidden"; } catch (e) {}
+  fitTentScale();
+}
+function fitTentScale(){
+  var wrap = document.getElementById("tentScale");
+  if (!wrap) return;
+  var avail = (window.innerWidth || 600) - 24;
+  var s = Math.min(1, avail / 559);
+  wrap.style.transform = "scale(" + s + ")";
+  wrap.style.width = (559 * s) + "px";
+  wrap.style.height = (794 * s) + "px";
+}
+function closeTableTent(){
+  var el = document.getElementById("tentView");
+  if (el) el.classList.add("hidden");
+  try { document.body.style.overflow = ""; } catch (e) {}
+}
+function printTableTent(){ try { window.print(); } catch (e) {} }
+if (typeof window !== "undefined") window.addEventListener("resize", function(){
+  var el = document.getElementById("tentView");
+  if (el && !el.classList.contains("hidden")) fitTentScale();
+});
 
 /* ---- Apply a restaurant to the whole app ---- */
 function renderBranches(){
