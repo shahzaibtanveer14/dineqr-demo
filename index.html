@@ -382,6 +382,30 @@ nav button{min-height:44px}
 :focus-visible{outline:3px solid var(--accText);outline-offset:2px}
 input[type=text]:focus-visible,input[type=number]:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accText);outline-offset:2px}
 body.pro :focus-visible{outline-color:#1B2A7A}
+
+/* ---------- Scan Landing B — Full-Screen Welcome (table QR scan) ----------
+   Fixed overlay shown when the page is opened via a table QR code (URL
+   hash carries &t=NN). Themed with the restaurant's own variables, so
+   Good Fillers gets pearl/navy/gold and Taste Hub gets dark/gold. The
+   table number is dynamic (one design, number per QR); the logo, name
+   and branch line come from the loaded restaurant. Plain links (no &t=)
+   never show it. z-index 100 sits above the sticky header (20), the
+   bottom nav (30) and toasts (40). */
+#tblWelcome{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 24px 36px;box-sizing:border-box;overflow-y:auto}
+#tblWelcome.hidden{display:none}
+.tbl-pill{background:var(--accSoft);color:var(--accText);border:1px solid var(--acc2);border-radius:999px;padding:6px 14px;font-size:11px;font-weight:800;letter-spacing:1px;white-space:nowrap}
+.tbl-logo{width:210px;max-width:70vw;height:auto;margin:16px 0 4px}
+#tblWelcome h1{font-family:Georgia,'Times New Roman',serif;color:var(--strong);font-size:50px;line-height:1.05;margin:0;letter-spacing:.2px}
+.tbl-rule{width:72px;height:5px;background:var(--acc);border-radius:99px;margin:14px auto 0}
+#tblWelcome p{color:var(--muted);margin:14px 0 20px;font-size:15.5px}
+.tbl-big-btn{padding:15px 34px;font-size:16px}
+.tbl-meta{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.7}
+.tbl-meta b{color:var(--strong)}
+/* Gentle fade-in, disabled under prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference){
+  #tblWelcome.tbl-in{animation:tblFade .35s ease}
+  @keyframes tblFade{from{opacity:0}to{opacity:1}}
+}
 </style>
 </head>
 <body>
@@ -13304,6 +13328,67 @@ function renderProChrome(){
   foot.classList.remove("hidden");
 }
 
+/* ---- Scan Landing B: Full-Screen Welcome (table QR scan) ----
+   Shown when the page is opened via a table QR code (URL hash carries
+   &t=NN). One design, the table number is dynamic; the logo, name and
+   branch line come from the loaded restaurant, so Good Fillers and
+   Taste Hub each get their own welcome in their own theme. Plain links
+   (no &t=) never show it. The overlay is created once and filled per
+   scan; the Explore button dismisses it and scrolls to the menu. The
+   #1 Hero Entrance plays underneath (invisible) and is fully visible
+   by the time the overlay is dismissed. */
+function tblWelcomeEl(){
+  var el = document.getElementById("tblWelcome");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "tblWelcome";
+    el.className = "hidden";
+    el.innerHTML = '<span class="tbl-pill" id="tblPill"></span>'
+      + '<img class="tbl-logo" id="tblLogo" src="" alt="">'
+      + '<h1 id="tblNum"></h1><div class="tbl-rule"></div>'
+      + '<p>You&rsquo;re seated. Scan done &mdash; let&rsquo;s eat.</p>'
+      + '<button class="btn btn-gold tbl-big-btn" onclick="tblWelcomeGo()">Explore Our Menu</button>'
+      + '<div class="tbl-meta" id="tblMeta"></div>';
+    document.body.appendChild(el);
+  }
+  return el;
+}
+function showTableWelcome(n){
+  if (!REST || !n || n < 1 || n > 9) return;
+  var el = tblWelcomeEl();
+  var pill = document.getElementById("tblPill");
+  if (pill) pill.textContent = "DINE-IN \u2022 " + String(REST.name || "").toUpperCase();
+  var logo = document.getElementById("tblLogo");
+  var himg = document.querySelector("header img");
+  if (logo) { logo.src = (himg && himg.src) ? himg.src : ""; logo.alt = REST.name || ""; }
+  var num = document.getElementById("tblNum");
+  if (num) num.textContent = "Table " + pad2(n);
+  var meta = document.getElementById("tblMeta");
+  if (meta) {
+    /* Branch phone pairs are "052 355 2222 / 052 355 4444" — the last
+       number is the call-primary one (the mockup shows 052 355 4444). */
+    var _phones = String(REST.phone || "").split("/").map(function(s){ return s.trim(); }).filter(function(s){ return s; });
+    var mainPhone = _phones.length ? _phones[_phones.length - 1] : "";
+    var lines = [];
+    if (REST.address) lines.push(escHtml(REST.address));
+    var second = "";
+    if (mainPhone) second += "<b>" + escHtml(mainPhone) + "</b>";
+    if (REST.hours) second += (second ? " &bull; " : "") + escHtml(REST.hours);
+    if (second) lines.push(second);
+    meta.innerHTML = lines.join("<br>");
+  }
+  el.classList.remove("hidden");
+  void el.offsetWidth; /* restart the fade-in */
+  el.classList.add("tbl-in");
+  try { document.body.style.overflow = "hidden"; } catch (e) {}
+}
+function tblWelcomeGo(){
+  var el = document.getElementById("tblWelcome");
+  if (el) { el.classList.add("hidden"); el.classList.remove("tbl-in"); }
+  try { document.body.style.overflow = ""; } catch (e) {}
+  scrollToId("menuSec");
+}
+
 /* ---- Apply a restaurant to the whole app ---- */
 function renderBranches(){
   var card = document.getElementById("branchesCard");
@@ -13866,6 +13951,8 @@ function dqApplyRouteHash(h){
   MODE = "customer";
   applyRestaurant(p.restaurant);
   if (p.table) setTable(p.table);
+  /* Scan Landing B: a fresh navigation to a table URL is a new scan. */
+  if (p.table) showTableWelcome(p.table);
   var _navS = document.getElementById("nav-studio");
   if (_navS) _navS.style.display = "none";
   showView("customer");
@@ -13896,6 +13983,10 @@ if (_hash.mode === "customer") {
   dqRememberRoute(_routeHash);
   applyRestaurant(_hash.restaurant);
   if (_hash.table) setTable(_hash.table);
+  /* Scan Landing B: only when the loaded URL itself is a table scan.
+     An anchor-only reload restores the remembered route instead — the
+     user was mid-browse, so no welcome there. */
+  if (_hash.table && dqIsRouteHash(_locHash)) showTableWelcome(_hash.table);
   var _navS = document.getElementById("nav-studio");
   if (_navS) _navS.style.display = "none";
   showView("customer");
