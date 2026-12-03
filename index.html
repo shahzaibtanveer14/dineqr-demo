@@ -126,6 +126,13 @@ input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line2);bord
 .opt-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
 .opt-row .chip{margin:0}
 .st-nophoto{width:52px;height:52px;flex:none;border-radius:8px;background:var(--card2);color:var(--muted);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center}
+/* Missing Photos Tile — branded tile in place of a dish photo. Good
+   Fillers shows it for every item until HD dish photos arrive; other
+   restaurants get it for photo-less items only. Pearl tile, logo
+   centred, gold hairline, same 76x76 size as the list-row thumbnail. */
+.mi-tile{width:76px;height:76px;flex:none;border-radius:10px;background:#FAF9F6;border:1px solid #C9A227;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+.mi-tile img{width:52px;max-width:80%;height:auto}
+.mi-tile span{font-family:Georgia,'Times New Roman',serif;color:#1B2A7A;font-size:10px;line-height:1.2;text-align:center;padding:0 4px}
 .branch-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .branch-row:last-child{border-bottom:0}
 .st-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -163,6 +170,12 @@ body.pro #menuList{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 body.pro #menuList h3{grid-column:1/-1;font-size:20px;margin:20px 0 2px;padding-bottom:12px;border-bottom:1px solid #C9A227;font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px}
 body.pro .menu-item{flex-direction:column;gap:0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;box-shadow:0 4px 18px rgba(27,42,122,.08)}
 body.pro .menu-item .mi-img{width:100%;height:170px;border-radius:0}
+/* Pro tile: same full-width banner slot as the photo (170px, 190px on
+   mobile). The card already has a light border, so the gold hairline
+   is the tile's bottom edge only. */
+body.pro .menu-item .mi-tile{width:100%;height:170px;border-radius:0;border:0;border-bottom:1px solid #C9A227}
+body.pro .menu-item .mi-tile img{width:110px}
+body.pro .menu-item .mi-tile span{font-size:13px}
 body.pro .menu-item .mi-body{padding:16px 16px 0}
 body.pro .menu-item .mi-name{font-size:16px}
 body.pro .menu-item .mi-price{font-size:17px;margin-top:6px}
@@ -173,7 +186,7 @@ body.pro .chip{border-color:var(--line2);background:#FFFFFF;color:var(--text)}
 body.pro .chip.on{background:#1B2A7A;color:#FFFFFF;border-color:#1B2A7A}
 body.pro .cartbar{box-shadow:0 6px 20px rgba(27,42,122,.16)}
 @media(max-width:1100px){body.pro #menuList{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){body.pro #menuList{grid-template-columns:1fr}body.pro .menu-item .mi-img{height:190px}}
+@media(max-width:640px){body.pro #menuList{grid-template-columns:1fr}body.pro .menu-item .mi-img{height:190px}body.pro .menu-item .mi-tile{height:190px}}
 /* Pro top nav (mockup layout): small logo, Menu / About / Locations /
    Catering / Contact, yellow Order Now with live cart count. Sticky so
    it stays on top while scrolling the long menu. */
@@ -12579,13 +12592,33 @@ function itemQtyTotal(id){
 }
 function setOpt(id, i){ selOpt[id] = i; renderMenu(); }
 function setCrust(id, i){ selCrust[id] = i; renderMenu(); }
+/* ---- Branded tile in place of a dish photo ----
+   Pearl tile, restaurant logo centred, gold hairline, same size/shape
+   as the photo thumbnail (see .mi-tile in studio.css). Logo comes from
+   tentLogoFor: Good Fillers logo, Taste Hub header logo, or nothing
+   for custom restaurants (name as text instead). Good Fillers shows
+   the tile for EVERY item until the user sends HD dish photos. */
+function noPhotoTileHtml(){
+  var logo = (typeof tentLogoFor === "function") ? tentLogoFor(REST) : "";
+  var name = (REST && REST.name) ? REST.name : "";
+  var inner = "";
+  if (logo) inner += '<img src="' + logo + '" alt="" onerror="this.style.display=\'none\'">';
+  if (name) inner += '<span>' + escHtml(name) + '</span>';
+  return '<div class="mi-tile" aria-hidden="true">' + inner + '</div>';
+}
 menuItemHtml = function(m){
   var hasOpts = !!(m.options && m.options.length);
   var opt = hasOpts ? (selOpt[m.id] || 0) : -1;
   var crust = m.crust ? (selCrust[m.id] || 0) : -1;
   var q = itemQtyTotal(m.id);
   var html = '<div class="menu-item">';
-  if (m.img) html += '<img class="mi-img" loading="lazy" src="' + m.img + '" alt="' + m.name + '" onerror="this.style.display=\'none\'">';
+  /* Missing Photos Tile: Good Fillers shows the branded tile for every
+     item — all photos (real + AI) removed until HD dish photos arrive.
+     Taste Hub and custom restaurants keep their photos; their
+     photo-less items get the tile too. */
+  var gfTiles = !!(typeof REST !== "undefined" && REST && REST.id === "goodfillers");
+  if (m.img && !gfTiles) html += '<img class="mi-img" loading="lazy" src="' + m.img + '" alt="' + m.name + '" onerror="this.style.display=\'none\'">';
+  else html += noPhotoTileHtml();
   html += '<div class="mi-body"><div class="mi-name">' + m.name
     + (m.badge ? ' <span class="pill pill-ok">' + m.badge + '</span>' : '') + '</div>'
     + (m.desc ? '<div class="mi-desc">' + m.desc + '</div>' : '');
